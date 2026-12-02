@@ -40,15 +40,10 @@ Notes
 
 ## About the FPS profiles
 
-The numbers are generated, not hand-tuned, from two kinds of material kept in this repository:
+The numbers are generated, not hand-tuned, from material kept in this repository:
 
 - **Published information** for each title (developer statements and patch notes, published EQ presets, frequency analyses): about 330 sources and 75 presets, in [`analysis/research/`](analysis/research).
-- **Measurements of gameplay recordings** (currently Apex Legends: 92 recordings, about 600 minutes, split into firing / moving / standing still using the controller log): [`analysis/apex.json`](analysis/apex.json).
 
-What you should know before trusting them:
-
-- No game publishes the spectrum of enemy footsteps, and none of the published presets found comes with a reproducible measurement. The profiles keep only what several sources agree on, so the changes are modest (about 1–4 dB). Use the **Strength** slider if you want more.
-- The Apex measurement compares the player's own movement sounds with ambience and gunfire; it is not a measurement of enemy footsteps.
 - With ordinary headphones the T71 renders 7.1 by downmixing (USR EQ per channel group → downmix → SPK EQ), not with HRTF. The 7.1ch profiles therefore add small "directional band" cues (Blauert; So et al. 2011) to the front and back channel groups to help tell front from back. This is an extrapolation from research done with HRTF rendering and it varies between listeners; the **Spatial emphasis** slider turns it down or off.
 - Games change with patches. The research is dated 2026-12-02.
 
