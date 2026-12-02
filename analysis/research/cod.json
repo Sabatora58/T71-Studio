@@ -1,0 +1,280 @@
+{
+  "id": "cod",
+  "title": "Call of Duty: Warzone / Call of Duty multiplayer (Black Ops 6, Black Ops 7, Modern Warfare 4 era)",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Proprietary Call of Duty engine audio (no third-party middleware named in the sources opened). Black Ops 6 (2024) introduced Microsoft Project Acoustics-based spatial reverb/diffraction (wave simulation of materials, room size and propagation path) plus a 'live mixing' priority system that assigns every sound a dynamic priority (Treyarch, official blog 2024-10-14). Modern Warfare 4 (2026) is reported to use Microsoft's Triton reverb system together with Infinity Ward's own convolution reverb, with reflections, reverberation and occlusion applied before a sound reaches the listener (Turtle Beach blog 2026-11-05 relaying an Infinity Ward dev video; not independently verified).",
+    "headphoneSpatialization": "Built-in HRTF: 'Enhanced Headphone Mode' (EHM), powered by Embody's Immerse Spatial Audio. Available at Black Ops 6 launch (2024-10-25) and in Warzone from BO6 Season 01 (2024-11); carried into Black Ops 7 and Modern Warfare 4 / current Warzone. It runs inside the game with access to each sound (unlike Windows Sonic/Atmos/virtual 7.1, which only see the already-mixed stereo or 7.1 stream). Profiles: free 'Universal' HRTF made for the CoD soundscape; paid 'Personalized' HRTF from a head/ear video (US$19.99 one-time, 5-year licence per platform, 30-day trial). Since 2025-11-13 EHM also includes 'Immerse Headphone EQ' (per-model headphone correction, 140+ models plus universal in-ear/open-back/closed-back tunings). MW4 and Warzone add Spatial Voice Chat and 'multibus spatial tuning'. Default on/off state: not found. Embody states HRTF repositions sounds but keeps the mix/volume the same.",
+    "multichannelOutput": "The game has a 'Speaker Output' option (values seen: Stereo, Windows Default) next to the audio-mix presets. Guides for BO7/MW4/Warzone set it to Stereo for headphones. Embody's support pages say EHM requires stereo output: audio must not be sent to a surround/multichannel device, Mono must be off, and every other spatializer (Windows Sonic, Dolby Atmos for Headphones, DTS, headset-software surround, PS5 3D Audio, PS5 Audio Focus) must be disabled, otherwise EHM has no audible effect or quality drops. What the engine renders when Speaker Output follows a Windows 7.1 device is not documented in any source opened; a Steam thread from 2023-02 (MWII era) reports the option reverting to Stereo so that Atmos/Sonic/DTS only received 2.0. In other words: with stereo output, third-party virtual 7.1 has no multichannel signal to work with, and with EHM on it would stack a second HRTF.",
+    "recommendedForHeadphones": "Stereo output with all external spatial processing off is the consistent recommendation (Embody, MitchCactus, TheSpike, Setup.gg, DoveSonic). On whether to switch EHM on, guides split: Setup.gg (checked 2026-09), Beebom (2025-12, says the Universal profile can muffle some sounds) and TheSpike (2026-10) start with EHM Off; CharlieIntel (2025-02) and Gamewave (2025-11) set it On; MitchCactus says A/B test in a private match and judge front/back and height placement at matched loudness. No measurement-based comparison was found. Most trustworthy statement: do not stack EHM with any other spatializer or with multichannel output; whether EHM itself helps is headset/listener dependent.",
+    "sources": [
+      "https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-dynamic-soundscape-audio-intel",
+      "https://embody.co/blogs/gaming/decoding-enhanced-headphones-mode",
+      "https://embody.co/pages/cod",
+      "https://embody.co/blogs/gaming/introducing-immerse-headphone-eq",
+      "https://support.embody.co/portal/en/kb/articles/recommended-audio-settings-for-enhanced-headphone-mode",
+      "https://support.embody.co/portal/en/kb/articles/platform-specific-audio-settings-ps5-xbox-pc",
+      "https://support.embody.co/portal/en/kb/articles/no-difference-in-sound-when-toggling-ehm-on-off",
+      "https://support.embody.co/portal/en/kb/articles/enhanced-headphone-mode-with-dolby-atmos",
+      "https://steamcommunity.com/app/1938090/discussions/0/3777993814846826772",
+      "https://www.turtlebeach.com/blog/why-audio-matters-in-call-of-duty-modern-warfare-4"
+    ]
+  },
+  "inGameSettings": [
+    {
+      "name": "Audio Mix",
+      "recommended": "Headphones (MW4 and current Warzone: Dexerto, TheSpike 2026-10-22, DoveSonic). In the BO6/BO7-era menu: Treyarch Mix (Setup.gg, Beebom) with Sucker Punch or Headphones Bass Boost as alternatives.",
+      "why": "The mix presets differ in dynamic-range compression and EQ. Descriptions published for the MWIII-era list (ONE Esports 2024-01-19): PC = tightest dynamic range; Headphones = slightly looser, headphone EQ; Headphone Bass Boost = Headphones plus boosted lows; Sound Bar; Home Theater = high dynamic range with a treble emphasis that can make gunfire shrill; Cinema = highest dynamic range. BO6/BO7-era names: Treyarch Mix (balanced, keeps direction readable), Sucker Punch (stronger compression, brings quiet sounds up but makes the match busier), Headphones Bass Boost (more low end; explosions, vehicles and scorestreaks can then mask movement). The preset list changes per title/season, so verify names in the current menu.",
+      "source": "https://www.oneesports.gg/call-of-duty/best-audio-settings-warzone-mw/"
+    },
+    {
+      "name": "Speaker Output",
+      "recommended": "Stereo",
+      "why": "Required for Enhanced Headphone Mode and recommended for plain headphones; multichannel output is treated by Embody as a setup error for headphone play.",
+      "source": "https://www.dexerto.com/wikis/modern-warfare-4/best-audio-settings/"
+    },
+    {
+      "name": "Enhanced Headphone Mode",
+      "recommended": "A/B test (start Off, then Universal profile); never combine with Windows Sonic / Atmos / DTS / headset surround / PS5 3D Audio",
+      "why": "In-game HRTF. Sources disagree on benefit; Beebom reports the Universal profile can muffle some sounds, others recommend On. Stacking with another spatializer degrades quality (Embody).",
+      "source": "https://www.setup.gg/game/warzone/best-audio-settings/"
+    },
+    {
+      "name": "Effects Volume",
+      "recommended": "100",
+      "why": "Controls footsteps, doors, reloads and gunfire; set the real listening level with headset/system volume instead.",
+      "source": "https://www.setup.gg/game/warzone/best-audio-settings/"
+    },
+    {
+      "name": "Gameplay Music Volume / Cinematic Music Volume",
+      "recommended": "0",
+      "why": "Music masks movement during fights; unanimous across guides.",
+      "source": "https://beebom.com/best-warzone-audio-settings"
+    },
+    {
+      "name": "Dialogue Volume",
+      "recommended": "30-50",
+      "why": "Keeps announcer/operator callouts below the effects bus (Dexerto 30, Setup.gg 40-50, Beebom 50, MitchCactus 20-40).",
+      "source": "https://www.dexerto.com/wikis/modern-warfare-4/best-audio-settings/"
+    },
+    {
+      "name": "Master Game Volume",
+      "recommended": "about 70-85",
+      "why": "Comfort/headroom; no competitive effect on balance.",
+      "source": "https://mitchcactus.co/blog/call-of-duty/black-ops-7-audio-settings-guide-how-to-hear-every-footstep/"
+    },
+    {
+      "name": "Mono Audio",
+      "recommended": "Off",
+      "why": "Mono removes left/right separation and disables EHM.",
+      "source": "https://support.embody.co/portal/en/kb/articles/recommended-audio-settings-for-enhanced-headphone-mode"
+    },
+    {
+      "name": "Reduce Tinnitus Sound",
+      "recommended": "On",
+      "why": "Replaces the flash/concussion ringing with a dimmer cue so normal cues return sooner (official description: replaces the tinnitus sound from Concussion/Flash shellshock).",
+      "source": "https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-dynamic-soundscape-audio-intel"
+    },
+    {
+      "name": "Asymmetrical Hearing Compensation",
+      "recommended": "Off unless needed",
+      "why": "Accessibility feature that adjusts the intensity of selected frequencies per ear (can also reduce uncomfortable frequencies) - effectively an in-game per-ear EQ, but no guide publishes values for footstep use. CharlieIntel (2025-02) lists it On without explanation.",
+      "source": "https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-dynamic-soundscape-audio-intel"
+    },
+    {
+      "name": "Windows Loudness Equalization (PC, outside the game)",
+      "recommended": "optional; test on vs off",
+      "why": "Dexerto (MW4) and EarlyGame call it very useful because it raises footsteps while dulling explosions; Setup.gg, TheSpike and MitchCactus warn it flattens distance cues and affects the whole signal. DoveSonic suggests partial levelling: 70-80% for Warzone, 40% for MW4 (its own tool; Windows' version is on/off only).",
+      "source": "https://www.dexerto.com/wikis/modern-warfare-4/best-audio-settings/"
+    },
+    {
+      "name": "PS5 Audio Focus (console system setting)",
+      "recommended": "Boost High Pitch, Weak or Medium - only with EHM off",
+      "why": "Sony describes Boost High Pitch as emphasising footsteps and metallic noises; Embody says Audio Focus must be off when EHM is used.",
+      "source": "https://www.thespike.gg/warzone/beginner-guides/how-to-make-footsteps-louder"
+    },
+    {
+      "name": "Mute Licensed Music",
+      "recommended": "On (or preference)",
+      "why": "Removes another non-competitive audio source.",
+      "source": "https://www.setup.gg/game/warzone/best-audio-settings/"
+    }
+  ],
+  "footsteps": {
+    "summary": "No official frequency data and no independently documented spectrogram of CoD footsteps was found. The only source claiming to have recorded and analysed footsteps is the EQ-tool vendor DoveSonic, and its numbers differ by title: Warzone (BO6/BO7-era guide) = body at 140-300 Hz with detail peaks near 1.1 kHz, 2.85 kHz and 5.8 kHz; Modern Warfare 4 (2026) = body around 200 Hz, distinguishing detail around 900 Hz, click/texture around 4.1 kHz, with rumble below 75 Hz acting as masker. Generic sources place footsteps at 1-4 kHz (SteelSeries) or 150-450 Hz body + 1-3.5 kHz texture (FIFINE); Joltfly recommends a 4-6 kHz boost and a ~150 Hz 'mud' cut for Warzone, which contradicts DoveSonic's 140 Hz boost. The in-game mix name 'Headphone Bass Boost' and its popularity reflect the community belief that CoD footsteps carry substantial low-frequency energy.",
+    "bands": [
+      { "fromHz": 140, "toHz": 300, "role": "Warzone footstep weight / body (vendor boosts 140, 230, 300 Hz)", "evidence": "vendor live-spectrum analysis of gameplay (undocumented)", "source": "https://dovesonic.com/guides/warzone-audio-settings-eq-guide" },
+      { "fromHz": 1100, "toHz": 5800, "role": "Warzone upper detail: texture, gear movement, reload detail, enemy movement cues (peaks chosen at 1.1 kHz, 2.85 kHz, 5.8 kHz)", "evidence": "vendor live-spectrum analysis of gameplay (undocumented)", "source": "https://dovesonic.com/guides/warzone-audio-settings-eq-guide" },
+      { "fromHz": 160, "toHz": 250, "role": "MW4 footstep body / weight / thump (~200 Hz, Q 1.6)", "evidence": "vendor recording + analysis (undocumented), tested by ear", "source": "https://dovesonic.com/guides/modern-warfare-4-audio-settings-eq-guide" },
+      { "fromHz": 800, "toHz": 1000, "role": "MW4 footstep detail that separates steps from other sounds (~900 Hz)", "evidence": "vendor recording + analysis (undocumented)", "source": "https://dovesonic.com/guides/modern-warfare-4-audio-settings-eq-guide" },
+      { "fromHz": 3500, "toHz": 4700, "role": "MW4 click / texture aiding clarity and directional placement (~4.1 kHz, Q 2)", "evidence": "vendor recording + analysis (undocumented)", "source": "https://dovesonic.com/guides/modern-warfare-4-audio-settings-eq-guide" },
+      { "fromHz": 4000, "toHz": 6000, "role": "Warzone boost range recommended by Joltfly (with an aggressive cut around 150 Hz)", "evidence": "single opinion", "source": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games/" },
+      { "fromHz": 1000, "toHz": 4000, "role": "generic FPS footstep range per SteelSeries (not CoD-specific)", "evidence": "vendor statement (generic)", "source": "https://steelseries.com/blog/best-eq-settings-for-gaming" },
+      { "fromHz": 150, "toHz": 450, "role": "generic footstep body/thump; 1-3.5 kHz surface texture; 4-5 kHz clarity (not CoD-specific)", "evidence": "single opinion", "source": "https://blog.fifinedesign.com/learn/how-to-hear-footsteps-audio-better/" }
+    ],
+    "notes": "Enemy vs teammate vs own: BO6's priority system emphasises enemies moving toward the player over teammates behind (official, 2024-10-14). Patch history: 2023-12-14 (MWIII/Warzone) rebalanced first-person and enemy footstep audio; 2024-11-16 (BO6 Warzone S1) fixed occlusion, enemy footstep, ascender and parachute audio; 2024-12-19 reduced environmental reverb on all player/friendly/enemy footsteps, reduced first-person footstep volume and increased enemy footstep volume; 2026-11-05 (MW4-era Warzone Season 1, new Resurgence map Zodiac) improved footstep audio and ambient occlusion since beta; 2026-11-07 lowered teammate footstep volume so enemy movement is easier to hear in combat. Warzone Season 03-05 notes of 2026 (BO7 era) contain no footstep mix changes (only fixes such as Supply Drone flight volume reduced and faded faster with distance in Season 05). Surface dependence and vertical audio: Project Acoustics (BO6) and Triton/convolution (MW4) make footsteps reverberate and diffract with geometry and materials, so timbre and apparent direction change with the space; no per-surface spectra are published. Perks: MW4 has a footstep-suppressing perk (Ninja) according to a search result that could not be opened - settings/EQ cannot be expected to undo it. Titles change yearly; numbers from BO6/BO7-era Warzone may not transfer to MW4-era Warzone (DoveSonic itself ships different presets for the two)."
+  },
+  "maskers": [
+    { "sound": "explosions / killstreaks / vehicles / distant gunfire", "bands": "deep bass; vendor cuts below 60 Hz (Warzone) or 75 Hz (MW4) to remove rumble that masks the lower part of footsteps", "notes": "ONE Esports makes the same point about Headphone Bass Boost: explosions and killstreaks occupy the same low frequencies as footsteps, so boosting bass can drown steps instead of revealing them. MitchCactus and Setup.gg repeat this for scorestreaks/vehicles.", "source": "https://dovesonic.com/guides/warzone-audio-settings-eq-guide" },
+    { "sound": "gunfire (own and enemy)", "bands": "broadband: layered 'muzzle crack', mechanical action and a low-frequency thump (descriptive, no Hz); Home Theater mix has a treble emphasis that makes gunfire shrill", "notes": "No measured spectra published. DoveSonic's 'Own Gunfire Control' acts on centred content rather than a band. MW4 2026-11 notes fixed gunfire sounding distant when firing near/into a wall.", "source": "https://tech4gamers.com/black-ops-7-sound-gameplay-more-immersive/" },
+    { "sound": "flash / concussion tinnitus", "bands": "high-pitched ringing (no Hz from Activision); a generic guide notches 3.7 kHz (flash 'concussion spike') and 10.5 kHz (grenade ringing) at -9 dB, Q 9", "notes": "In-game fix is 'Reduce Tinnitus Sound' = On. The notch frequencies are generic claims, not measured for CoD.", "source": "https://blog.fifinedesign.com/learn/how-to-hear-footsteps-audio-better/" },
+    { "sound": "environmental reverb / occlusion", "bands": "not published", "notes": "Reverb on footsteps was itself reduced on 2024-12-19 because it obscured enemy steps; occlusion bugs fixed 2024-11-16; Zodiac occlusion improved 2026-11-05.", "source": "https://dexerto.com/call-of-duty/warzone-dec-19-update-patch-notes-audio-adjustments-weapon-restriction-changes-3012572" },
+    { "sound": "teammate and own footsteps", "bands": "same bands as enemy footsteps", "notes": "Own footsteps lowered 2024-12-19; teammate footsteps lowered 2026-11-07.", "source": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-mw4-warzone-season-1-patch-notes" },
+    { "sound": "music / dialogue / voice chat / ambient drones", "bands": "not published", "notes": "All guides set music to 0 and dialogue 30-50; Warzone Season 05 (2026-07) reduced Supply Drone flight volume and made it fade faster over distance; a Smoke Screen killstreak VO audible across the map was fixed in Season 03 (2026-04).", "source": "https://www.callofduty.com/patchnotes/2026/07/call-of-duty-bo7-warzone-season-05-patch-notes" }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "Warzone Footstep EQ (WarzoneEQ.txt)",
+      "author": "DoveSonic (vendor of DoveSonicEQ / NodeEQ)",
+      "url": "https://dovesonic.com/static/presets/WarzoneEQ.txt",
+      "target": "Equalizer APO text format (also NodeEQ / DoveSonicEQ / importable to Sonar by hand); headset-agnostic 'untuned' version; guide dated 2026 but referencing BO6-era Warzone notes",
+      "filters": [
+        { "type": "LS", "freqHz": 60, "gainDb": -8.0, "q": 1.0 },
+        { "type": "PK", "freqHz": 140, "gainDb": 8.0, "q": 2.3 },
+        { "type": "PK", "freqHz": 230, "gainDb": 3.5, "q": 6.0 },
+        { "type": "PK", "freqHz": 300, "gainDb": 4.0, "q": 6.0 },
+        { "type": "PK", "freqHz": 1100, "gainDb": 4.0, "q": 5.0 },
+        { "type": "PK", "freqHz": 2850, "gainDb": 5.0, "q": 3.2 },
+        { "type": "PK", "freqHz": 5800, "gainDb": 4.5, "q": 4.0 }
+      ],
+      "preampDb": 0.0,
+      "reliability": "medium",
+      "comment": "Exact values read from the preset file. Vendor claims analysis of Warzone gameplay with a live spectrum view but publishes no data; commercial interest. Preamp 0 dB with a +8 dB peak needs added headroom (vendor pairs it with 70-80% loudness levelling and a volume lock). Headset-corrected V1/V2 variants (HyperX Cloud II/III/Alpha Wireless, Nova Pro Wireless, BlackShark V2 Pro, Astro A50 Gen 5) are member-locked - values not public."
+    },
+    {
+      "name": "Modern Warfare 4 Footstep EQ (ModernWarfare4EQ.txt)",
+      "author": "DoveSonic",
+      "url": "https://dovesonic.com/static/presets/ModernWarfare4EQ.txt",
+      "target": "Equalizer APO text format (also NodeEQ / DoveSonicEQ); headset-agnostic; MW4 (2026)",
+      "filters": [
+        { "type": "LS", "freqHz": 75, "gainDb": -6.0, "q": 1.1 },
+        { "type": "PK", "freqHz": 200, "gainDb": 4.5, "q": 1.6 },
+        { "type": "PK", "freqHz": 550, "gainDb": 1.0, "q": 5.0 },
+        { "type": "PK", "freqHz": 900, "gainDb": 3.5, "q": 3.0 },
+        { "type": "PK", "freqHz": 4100, "gainDb": 3.5, "q": 2.0 }
+      ],
+      "preampDb": 0.0,
+      "reliability": "medium",
+      "comment": "Exact values read from the preset file. Vendor says MW4 footsteps were recorded and analysed in its tool and the preset tested by ear in matches; no data shown. Recommended with Audio Mix = Headphones, Windows/headset virtual surround off, levelling 40%. Most recent CoD-specific preset found (matches the title current on 2026-12-02)."
+    },
+    {
+      "name": "Warzone tweak (qualitative)",
+      "author": "Joltfly, 2025-11-22",
+      "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games/",
+      "target": "generic EQ / Peace",
+      "filters": [
+        { "type": "PK", "freqHz": 150, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 5000, "gainDb": null, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Only directions are given: 'aggressive' mud cut around 150 Hz and a boost across 4-6 kHz (5000 Hz above is the centre of that stated range, not a number from the page). No dB values, no evidence; contradicts DoveSonic's low-mid boost."
+    },
+    {
+      "name": "Peace GUI 'Competitive Steps' (general FPS starting point)",
+      "author": "Joltfly, 2025-11-22",
+      "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games/",
+      "target": "Equalizer APO + Peace graphic EQ",
+      "filters": [
+        { "type": "GEQ", "freqHz": 60, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 125, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 5.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 2.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Not CoD-specific; unsourced; the same page elsewhere says to slightly cut 6-10 kHz, contradicting the +2 dB at 8 kHz."
+    },
+    {
+      "name": "Generic footstep recipe (all games incl. Warzone)",
+      "author": "FIFINE blog, 2026-06-24 (modified 2026-10-18)",
+      "url": "https://blog.fifinedesign.com/learn/how-to-hear-footsteps-audio-better/",
+      "target": "parametric EQ (Equalizer APO style), plus Windows bass boost ~150 Hz about +6 dB and Loudness Equalization on, spatial sound off",
+      "filters": [
+        { "type": "HP", "freqHz": 100, "gainDb": null, "q": null },
+        { "type": "HS", "freqHz": 1000, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 3700, "gainDb": -9.0, "q": 9.0 },
+        { "type": "PK", "freqHz": 10500, "gainDb": -9.0, "q": 9.0 }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Not game-specific; high-shelf boost amount not stated. The narrow cuts target flash/grenade ringing by the article's own description."
+    },
+    {
+      "name": "SteelSeries Sonar 'Call of Duty: Black Ops 6' / 'COD Warzone' game presets (and GadgetryTech custom profile)",
+      "author": "SteelSeries (official vendor presets); custom profile by YouTuber GadgetryTech promoted in the SteelSeries blog (2024-09-30)",
+      "url": "https://steelseries.com/blog/best-sonar-eq-settings-to-hear-footsteps-in-black-ops-6-warzone-1174",
+      "target": "SteelSeries Sonar 10-band parametric EQ (any headset)",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "high",
+      "comment": "Presets exist and are described as raising footsteps, lowering gun sound and (older MWII article) highlighting revive sounds, but no band values are published on any page opened; the GadgetryTech profile is distributed only as a Sonar import link. Values must be read inside the Sonar app - not found online. BO6-era; no Sonar article for BO7/MW4 was found."
+    },
+    {
+      "name": "In-game 'Headphone Bass Boost' / 'Headphones' / 'Treyarch Mix' / 'Sucker Punch' audio mixes",
+      "author": "Activision (in-game)",
+      "url": "https://www.oneesports.gg/call-of-duty/best-audio-settings-warzone-mw/",
+      "target": "in-game audio mix presets (EQ + dynamic range), not user-editable",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "high",
+      "comment": "Recorded here because they are the game's own EQ/compression presets and interact with any external EQ: Headphone Bass Boost already lifts lows, Home Theater lifts treble and widens dynamics. Exact curves are not published."
+    }
+  ],
+  "otherCues": [
+    { "cue": "reload / gear movement", "bands": "vendor places reload and gear detail in the 1.1-5.8 kHz peaks of its Warzone preset; generic sources put reloads in the 250 Hz-4 kHz midrange or at 4-5 kHz", "source": "https://dovesonic.com/guides/warzone-audio-settings-eq-guide" },
+    { "cue": "reload (generic statement)", "bands": "midrange 250 Hz-4 kHz together with footsteps and gunfire (SteelSeries generic table); Call of Duty named as a game where reload cues matter", "source": "https://steelseries.com/blog/best-eq-settings-for-gaming" },
+    { "cue": "parachute deploy and ascenders (Warzone)", "bands": "not published; audibility fixed 2024-11-16 so nearby parachute deployments can be heard", "source": "https://www.videogamer.com/news/warzone-season-1-audio-fixes" },
+    { "cue": "doors, self-revive cue", "bands": "not published; named as cues the recommended in-game settings are meant to keep audible", "source": "https://beebom.com/best-warzone-audio-settings" },
+    { "cue": "revive sounds", "bands": "not published; Sonar's CoD preset is said to emphasise them", "source": "https://steelseries.com/blog/how-to-hear-footsteps-better-in-call-of-duty-modern-warfare-2-with-sonar-893" },
+    { "cue": "proximity / spatial voice chat (MW4, Warzone)", "bands": "speech band (not specified); MW4 runs voices through the same reverb/occlusion tech; Embody Spatial Voice Chat positions voices and needs a Personalized profile", "source": "https://embody.co/pages/cod" },
+    { "cue": "plant / defuse, armor plates, killstreak call-ins", "bands": "not found", "source": "https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-dynamic-soundscape-audio-intel" }
+  ],
+  "confidence": "Overall: medium-high for spatialization and settings (official Activision blog plus Embody's own documentation, current through MW4/Warzone Season 1 of 2026-11); low for frequency data. Unknown / not found: (1) any official or independently documented footstep spectrogram - all Hz figures come from one EQ vendor or from generic guides, and they conflict (low-mid body boost vs 150 Hz cut + 4-6 kHz boost); (2) enemy vs own vs teammate spectral differences and per-surface spectra; (3) the EQ/compression curves of the in-game audio mixes and the full MW4 mix list (one pre-launch guide lists Headphones / Boost High / Boost Low / Home Theater, unconfirmed); (4) EHM default state and what the engine renders if Speaker Output follows a 5.1/7.1 Windows device; (5) band values of SteelSeries Sonar's CoD presets and of the GadgetryTech profile; (6) spectra of gunfire, killstreaks, plant/defuse and armor cues. Could not be opened (so not used as evidence): ExpertBeacon '100-300 Hz or 2-3 kHz' article (403), TheWearify preset page (expired TLS certificate; search snippet showed the same seven filters as DoveSonic's Warzone preset), Dot Esports BO7/MW4 guides (451), dtgre.com Ninja-perk article (403), PCGamingWiki (403), PC Gamer and Windows Central articles (body truncated). Web-search quota ran out before ArtIsWar / YouTube analyses and Japanese-language preset sites could be searched; no ArtIsWar band values were found.",
+  "allSources": [
+    { "url": "https://www.callofduty.com/blog/2024/10/call-of-duty-black-ops-6-dynamic-soundscape-audio-intel", "what": "Official Treyarch audio blog 2024-10-14: Project Acoustics, live-mix priority system, Enhanced Headphone Mode (HRTF), hearing accessibility options", "type": "official" },
+    { "url": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-mw4-warzone-season-1-patch-notes", "what": "Official Warzone Season 1 (MW4 era) notes: Zodiac footstep/occlusion improvement (2026-11-05), teammate footsteps lowered (2026-11-07)", "type": "official" },
+    { "url": "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes", "what": "Official MW4 Season 1 notes: audio fixes (gunfire near walls, Audio Mix description bug), no footstep mix change", "type": "official" },
+    { "url": "https://www.callofduty.com/patchnotes/2026/07/call-of-duty-bo7-warzone-season-05-patch-notes", "what": "Official Warzone Season 05 (BO7 era, 2026-07) notes: Supply Drone audio reduced, misc audio fixes", "type": "official" },
+    { "url": "https://www.callofduty.com/patchnotes/2026/04/call-of-duty-bo7-warzone-season-03-patch-notes", "what": "Official Warzone Season 03 (2026-04) notes: audio bug fixes only", "type": "official" },
+    { "url": "https://www.callofduty.com/patchnotes/2026/06/call-of-duty-bo7-warzone-season-04-patch-notes", "what": "Official Warzone Season 04 (2026-06) notes: no audio/footstep entries found", "type": "official" },
+    { "url": "https://www.callofduty.com/blog/2025/11/call-of-duty-black-ops-7-accessibility-features-settings", "what": "Official BO7 accessibility blog: Reduce Tinnitus Sound, Asymmetrical Hearing Compensation, Enhanced Headphone Mode carried over", "type": "official" },
+    { "url": "https://embody.co/blogs/gaming/decoding-enhanced-headphones-mode", "what": "Embody 2024-10-24: how EHM/HRTF works in-engine vs post-mix spatializers; Universal vs Personalized", "type": "official" },
+    { "url": "https://embody.co/pages/cod", "what": "Embody product page: supported titles (MW4, Warzone, BO7, BO6), pricing, Spatial Voice Chat, multibus spatial tuning", "type": "official" },
+    { "url": "https://embody.co/blogs/gaming/introducing-immerse-headphone-eq", "what": "Embody 2025-11-13: Immerse Headphone EQ inside EHM (140+ headphone models)", "type": "official" },
+    { "url": "https://support.embody.co/portal/en/kb/articles/recommended-audio-settings-for-enhanced-headphone-mode", "what": "Embody support: stereo output, no mono, no surround/multichannel, no other spatial audio", "type": "official" },
+    { "url": "https://support.embody.co/portal/en/kb/articles/platform-specific-audio-settings-ps5-xbox-pc", "what": "Embody support: per-platform list of spatial features to disable (Sonic, Atmos, DTS, 3D Audio, Audio Focus)", "type": "official" },
+    { "url": "https://support.embody.co/portal/en/kb/articles/no-difference-in-sound-when-toggling-ehm-on-off", "what": "Embody support: causes of EHM having no effect (mono, multichannel device, competing spatializer)", "type": "official" },
+    { "url": "https://support.embody.co/portal/en/kb/articles/enhanced-headphone-mode-with-dolby-atmos", "what": "Embody support: EHM and Dolby Atmos are not compatible", "type": "official" },
+    { "url": "https://www.turtlebeach.com/blog/why-audio-matters-in-call-of-duty-modern-warfare-4", "what": "Turtle Beach 2026-11-05 relaying Infinity Ward dev video: Triton + convolution reverb, occlusion in MW4", "type": "guide" },
+    { "url": "https://comicbook.com/gaming/news/call-of-duty-black-ops-6-pay-to-win-audio-embody", "what": "Press 2024-10-23 on EHM universal vs paid profile", "type": "guide" },
+    { "url": "https://steamcommunity.com/app/1938090/discussions/0/3777993814846826772", "what": "Steam thread 2023-02: Speaker Output reverting to Stereo, Atmos/Sonic receiving only 2.0 (MWII era)", "type": "forum" },
+    { "url": "https://dexerto.com/call-of-duty/warzone-dec-19-update-patch-notes-audio-adjustments-weapon-restriction-changes-3012572", "what": "2024-12-19 Warzone patch: footstep reverb reduced, own steps quieter, enemy steps louder", "type": "guide" },
+    { "url": "https://www.videogamer.com/news/warzone-season-1-audio-fixes", "what": "2024-11-16 Warzone patch: occlusion, enemy footstep, ascender, parachute audio fixes", "type": "guide" },
+    { "url": "https://charlieintel.com/call-of-duty/mw3-warzone-december-14-update-patch-notes-291919", "what": "2023-12-14 MWIII/Warzone patch: first-person and enemy footsteps rebalanced", "type": "guide" },
+    { "url": "https://www.dexerto.com/wikis/modern-warfare-4/best-audio-settings/", "what": "MW4 settings guide (2026): Audio Mix Headphones, Speaker Output Stereo, Loudness EQ steps", "type": "guide" },
+    { "url": "https://tier1settings.com/modern-warfare-4-best-audio-settings/", "what": "Pre-launch MW4 guide 2026-08-30 listing mix options (unconfirmed)", "type": "guide" },
+    { "url": "https://www.thespike.gg/warzone/beginner-guides/how-to-make-footsteps-louder", "what": "Warzone guide updated 2026-10-22: Headphones mix, EHM off initially, Loudness EQ, PS5 Audio Focus", "type": "guide" },
+    { "url": "https://www.setup.gg/game/warzone/best-audio-settings/", "what": "Warzone guide checked 2026-09-06: Treyarch Mix, mix descriptions, EHM testing method", "type": "guide" },
+    { "url": "https://beebom.com/best-warzone-audio-settings", "what": "Warzone guide updated 2025-12-31: Treyarch Mix, EHM off (Universal profile can muffle)", "type": "guide" },
+    { "url": "https://charlieintel.com/best-audio-settings-for-warzone-2/212059", "what": "Warzone guide 2025-02-03: Sucker Punch mix, EHM on", "type": "guide" },
+    { "url": "https://mitchcactus.co/blog/call-of-duty/black-ops-7-audio-settings-guide-how-to-hear-every-footstep/", "what": "BO7 guide 2025-12-04: Headphone Bass Boost vs Treyarch Mix, EHM test advice, Speaker Output Stereo", "type": "guide" },
+    { "url": "https://gamewave.fr/call-of-duty-black-ops-7/call-of-duty-black-ops-7-les-parametres-audio-parfaits-pour-bien-entendre-les-bruits-de-pas/", "what": "BO7 guide 2025-11-28 (French): Headphones or Treyarch mix, EHM on", "type": "guide" },
+    { "url": "https://www.gfinityesports.com/article/warzone-best-audio-settings", "what": "Warzone guide updated 2026-02-19: Headphones Bass Boost, Speaker Output Stereo", "type": "guide" },
+    { "url": "https://www.oneesports.gg/call-of-duty/best-audio-settings-warzone-mw/", "what": "2024-01-19 guide describing the six MWIII-era audio mixes and why Home Theater / not Bass Boost", "type": "guide" },
+    { "url": "https://earlygame.com/call-of-duty/best-audio-settings-warzone-2-footsteps-ps4-ps5-xbox-one-series-x-s-pc", "what": "2023-04-24 guide: Headphones mix, Loudness Equalization steps", "type": "guide" },
+    { "url": "https://tech4gamers.com/black-ops-7-sound-gameplay-more-immersive/", "what": "2025-11-22 descriptive article on BO7 sound layering and dynamic mix (no technical sources)", "type": "guide" },
+    { "url": "https://dovesonic.com/guides/warzone-audio-settings-eq-guide", "what": "Vendor Warzone guide (2026) with spectrum-derived bands and EQ preset", "type": "measurement" },
+    { "url": "https://dovesonic.com/static/presets/WarzoneEQ.txt", "what": "Raw Equalizer APO preset file for the DoveSonic Warzone EQ", "type": "measurement" },
+    { "url": "https://dovesonic.com/guides/modern-warfare-4-audio-settings-eq-guide", "what": "Vendor MW4 guide (2026) with band roles and EQ preset", "type": "measurement" },
+    { "url": "https://dovesonic.com/static/presets/ModernWarfare4EQ.txt", "what": "Raw Equalizer APO preset file for the DoveSonic MW4 EQ", "type": "measurement" },
+    { "url": "https://dovesonic.com/guides/astro-a50-gen-5-warzone-eq", "what": "Headset-specific Warzone guide (values member-locked; Command Center EQ flat, Dolby off, levelling 48-50%)", "type": "guide" },
+    { "url": "https://dovesonic.com/eq-presets", "what": "Index of DoveSonic preset files (free vs member-locked variants)", "type": "guide" },
+    { "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games/", "what": "2025-11-22 EQ guide: Warzone 150 Hz cut + 4-6 kHz boost, Peace 'Competitive Steps'", "type": "guide" },
+    { "url": "https://blog.fifinedesign.com/learn/how-to-hear-footsteps-audio-better/", "what": "2026 generic footstep EQ recipe applied to all games", "type": "guide" },
+    { "url": "https://steelseries.com/blog/best-sonar-eq-settings-to-hear-footsteps-in-black-ops-6-warzone-1174", "what": "SteelSeries 2024-09-30: Sonar BO6/Warzone presets and GadgetryTech profile (no band values)", "type": "guide" },
+    { "url": "https://steelseries.com/blog/how-to-hear-footsteps-better-in-call-of-duty-modern-warfare-2-with-sonar-893", "what": "SteelSeries 2023: Sonar CoD preset highlights footstep and revive sounds (no band values)", "type": "guide" },
+    { "url": "https://steelseries.com/blog/best-eq-settings-for-gaming", "what": "SteelSeries 2025-07-24: generic band roles (footsteps ~1-4 kHz)", "type": "guide" }
+  ]
+}

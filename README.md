@@ -1,0 +1,75 @@
+<p align="center"><img src="assets/icon-256.png" width="96" alt=""></p>
+<h1 align="center">T71 Studio</h1>
+<p align="center">An unofficial configuration tool for the <b>Qudelix-T71</b> USB DAC/amp, built for competitive FPS players.<br>
+<a href="README.ja.md">日本語</a></p>
+
+![FPS profiles screen](docs/screenshots/fps-profiles.png)
+
+> **Unofficial.** This project is not affiliated with, endorsed by, or supported by Qudelix, Inc.
+> "Qudelix" and "T71" are names of their respective owner and are used here only to say what the tool works with.
+> It talks to the device with the same commands the official app uses, as observed from that app. Use it at your own risk.
+
+## What it does
+
+| Screen | |
+|---|---|
+| **Equalizer** | Edit USR EQ (tone shaping) and SPK EQ (headphone correction), 10 bands each. Every write is read back from the device and compared. Save to / load from the T71's custom preset slots. |
+| **Headphone correction** | Pick your earphones or headphones from the [squig.link](https://squig.link/) measurement databases (about 23,000 entries), choose a target curve, and get an automatic 10-band correction for SPK EQ. |
+| **FPS profiles** | Per-title tone profiles for 10 games plus a generic one, in 2.0ch and 7.1ch versions. Can be combined with your headphone correction. |
+| **Profile manager** | Capture the current device settings, export / import profiles as files (own JSON format, or AutoEq-style `ParametricEQ.txt`). |
+| **Device settings** | USB mode (2.0ch / 7.1ch / PS5 / Switch), per-channel volumes for 7.1, DAC filter, gain and more. |
+
+Languages: 日本語, English, 简体中文, 繁體中文, 한국어, Español, Français, Deutsch, Português (Brasil), Русский.
+
+More screenshots: [home](docs/screenshots/home.png) · [equalizer](docs/screenshots/equalizer.png) · [device settings](docs/screenshots/device-settings.png)
+
+## Download and run
+
+1. Download `T71Studio.exe` from the [Releases](../../releases) page. No installation, and nothing else to install.
+2. Connect the T71 by USB. Close the official Qudelix app tab if it is open (two apps changing settings at once will disagree).
+3. Double-click `T71Studio.exe`. The app opens in its own window. Click **Connect to T71**.
+
+Closing the window quits the app. No device at hand? Click **Demo mode** to try every screen; nothing is written anywhere.
+
+Notes
+
+- Windows 10 / 11 only. The window is drawn by Microsoft Edge or Google Chrome (already present on Windows); if neither is found, the app opens in your default browser.
+- The executable is not code-signed, so Windows SmartScreen may show a warning the first time ("More info" → "Run anyway"). You can also build it yourself (below) or run it from source.
+- Everything runs locally. The app only goes online to read measurements from squig.link.
+- Before changing a lot, use **Profile manager → Capture** to save your current settings so you can go back.
+
+## About the FPS profiles
+
+The numbers are generated, not hand-tuned, from two kinds of material kept in this repository:
+
+- **Published information** for each title (developer statements and patch notes, published EQ presets, frequency analyses): about 330 sources and 75 presets, in [`analysis/research/`](analysis/research).
+- **Measurements of gameplay recordings** (currently Apex Legends: 92 recordings, about 600 minutes, split into firing / moving / standing still using the controller log): [`analysis/apex.json`](analysis/apex.json).
+
+What you should know before trusting them:
+
+- No game publishes the spectrum of enemy footsteps, and none of the published presets found comes with a reproducible measurement. The profiles keep only what several sources agree on, so the changes are modest (about 1–4 dB). Use the **Strength** slider if you want more.
+- The Apex measurement compares the player's own movement sounds with ambience and gunfire; it is not a measurement of enemy footsteps.
+- With ordinary headphones the T71 renders 7.1 by downmixing (USR EQ per channel group → downmix → SPK EQ), not with HRTF. The 7.1ch profiles therefore add small "directional band" cues (Blauert; So et al. 2011) to the front and back channel groups to help tell front from back. This is an extrapolation from research done with HRTF rendering and it varies between listeners; the **Spatial emphasis** slider turns it down or off.
+- Games change with patches. The research is dated 2026-12-02.
+
+Details (in Japanese): [docs/DEVELOPMENT.ja.md](docs/DEVELOPMENT.ja.md).
+
+## Run from source / build
+
+Requirements: Windows, Python 3.10+ (standard library only at run time). Node.js 20+ is needed only for the tests and tools.
+
+```
+python server.py          # start the app (same as the exe)
+node --test               # run the tests (no device or network needed)
+build.bat                 # build dist\T71Studio.exe (needs: pip install pyinstaller)
+```
+
+How it works: a small local server (`server.py`, bound to 127.0.0.1 only) serves the UI and relays HID reports between the page and the T71's vendor-defined HID interface. The protocol notes are in [`js/protocol.js`](js/protocol.js). Verified on firmware 1.5.9.
+
+## Contributing
+
+Bug reports with the firmware version and the communication log (Device settings → Communication log) are very welcome, especially from firmware versions other than 1.5.9. Translations live in [`js/locales/`](js/locales); the source strings are Japanese and `node --test` checks that every language is complete.
+
+## License
+
+[MIT](LICENSE). Measurement data from squig.link is not included in this repository; it is fetched at run time and belongs to the respective reviewers.

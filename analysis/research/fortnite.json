@@ -1,0 +1,183 @@
+{
+  "id": "fortnite",
+  "title": "Fortnite (Battle Royale / competitive)",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Unreal Engine with Epic's own Unreal Audio Engine (no Wwise: Fortnite is absent from the Wwise title list; Epic's own blog describes a GameSoundCon 2022 talk 'Unreal Engine Audio Systems in Fortnite' by Fortnite Audio Technical Director Seth Weedin). Unreal's default spatialization is speaker panning (stereo / 5.1 / 7.1); binaural (HRTF) rendering is a separate spatialization path. Which HRTF data set Fortnite's 3D Headphones mode uses: not found.",
+    "headphoneSpatialization": "Built-in binaural mode. Exact option: Settings > Audio > Sound > '3D Headphones' (On/Off). Added with Chapter 2 launch (reported 2019-10-18/19). Epic described it as improving spatialization of 'tactically important sounds' (above / below / behind) and recommended stereo headphones; press at the time called it true binaural audio, and Epic's own 2026 settings article calls it binaural audio built into Fortnite. Epic had already named HRTF filtering as a future avenue in its 2018-09-21 spatial-audio post. Default state: not found. At launch it did NOT work together with 'Visualize Sound Effects'; a 2022-01-04 report says that since Chapter 3 both can be enabled at once, and Epic's 2026-05-01 article recommends both On (a 2022 search-result snippet about v21.10 claimed the opposite, but that page could not be opened, so the newer Epic article is trusted). Not available on Switch/mobile per 2019-era reports (not re-verified). On PS5 it requires system-level 3D Audio to be enabled.",
+    "multichannelOutput": "Not confirmed by any Fortnite-specific primary source. What is established: Unreal's panner supports stereo, 5.1 and 7.1 output devices (Epic docs), and SteelSeries support states Fortnite 'automatically uses the audio settings configured on your Windows device'. Inference (not verified): with a 7.1 Windows device and 3D Headphones Off the game pans across surround channels; what happens to the binaural 3D Headphones render on a 7.1 device (folded to front L/R or disabled) is UNKNOWN and needs a channel-meter probe. Epic's doc only says binaural rendering is meant for headphones.",
+    "recommendedForHeadphones": "Stereo output + in-game 3D Headphones On, with every other virtualizer off. Epic (2026-05-01): use the technology built into Fortnite, not third-party software running in the background. prosettings.net (2024-05-13): if you own a 7.1/virtual-surround headset, switch it to its plain stereo profile and enable 3D Headphones. Tier1Settings (2026-06-21): Windows Spatial Sound Off, headset set to Stereo not 5.1/7.1, uninstall/disable Nahimic/Sonic Studio/DTS/Razer Surround because stacked processing adds reverb and blurs direction; only turn 3D Headphones Off if the headset applies its own hardware surround. Reason given everywhere: double spatial processing smears the HRTF cues. Counter-evidence: Razer Insider users (2024-2026) still report footsteps being hard to hear and drowned by gunshots/own steps regardless of settings.",
+    "sources": [
+      "https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026",
+      "https://gamesbeat.com/fortnite-spatial-audio/",
+      "https://www.slashgear.com/fortnites-new-3d-headphones-setting-makes-it-easier-to-track-enemies-18596201",
+      "https://www.nintendolife.com/news/2019/10/epic_improves_fortnites_audio_with_new_3d_headphones_option",
+      "https://www.fortnite.com/news/can-you-hear-me-walking-spatial-audio-updates?lang=en-US",
+      "https://www.sportskeeda.com/fortnite/fortnite-chapter-3-buffed-broken-audio-feature",
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/spatialization-overview-in-unreal-engine",
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-engine-overview-in-unreal-engine",
+      "https://www.unrealengine.com/en-US/blog/get-game-audio-tips-from-our-favorite-talks-at-gamesoundcon",
+      "https://support.steelseries.com/hc/en-us/articles/5646381373197-Setting-Up-Sonar-for-Fortnite",
+      "https://www.epicgames.com/help/c-202300000001636/c-202300000001719/how-do-i-enable-3d-headphones-in-fortnite-on-my-playstation-5-a202300000017341",
+      "https://prosettings.net/guides/best-fortnite-audio-settings/",
+      "https://tier1settings.com/fortnite-best-audio-settings/",
+      "https://en.wikipedia.org/wiki/Audiokinetic_Wwise"
+    ]
+  },
+  "inGameSettings": [
+    { "name": "3D Headphones", "recommended": "On (with stereo headphones; all external virtual surround off)", "why": "Built-in binaural rendering; gives above/below/behind cues. Epic explicitly prefers it over third-party software.", "source": "https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026" },
+    { "name": "Visualize Sound Effects", "recommended": "On (Epic 2026, prosettings 2024: 'most pros prefer On'); Tier1Settings lists Off as personal preference", "why": "Radial on-screen indicators for footsteps, gunfire, chests, vehicles; compensates for inconsistent positional audio. Since Chapter 3 it no longer blocks 3D Headphones (reported 2022-01-04). It is a visual aid, so it reduces how much the EQ has to carry.", "source": "https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026" },
+    { "name": "Sound Quality", "recommended": "High", "why": "Clearest cues; negligible cost on a gaming PC.", "source": "https://prosettings.net/guides/best-fortnite-audio-settings/" },
+    { "name": "Main Volume", "recommended": "100%", "why": "Other sliders scale from it; set loudness at the OS/headset instead.", "source": "https://prosettings.net/guides/best-fortnite-audio-settings/" },
+    { "name": "Sound Effects", "recommended": "100% (80-90% if the headset distorts)", "why": "Carries footsteps, building, chests, weapons.", "source": "https://prosettings.net/guides/best-fortnite-audio-settings/" },
+    { "name": "Music", "recommended": "0-20% (0% in Tier1Settings)", "why": "No competitive value; masks footsteps in quiet areas.", "source": "https://tier1settings.com/fortnite-best-audio-settings/" },
+    { "name": "Dialogue / Cinematics", "recommended": "0-20% or off", "why": "Immersion only.", "source": "https://prosettings.net/guides/best-fortnite-audio-settings/" },
+    { "name": "Voice Chat", "recommended": "balanced separately (10-80% prosettings; 30-50% Tier1Settings)", "why": "Keep comms from covering footsteps.", "source": "https://prosettings.net/guides/best-fortnite-audio-settings/" },
+    { "name": "Windows: Spatial sound / speaker configuration (outside the game)", "recommended": "Spatial sound Off, device set to Stereo, enhancements and vendor surround disabled", "why": "Stacked virtualization adds reverb/latency and blurs the game's own binaural cues.", "source": "https://tier1settings.com/fortnite-best-audio-settings/" },
+    { "name": "Dynamic range / night-mode style option", "recommended": null, "why": "No such option was found in any source for Fortnite (searched; not found).", "source": "https://prosettings.net/guides/best-fortnite-audio-settings/" }
+  ],
+  "footsteps": {
+    "summary": "No measured spectrogram or developer-stated frequency band for Fortnite footsteps was found. The only developer-level facts are qualitative: (1) since v6.00 (2018-09-27) footsteps got more high-frequency content so they can be pinpointed and are not drowned during combat; (2) elevation is encoded partly by PITCH and REVERB, not only by HRTF: steps below the listener sound 'echoey' and drop in pitch the farther below they are, steps above rise in pitch the higher they are. Vendor/guide statements place generic FPS footsteps at roughly 1-4 kHz with a low-mid thud, but none of those are Fortnite measurements.",
+    "bands": [
+      { "fromHz": null, "toHz": null, "role": "added high-frequency content for localization and to survive combat masking (no Hz given by Epic)", "evidence": "developer statement", "source": "https://www.fortnite.com/news/can-you-hear-me-walking-spatial-audio-updates?lang=en-US" },
+      { "fromHz": null, "toHz": null, "role": "elevation cue: pitch rises for steps above, falls for steps below; below-steps get an echo/basement character (no Hz given)", "evidence": "developer statement", "source": "https://www.fortnite.com/patch-notes/v6-00?lang=en-US" },
+      { "fromHz": 1000, "toHz": 4000, "role": "generic 'footsteps usually fall here' claim by SteelSeries (not Fortnite-specific, not measured)", "evidence": "single opinion", "source": "https://steelseries.com/blog/best-eq-settings-for-gaming" },
+      { "fromHz": null, "toHz": null, "role": "Fortnite step described as a low-mid thud followed by a shorter scrape/click; guide trims 100 Hz and 250 Hz only (no measurement)", "evidence": "single opinion", "source": "https://dovesonic.com/guides/fortnite-audio-settings-eq-guide" },
+      { "fromHz": null, "toHz": null, "role": "SteelSeries Sonar 'Fortnite' preset (with FaZe Megga): boosts footstep ranges for wood/concrete/water surfaces, cuts sub-bass and raises highs; numeric bands not published", "evidence": "single opinion", "source": "https://steelseries.com/blog/best-audio-settings-fortnite-valorant-and-csgo-781" }
+    ],
+    "notes": "Patch history (Epic primary sources): v6.00 2018-09-27 - above/below contrast via pitch + echo, slightly louder occluded steps. v8.00 2019-02-27 - more distinct sound for above footsteps, above/below travel distance retuned, timing fixed under load. v8.01 (announced 2019-03-01/02, per press) - footsteps blend between above/below layers instead of switching abruptly; occlusion trace from the enemy's head so line-of-sight steps are not muffled. v9.10 2019-05-22 - volume of nearby enemy footsteps and landing sounds NOT in line of sight boosted; material-specific footstep audio fixed on build-piece edges (so footsteps are surface dependent: wood/stone/metal builds, terrain, water). Chapter 2 (2019-10) - 3D Headphones. No 2024-2026 footstep audio patch was found. Enemy vs teammate vs own-footstep mix differences: not found in any source (users complain their own steps and gunshots drown enemy steps - Razer Insider 2024-2026). Movement state matters: sprint loudest, crouch-walk nearly silent (guide, 2026). Because elevation uses pitch shift, a narrow high-Q EQ boost could over- or under-emphasise steps depending on their height; broad, gentle shaping is the safer inference (INFERENCE, not from a source).",
+    "sources": [
+      "https://www.fortnite.com/news/can-you-hear-me-walking-spatial-audio-updates?lang=en-US",
+      "https://www.fortnite.com/patch-notes/v6-00?lang=en-US",
+      "https://www.fortnite.com/patch-notes/v8-00?lang=en-US",
+      "https://www.fortnite.com/patch-notes/v9-10?lang=en-US",
+      "https://comicbook.com/gaming/news/fortnite-audio-improvements-new-update",
+      "https://dexerto.com/fortnite/major-fortnite-audio-improvements-coming-soon-v8-01-patch-415588",
+      "https://www.pcgamesn.com/fortnite/fortnite-footsteps?tw=PCGN",
+      "https://insider.razer.com/razer-support-45/cant-hear-footsteps-with-the-blackshark-v2-on-fortnite-what-thx-spatial-audio-to-use-56380",
+      "https://gamertagmythras.com/blog/fortnite/fortnite-audio-settings-guide"
+    ]
+  },
+  "maskers": [
+    { "sound": "gunfire (own and nearby)", "bands": "not published", "notes": "Epic's 2018 post names gunfire and harvesting as the sounds that drown footsteps; v8.01 tightened the standard AR tail so it is less overbearing for the shooter; v8.00 made carried-weapon sounds stereo. v9.10 fixed weapon fire ducking building sounds. Users (2024) report gunshots and own footsteps masking enemy steps.", "source": "https://www.fortnite.com/news/can-you-hear-me-walking-spatial-audio-updates?lang=en-US" },
+    { "sound": "harvesting / pickaxe and building, edits, destruction", "bands": "not published", "notes": "v9.10: tighter spatialization of close-range enemy pickaxe, enemy pickaxe now plays from the impact point, clearer sound when an enemy confirms an edit within ~2 tiles. v8.01: enemy destruction of your build piece made much louder. These are cues as well as maskers.", "source": "https://www.fortnite.com/patch-notes/v9-10?lang=en-US" },
+    { "sound": "explosions / vehicles / low rumble", "bands": "generic: bass 20-250 Hz (SteelSeries band table); guide trims 100 Hz (-3 dB) for this reason; no Fortnite measurement", "notes": "DoveSonic: on bass-heavy headsets, vehicle/effect rumble masks the first (thud) part of a step.", "source": "https://dovesonic.com/guides/fortnite-audio-settings-eq-guide" },
+    { "sound": "music / emote music", "bands": "not published (full-range)", "notes": "All guides set Music to 0-20%; emote music is prioritized/stereo only in the front-end (v9.10).", "source": "https://tier1settings.com/fortnite-best-audio-settings/" },
+    { "sound": "storm / ambience", "bands": "not found", "notes": "v6.00 added rain and lightning to the storm visuals as it intensifies; no audio spectrum information was found.", "source": "https://www.fortnite.com/patch-notes/v6-00?lang=en-US" }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "Fortnite (Sonar game preset, a.k.a. 'Fortnite by FaZe' in the Arctis Companion App)",
+      "author": "SteelSeries with FaZe Megga",
+      "url": "https://steelseries.com/blog/best-audio-settings-fortnite-valorant-and-csgo-781",
+      "target": "SteelSeries Sonar 10-band parametric EQ (PC) / Arctis Companion App (console)",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "high",
+      "comment": "Official vendor preset, but the band values are NOT published on any page that could be opened (only the description: boost footstep ranges for wood/concrete/water, emphasize consumable-drinking sounds, reduce sub-bass, raise highs). Values must be read out of the Sonar app. Articles dated 2022-05-23 and 2024-11-07."
+    },
+    {
+      "name": "Fortnite Starter EQ (FortniteStarterEQ.txt)",
+      "author": "DoveSonic (vendor of DoveSonicEQ; page marked 2026)",
+      "url": "https://dovesonic.com/guides/fortnite-audio-settings-eq-guide",
+      "target": "PC parametric EQ (DoveSonicEQ / Equalizer APO style)",
+      "filters": [
+        { "type": "PK", "freqHz": 100, "gainDb": -3.0, "q": 0.8 },
+        { "type": "PK", "freqHz": 250, "gainDb": -1.5, "q": 1.0 }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Only Fortnite-specific numeric preset found. Cut-only, no measurement shown, promotional page; the downloadable file may contain more bands that were not inspected."
+    },
+    {
+      "name": "Balanced Footstep Enhancement Profile (GENERIC, not Fortnite-specific)",
+      "author": "walkthroughs.games (2026-02-01)",
+      "url": "https://walkthroughs.games/blog/best-eq-settings-for-gaming-hear-footsteps-fast",
+      "target": "Equalizer APO + Peace",
+      "filters": [
+        { "type": "PK", "freqHz": 317, "gainDb": 4.0, "q": 3.0 },
+        { "type": "PK", "freqHz": 1288, "gainDb": 7.0, "q": 3.7 },
+        { "type": "PK", "freqHz": 2432, "gainDb": 6.5, "q": 5.7 },
+        { "type": "PK", "freqHz": 4140, "gainDb": 4.5, "q": 6.0 },
+        { "type": "PK", "freqHz": 6800, "gainDb": 5.0, "q": 8.9 }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Generic FPS preset with no derivation; article only says battle royale titles should focus on 2-5 kHz. Included for reference, do not treat as Fortnite evidence."
+    },
+    {
+      "name": "Aggressive Competitive Profile (GENERIC, not Fortnite-specific)",
+      "author": "walkthroughs.games (2026-02-01)",
+      "url": "https://walkthroughs.games/blog/best-eq-settings-for-gaming-hear-footsteps-fast",
+      "target": "Equalizer APO + Peace",
+      "filters": [
+        { "type": "PK", "freqHz": 203, "gainDb": 6.0, "q": 1.87 },
+        { "type": "PK", "freqHz": 2385, "gainDb": 6.0, "q": 2.87 },
+        { "type": "PK", "freqHz": 4378, "gainDb": 6.0, "q": 1.24 }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Generic, unsourced."
+    },
+    {
+      "name": "Peace GUI starting profile (GENERIC, not Fortnite-specific)",
+      "author": "Joltfly (2025-11-22)",
+      "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games",
+      "target": "Equalizer APO + Peace graphic bands",
+      "filters": [
+        { "type": "GEQ", "freqHz": 60, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 125, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 5.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 2.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Generic 'cut 60-125 Hz, lift 2-4 kHz' recipe, no measurements, internally inconsistent article; does not cover Fortnite."
+    }
+  ],
+  "otherCues": [
+    { "cue": "chest hum", "bands": "frequency not published; listed by press in 2019 as one of the sounds 3D Headphones helps localize; also shown by Visualize Sound Effects", "source": "https://gamesbeat.com/fortnite-spatial-audio/" },
+    { "cue": "enemy glider / skydiving", "bands": "frequency not published; doppler pitch sweep ('car pass-by') since v6.00, open/close sounds audible from farther, distant-perspective layer added v8.00, in-air loop starts sooner since v9.10", "source": "https://www.fortnite.com/patch-notes/v6-00?lang=en-US" },
+    { "cue": "enemy jump / landing", "bands": "not published; landing sounds of occluded enemies boosted and minimum landing velocity lowered in v9.10", "source": "https://www.fortnite.com/patch-notes/v9-10?lang=en-US" },
+    { "cue": "enemy edit confirm / build destruction / pickaxe hits", "bands": "not published; edit-confirm sound within ~2 tiles added v9.10; enemy destruction of own builds louder since v8.01", "source": "https://www.fortnite.com/patch-notes/v9-10?lang=en-US" },
+    { "cue": "consumables (drinking shields) / heals / reloads", "bands": "not published; SteelSeries Fortnite preset is explicitly tuned to emphasize enemy drinking sounds", "source": "https://steelseries.com/blog/best-audio-settings-fortnite-valorant-and-csgo-781" },
+    { "cue": "incoming rocket", "bands": "not published; extra warning layer when the rocket is heading toward you (v8.00)", "source": "https://www.fortnite.com/patch-notes/v8-00?lang=en-US" },
+    { "cue": "shield break / headshot", "bands": "not published; new shield-break sound v8.00, combined headshot+shield-break sound v9.10", "source": "https://www.fortnite.com/patch-notes/v8-00?lang=en-US" },
+    { "cue": "reboot van, vehicles, distant gunfire", "bands": "not published; all shown by Visualize Sound Effects (reboot visible from ~200 m in Chapter 3 report)", "source": "https://www.sportskeeda.com/fortnite/fortnite-chapter-3-buffed-broken-audio-feature" }
+  ],
+  "confidence": "Spatial/settings: medium-high (Epic primary sources 2018-2019 plus Epic's own 2026-05-01 settings article). Footstep frequency content: LOW - no spectrogram, no stated Hz band and no measurement-backed EQ exists in any source that could be opened; only qualitative developer statements (more high-frequency content; elevation encoded by pitch and echo). Published EQ presets: LOW - the only authoritative one (SteelSeries Sonar 'Fortnite' by FaZe Megga) has no published numbers; one low-reliability Fortnite-specific numeric preset found. Still unknown / needs probing: actual footstep spectrum per surface and per elevation, enemy vs own/teammate mix, which HRTF is used, default state of 3D Headphones, behaviour on a 7.1 Windows device, any 2024-2026 audio patches, Sonar preset band values. Reddit and YouTube could not be opened from this environment, so measurement threads/videos there are not covered.",
+  "allSources": [
+    { "url": "https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026", "what": "Epic's own competitive settings article (2026-05-01): 3D Headphones On, Visualize Sound Effects On, use built-in binaural not third-party", "type": "official" },
+    { "url": "https://www.fortnite.com/news/can-you-hear-me-walking-spatial-audio-updates?lang=en-US", "what": "Epic spatial audio plan (2018-09-21): more HF content in footsteps, above/below contrast, glider doppler, HRTF as future avenue", "type": "official" },
+    { "url": "https://www.fortnite.com/patch-notes/v6-00?lang=en-US", "what": "v6.00 patch notes (2018-09-27): pitch/echo elevation processing of footsteps, glider audio", "type": "official" },
+    { "url": "https://www.fortnite.com/patch-notes/v8-00?lang=en-US", "what": "v8.00 patch notes (2019-02-27): above/below footstep improvements, other cue changes", "type": "official" },
+    { "url": "https://www.fortnite.com/patch-notes/v9-10?lang=en-US", "what": "v9.10 patch notes (2019-05-22): occluded footsteps/landing louder, pickaxe spatialization, edit sound", "type": "official" },
+    { "url": "https://www.epicgames.com/help/c-202300000001636/c-202300000001719/how-do-i-enable-3d-headphones-in-fortnite-on-my-playstation-5-a202300000017341", "what": "Epic help: 3D Headphones on PS5 requires system 3D Audio", "type": "official" },
+    { "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/spatialization-overview-in-unreal-engine", "what": "Unreal docs: panning vs binaural (HRTF) spatialization, binaural only suits headphones", "type": "official" },
+    { "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-engine-overview-in-unreal-engine", "what": "Unreal docs: panner supports stereo/5.1/7.1, HRTF via spatialization plugins", "type": "official" },
+    { "url": "https://www.unrealengine.com/en-US/blog/get-game-audio-tips-from-our-favorite-talks-at-gamesoundcon", "what": "Epic blog (2022-12-08): 'Unreal Engine Audio Systems in Fortnite' talk by Fortnite Audio Technical Director", "type": "official" },
+    { "url": "https://gamesbeat.com/fortnite-spatial-audio/", "what": "3D Headphones launch coverage (2019-10-18): stereo headphones, chest hum, incompatibility with Visualize at launch", "type": "guide" },
+    { "url": "https://www.slashgear.com/fortnites-new-3d-headphones-setting-makes-it-easier-to-track-enemies-18596201", "what": "3D Headphones launch coverage (2019-10-18): binaural audio, menu path", "type": "guide" },
+    { "url": "https://www.nintendolife.com/news/2019/10/epic_improves_fortnites_audio_with_new_3d_headphones_option", "what": "3D Headphones launch coverage (2019-10-19) quoting Epic: stereo headphones recommended, not with Visualize", "type": "guide" },
+    { "url": "https://www.sportskeeda.com/fortnite/fortnite-chapter-3-buffed-broken-audio-feature", "what": "2022-01-04: Chapter 3 lets 3D audio and Visualize Sound Effects run together; visual range buffed", "type": "guide" },
+    { "url": "https://comicbook.com/gaming/news/fortnite-audio-improvements-new-update", "what": "v8.01 audio plan (2019-03-02): footstep layer blending, occlusion trace, AR tail", "type": "guide" },
+    { "url": "https://dexerto.com/fortnite/major-fortnite-audio-improvements-coming-soon-v8-01-patch-415588", "what": "v8.01 audio changes summary", "type": "guide" },
+    { "url": "https://www.pcgamesn.com/fortnite/fortnite-footsteps?tw=PCGN", "what": "Season 6 footstep/glider audio plan summary (2018-09-22)", "type": "guide" },
+    { "url": "https://www.engadget.com/2018/09/21/fortnite-season-6-spatial-audio-cues/", "what": "Season 6 audio plan summary (2018-09-21)", "type": "guide" },
+    { "url": "https://prosettings.net/guides/best-fortnite-audio-settings/", "what": "prosettings.net audio settings guide (modified 2024-05-13)", "type": "guide" },
+    { "url": "https://tier1settings.com/fortnite-best-audio-settings/", "what": "Competitive audio settings incl. Windows stereo/spatial advice (2026-06-21)", "type": "guide" },
+    { "url": "https://gamertagmythras.com/blog/fortnite/fortnite-audio-settings-guide", "what": "Audio settings and cue-reading guide (2026-06-07, updated 2026-11-01)", "type": "guide" },
+    { "url": "https://fortnite3.com/guides/audio-visual-settings-guide/", "what": "Short settings guide (2026-08-27): HRTF/3D audio on for stereo headsets", "type": "guide" },
+    { "url": "https://steelseries.com/blog/best-audio-settings-fortnite-valorant-and-csgo-781", "what": "SteelSeries Sonar Fortnite preset description (2022-05-23), no numbers", "type": "guide" },
+    { "url": "https://steelseries.com/blog/best-audio-for-fortnite-on-console-1198", "what": "SteelSeries 'Fortnite by FaZe' console preset (2024-11-07), no numbers", "type": "guide" },
+    { "url": "https://support.steelseries.com/hc/en-us/articles/5646381373197-Setting-Up-Sonar-for-Fortnite", "what": "SteelSeries support: Sonar setup; Fortnite follows the Windows device settings", "type": "guide" },
+    { "url": "https://steelseries.com/blog/best-eq-settings-for-gaming", "what": "SteelSeries generic band table (2025-07-24): footsteps ~1-4 kHz", "type": "guide" },
+    { "url": "https://dovesonic.com/guides/fortnite-audio-settings-eq-guide", "what": "DoveSonic Fortnite guide with a 2-band starter EQ (2026)", "type": "guide" },
+    { "url": "https://walkthroughs.games/blog/best-eq-settings-for-gaming-hear-footsteps-fast", "what": "Generic footstep EQ profiles with Q values (2026-02-01)", "type": "guide" },
+    { "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games", "what": "Generic footstep EQ recipe (2025-11-22)", "type": "guide" },
+    { "url": "https://insider.razer.com/razer-support-45/cant-hear-footsteps-with-the-blackshark-v2-on-fortnite-what-thx-spatial-audio-to-use-56380", "what": "User reports 2024-2026: footsteps drowned by gunshots/own steps, no fix", "type": "forum" },
+    { "url": "https://insider.razer.com/audio-10/best-thx-spatial-audio-settings-blackshark-v2-fortnite-27909", "what": "User thread 2021 on THX Spatial for Fortnite, no numeric settings", "type": "forum" },
+    { "url": "https://en.wikipedia.org/wiki/Audiokinetic_Wwise", "what": "Wwise title list: PUBG listed, Fortnite not listed", "type": "guide" }
+  ]
+}

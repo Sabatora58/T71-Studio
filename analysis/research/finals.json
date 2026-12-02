@@ -1,0 +1,129 @@
+{
+  "id": "finals",
+  "title": "THE FINALS",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Not established from an opened source. Embark's own audio material (Meet the Makers: Audio, 2023) does not name the engine audio path or middleware (Wwise / Unreal native), and no technical talk on the game's audio pipeline was found. [UNKNOWN]",
+    "headphoneSpatialization": "No documented user-facing HRTF/binaural toggle. The Audio > Output settings group consists of 'Output Mode', 'Audio Output Device' (PC only) and 'Night Mode' (On/Off) per the community wiki settings page (last edited 2026-10-21); guides name the headphone value of Output Mode as 'Stereo/Headphones'. Some third-party guides mention a 'Spatial audio / 3D Audio' or 'Dynamic Range' option, but these do not appear in the wiki's settings list and look like generic or mistaken advice. Spatial behaviour is tuned by Embark through attenuation/occlusion and dedicated effects rather than a selectable HRTF: update 12.0.0 (2026-10-20) updated spatial audio occlusion and attenuation for weapons, footsteps and destruction, made footsteps easier to pinpoint left/right, and gave footsteps coming from above a dedicated overhead effect. Whether the stereo headphone mix uses HRTF filtering internally is not stated anywhere [UNKNOWN].",
+    "multichannelOutput": "Not documented. The other values of 'Output Mode' and whether the game emits discrete 5.1/7.1 when Windows is set to 7.1 were not found. Indirect evidence only: Embark's console help page lists Dolby Atmos / Windows Sonic / DTS as formats that may cause problems and advises switching to Stereo; its PC help page lists Sonar, Equalizer APO, Dolby Atmos for Headphones, Razer THX Spatial Audio etc. as software to disable when troubleshooting; a 2023 Steam thread reports audio dropouts specifically with multichannel sound-card outputs. Needs an in-game probe.",
+    "recommendedForHeadphones": "Output Mode = Stereo/Headphones and Night Mode = Off (prosettings.net 2025-01; other settings guides agree). Do not stack several virtual-surround layers; test any spatial processing on/off and keep whichever gives faster direction calls (tier1settings 2026-03). No developer statement recommending or discouraging external virtual 7.1 was found beyond the troubleshooting advice to fall back to stereo.",
+    "sources": [
+      "https://www.thefinals.wiki/wiki/Settings",
+      "https://prosettings.net/guides/the-finals-options",
+      "https://www.thefinals.wiki/wiki/Update:12.0.0",
+      "https://patched.gg/games/the-finals/prime-time",
+      "https://id.embark.games/the-finals/support/faq/210-troubleshooting-audio-issues-%E2%80%93-playstation-xbox",
+      "https://id.embark.games/the-finals/support/faq/24-troubleshooting-audio-issues--pc",
+      "https://steamcommunity.com/app/2073850/discussions/0/4031347929698713523",
+      "https://tier1settings.com/the-finals-best-audio-settings/",
+      "https://www.thefinals.wiki/wiki/Meet_The_Makers%CB%90_Audio"
+    ]
+  },
+  "inGameSettings": [
+    { "name": "Output Mode", "recommended": "Stereo/Headphones", "why": "Correct mix target for headsets, IEMs and headphones.", "source": "https://prosettings.net/guides/the-finals-options" },
+    { "name": "Night Mode", "recommended": "Off (with headphones)", "why": "It is a dynamic-range normaliser meant for speakers so that explosions are not far louder than footsteps; guides say it is unnecessary on a headset. Note for EQ work: turning it On would compress loud maskers relative to footsteps, which is a legitimate alternative to an external compressor - no source measured its effect.", "source": "https://prosettings.net/guides/the-finals-options" },
+    { "name": "SFX Volume", "recommended": "100", "why": "Contains every enemy-made sound (footsteps, gunfire, gadgets).", "source": "https://prosettings.net/guides/the-finals-options" },
+    { "name": "Music Volume", "recommended": "0 or low", "why": "No tactical information; masks quiet cues.", "source": "https://prosettings.net/guides/the-finals-options" },
+    { "name": "Dialogue Volume", "recommended": "low to medium (40-70 across guides)", "why": "Contestant barks occasionally carry information but most lines do not.", "source": "https://prosettings.net/guides/the-finals-options" },
+    { "name": "Commentator Volume", "recommended": "low (separate slider since update 3.0.0); dynamic commentary can be disabled since 12.0.0", "why": "Commentary overlaps the busiest moments of a round; Embark itself had to rebalance destruction vs commentary in 12.0.0.", "source": "https://www.thefinals.wiki/wiki/Update:3.0.0" },
+    { "name": "Master Volume", "recommended": "70-80 (guide values range 40-80)", "why": "Personal loudness; no competitive effect.", "source": "https://tier1settings.com/the-finals-best-audio-settings/" },
+    { "name": "Windows / headset software (outside the game)", "recommended": "Stereo device, one spatial layer at most, enhancements you do not need off", "why": "Embark's troubleshooting pages treat surround formats and third-party audio software as common causes of problems.", "source": "https://id.embark.games/the-finals/support/faq/24-troubleshooting-audio-issues--pc" }
+  ],
+  "footsteps": {
+    "summary": "No published frequency measurement (spectrogram, band statement) of THE FINALS footsteps was found - neither from Embark nor from the community. What is documented is qualitative and comes from patch notes. As of update 12.0.0 (Season 12, 2026-10-20) all surfaces received new or remixed footstep sounds that are slightly louder and brighter (more high-frequency content than before), with loudness evened out across surfaces (grass, sand and dirt are no longer much quieter than hard floors); Light, Medium and Heavy builds have distinct footstep sounds; enemy footsteps are louder than your own (gap slightly increased) and teammates' are slightly quieter than your own; steps from above use a dedicated overhead effect; an extra audio layer that used to play with enemy footsteps was removed; landings are louder and weightier. Because this rework is only weeks old, any EQ advice or preset published before 2026-10-20 was tuned against different footstep audio.",
+    "bands": [
+      { "fromHz": 2500, "toHz": 5000, "role": "boost region of the only numeric THE FINALS footstep preset found (+2.5 dB at 2.5 kHz, +1.5 dB at 5 kHz); the preset is declared 'not measured' and is identical to the project's generic shooter preset except for a stronger bass cut", "evidence": "single opinion", "source": "https://raw.githubusercontent.com/luanfernandes/eqloadout/main/presets/eql-thefinals-footsteps.txt" },
+      { "fromHz": null, "toHz": null, "role": "footsteps made 'slightly brighter and louder' in 12.0.0 - direction of the spectral change only, no numbers", "evidence": "developer statement", "source": "https://www.thefinals.wiki/wiki/Update:12.0.0" }
+    ],
+    "notes": "Patch history: 1.6.0 (2024-01-31) updated footstep audio and mix for player, teammates and enemies so friendlies, enemies and your own steps are easier to tell apart; 2.0.0 (2024-03) improved footstep audio for pistol users; April 2024 community complaints (teammates pinpoint-clear, enemies nearly inaudible, own steps overpowering, front/back confusion); 2.6.0 (about 2024-05-02) raised enemy footstep priority and tweaked attenuation and occlusion to make them easier to hear; 7.0.0 (Season 7, exact date not on the opened page) reprioritised all game sounds to stop footsteps being culled when too many sounds play at once; 9.9.0 fixed riot-shield footstep inconsistencies; 12.0.0 (2026-10-20) full footstep rework plus spatial occlusion/attenuation update; 12.1.0 (2026-10-29) and 12.3.0 (2026-11-12) contain no further footstep changes. Vertical cue: the 12.0.0 'overhead effect' is a designed timbre/effect difference for steps above you (nature of the effect and its spectrum not published; nothing equivalent is documented for steps below). Voice-count culling under heavy destruction/combat was an acknowledged cause of missing footsteps before Season 7 - an EQ cannot recover culled sounds."
+  },
+  "maskers": [
+    { "sound": "gunfire / combat and voices", "bands": "mainly mid-range according to Embark's audio team (2023); no numeric spectrum published", "notes": "The kill-confirmation sound was deliberately layered in bass and treble and time-offset so it is not masked by gunshot and grenade transients - which implies the mids are the congested region during fights. Update 10.0.0 tightened limits on damage and hit-indicator sounds to improve clarity and prevent dropouts.", "source": "https://www.thefinals.wiki/wiki/Meet_The_Makers%CB%90_Audio" },
+    { "sound": "destruction (building collapse, debris)", "bands": "not published; a community preset author assumes heavy low-end energy and cuts 120 Hz by 4 dB (opinion, not measured)", "notes": "Embark says destruction and environment sounds are shaped by frequency content and duration so that chaos builds in a controlled way. Season 12 (2026-10-20) shipped a destruction overhaul with new destruction audio and updated occlusion/attenuation for destruction sounds, and rebalanced destruction vs commentary so commentary stays clear - so the destruction masker itself changed very recently.", "source": "https://www.thefinals.wiki/wiki/Update:12.0.0" },
+    { "sound": "explosions and loud dynamics", "bands": "not published", "notes": "Explosions are far louder than footsteps by design; Night Mode exists to normalise this for speaker users. Aggressive-sounding design is reserved for anything that can damage the player (frag bounce etc.).", "source": "https://prosettings.net/guides/the-finals-options" },
+    { "sound": "commentary, crowd and music", "bands": "not published", "notes": "Scotty/June commentary, a gameplay-driven crowd 'hype' system (cheers on cash-outs, destruction, eliminations) and the soundtrack all sit on top of gameplay audio; each has its own volume slider (Music, Commentator, Dialogue). End-of-round commentary was made louder in 7.0.0; dynamic name-calling commentary arrived in 12.0.0 and can be disabled.", "source": "https://www.thefinals.wiki/wiki/Update:7.0.0" },
+    { "sound": "own and teammate footsteps", "bands": "not published", "notes": "Historically the player's own steps and teammates' steps masked enemy steps (April 2024 complaints). Since 12.0.0 enemies are mixed louder than own steps and teammates quieter than own.", "source": "https://www.videogamer.com/news/the-finals-must-fix-major-issue-worse-than-any-other-multiplayer-game" }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "Footsteps (eql-thefinals-footsteps.txt)",
+      "author": "luanfernandes / EQ Loadout project (vote issue opened 2026-10-28)",
+      "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/main/presets/eql-thefinals-footsteps.txt",
+      "target": "Equalizer APO (applied on top of headphone correction)",
+      "filters": [
+        { "type": "LS", "freqHz": 120, "gainDb": -4.0, "q": 0.7 },
+        { "type": "PK", "freqHz": 400, "gainDb": -1.5, "q": 1.0 },
+        { "type": "PK", "freqHz": 2500, "gainDb": 2.5, "q": 1.0 },
+        { "type": "PK", "freqHz": 5000, "gainDb": 1.5, "q": 1.2 }
+      ],
+      "preampDb": -2.5,
+      "reliability": "low",
+      "comment": "Only concrete numeric preset for THE FINALS that could be opened. The repository README states its presets are starting points from common advice and 'not measured or tested curves'; this one equals the project's generic competitive-shooter preset (LS 120 Hz -3 dB, PK 400 -1.5, PK 2500 +2.5, PK 5000 +1.5 Q 1.5) with the bass shelf deepened to -4 dB 'because destruction low end is heavy'."
+    },
+    {
+      "name": "DRAGONS EYE V1.1 (Astro A50 Gen 5 / A50 X)",
+      "author": "PLANET POTARA (YouTube)",
+      "url": "https://www.youtube.com/watch?v=fUQ-Y2BfnAg",
+      "target": "Logitech G HUB EQ for Astro A50 Gen 5 / A50 X",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "medium",
+      "comment": "Published 2025-12-14 by a well-known Astro preset maker. The band values are shown only inside the video (not in the description) and could not be read, so no numbers are recorded. Pre-dates the 2026-10 footstep rework."
+    },
+    {
+      "name": "PREDATOR (Astro A40 / A50, incl. 10-band variants)",
+      "author": "PLANET POTARA (YouTube)",
+      "url": "https://www.youtube.com/watch?v=-ocQML0a4xw",
+      "target": "Astro Command Center (A40/A50 Gen 3-4, mod kit variants); 10-band versions intended for Equalizer APO/Peace, Dolby Access, Sound Blaster, Sonar",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "medium",
+      "comment": "Published 2023-12-10 (launch week). Description says to keep in-game/device Dolby off, Dolby Access spatial optional, Loudness EQ optional. Band values are only visible in the video and were not readable; tuned against the launch-era footstep audio, which has since been reworked three times."
+    }
+  ],
+  "otherCues": [
+    { "cue": "kill / elimination confirmation sound", "bands": "layered in both bass and treble and offset in time so it is not masked by mid-range gunfire (developer statement, no Hz values)", "source": "https://www.thefinals.wiki/wiki/Meet_The_Makers%CB%90_Audio" },
+    { "cue": "grenades and gadgets", "bands": "not published; each gadget has a distinct signature - frag bounces sound aggressive, flashbangs metallic and hollow, smoke grenades can-like", "source": "https://www.thefinals.wiki/wiki/Meet_The_Makers%CB%90_Audio" },
+    { "cue": "Evasive Dash, melee attacks", "bands": "not published; 12.0.0 changed dash falloff so dashes around/behind you are easier to hear and reduced ducking of melee sounds while you are taking damage", "source": "https://www.thefinals.wiki/wiki/Update:12.0.0" },
+    { "cue": "dematerialize / rematerialize", "bands": "not published; loudness tweaked in 2.6.0", "source": "https://www.thefinals.wiki/wiki/Update:2.6.0" },
+    { "cue": "cash-out / coins / crowd", "bands": "not published; coin sounds are real coin recordings, crowd reacts to cash-outs and eliminations", "source": "https://www.thefinals.wiki/wiki/Meet_The_Makers%CB%90_Audio" },
+    { "cue": "doors, jump pad, pings, reloads", "bands": "not published; silent door-opening bug fixed in 12.3.0 (2026-11-12); jump pad idle/destroy sounds, distinct ping start/cancel sounds and several reload-sound fixes in 10.0.0", "source": "https://patchbot.io/games/the-finals/articles/2212-update-1230" },
+    { "cue": "landing from height", "bands": "not published; louder and weightier since 12.0.0", "source": "https://www.thefinals.wiki/wiki/Update:12.0.0" }
+  ],
+  "confidence": "low for anything frequency-related, medium for settings and patch history. Established: in-game audio option set (Output Mode, Night Mode, five volume sliders), the consistent Stereo/Headphones + Night Mode Off recommendation, and the footstep patch chronology up to the Season 12 rework of 2026-10-20 (enemy > own > teammate loudness, brighter/louder steps, class-specific sounds, overhead effect, occlusion/attenuation update). Unknown / not found: any measured footstep, gunfire or destruction spectrum; audio middleware and whether headphone output is HRTF-processed; the full list of Output Mode values and 5.1/7.1 behaviour; what exactly Night Mode does to the signal; an official SteelSeries Sonar (or other vendor) THE FINALS preset - none was found in search results but the Sonar in-app list was not checkable; numeric values of the PLANET POTARA Astro presets. Because footsteps, occlusion and destruction audio all changed on 2026-10-20, every pre-Season-12 preset and guide should be treated as outdated; a fresh in-game capture is the only way to get reliable bands. The web-search quota ran out before Reddit/YouTube measurement posts for this game could be searched further.",
+  "allSources": [
+    { "url": "https://www.thefinals.wiki/wiki/Update:12.0.0", "what": "Season 12 patch notes: footstep rework, spatial occlusion/attenuation, destruction and commentary mix", "type": "official" },
+    { "url": "https://patched.gg/games/the-finals/prime-time", "what": "Season 12 release date (2026-10-20) and summary of footstep rework", "type": "official" },
+    { "url": "https://www.reachthefinals.com/patchnotes/160", "what": "Official 1.6.0 notes: footstep audio and mix update with dev note (2024-01-31)", "type": "official" },
+    { "url": "https://www.gfinityesports.com/article/the-finals-1-6-0-patch-notes", "what": "1.6.0 notes copy with date", "type": "official" },
+    { "url": "https://www.thefinals.wiki/wiki/Update:2.6.0", "what": "2.6.0: enemy footstep priority, attenuation and occlusion tweak", "type": "official" },
+    { "url": "https://www.videogamer.com/news/the-finals-update-2-6-0-patch-notes", "what": "2.6.0 notes with article date (2024-05-02)", "type": "official" },
+    { "url": "https://www.thefinals.wiki/wiki/Update:7.0.0", "what": "Season 7: global sound reprioritisation against footstep culling", "type": "official" },
+    { "url": "https://www.thefinals.wiki/wiki/Update:10.0.0", "what": "Season 10 audio fixes: hit-indicator limits, reloads, pings, jump pad", "type": "official" },
+    { "url": "https://www.thefinals.wiki/wiki/Update:3.0.0", "what": "Season 3: separate commentator volume slider, audience rework", "type": "official" },
+    { "url": "https://www.thefinals.wiki/wiki/Update:5.0.0", "what": "Season 5: minor audio fixes, VOIP overhaul", "type": "official" },
+    { "url": "https://www.thefinals.wiki/wiki/Update:8.0.0", "what": "Season 8: no relevant audio changes (checked)", "type": "official" },
+    { "url": "https://patchbot.io/games/the-finals/articles/2003-update-1210", "what": "12.1.0 (2026-10-29): no footstep/mix changes", "type": "official" },
+    { "url": "https://patchbot.io/games/the-finals/articles/2212-update-1230", "what": "12.3.0 (2026-11-12): door sound fix and other audio fixes", "type": "official" },
+    { "url": "https://www.thefinals.wiki/wiki/Settings", "what": "List of in-game audio settings (edited 2026-10-21)", "type": "guide" },
+    { "url": "https://www.thefinals.wiki/wiki/Meet_The_Makers%CB%90_Audio", "what": "Transcript of Embark audio team episode: mid-range combat, kill sound layering, gadget signatures, crowd system (2023-06-21)", "type": "official" },
+    { "url": "https://mp1st.com/news/the-finals-making-the-finals-dev-diary-e01-explores-sound-design", "what": "Dev diary on weapon recording, audio director named (2023-02-07)", "type": "official" },
+    { "url": "https://id.embark.games/the-finals/support/faq/24-troubleshooting-audio-issues--pc", "what": "Embark PC audio troubleshooting: third-party audio software to disable", "type": "official" },
+    { "url": "https://id.embark.games/the-finals/support/faq/210-troubleshooting-audio-issues-%E2%80%93-playstation-xbox", "what": "Embark console audio troubleshooting: Atmos/Sonic/DTS, fall back to Stereo", "type": "official" },
+    { "url": "https://prosettings.net/guides/the-finals-options", "what": "Audio option recommendations incl. Output Mode and Night Mode (2025-01-13)", "type": "guide" },
+    { "url": "https://tier1settings.com/the-finals-best-audio-settings/", "what": "Audio settings guide; mentions options not in the wiki list (2026-03-15)", "type": "guide" },
+    { "url": "https://www.thefinalsboosting.com/the-finals-best-settings", "what": "Settings guide with volume values (2026-07-10); 'Spatial audio: ON' claim unverified", "type": "guide" },
+    { "url": "https://skycoach.gg/blog/the-finals/articles/best-the-finals-settings", "what": "Settings example with Night Mode Off (2025-12-24)", "type": "guide" },
+    { "url": "https://charlieintel.com/games/best-the-finals-pc-settings-high-fps-resolution-graphics-282457", "what": "Volume values (2024-03-14)", "type": "guide" },
+    { "url": "https://jeu.video/en/guide/the-finals-best-settings-fps-visibility-audio-controller-en", "what": "General audio advice, no numbers (2026-07)", "type": "guide" },
+    { "url": "https://www.videogamer.com/news/the-finals-must-fix-major-issue-worse-than-any-other-multiplayer-game", "what": "Community footstep complaints summary (2024-04-11)", "type": "forum" },
+    { "url": "https://steamcommunity.com/app/2073850/discussions/0/4031347929698713523", "what": "Steam thread: dropouts with multichannel sound cards (2023-12)", "type": "forum" },
+    { "url": "https://steamcommunity.com/app/2073850/discussions/0/4031348273665062247", "what": "Steam post with basic volume advice (2023-12-12)", "type": "forum" },
+    { "url": "https://github.com/luanfernandes/eqloadout/issues/20", "what": "Vote issue for the THE FINALS footsteps Equalizer APO preset (2026-10-28)", "type": "forum" },
+    { "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/main/presets/eql-thefinals-footsteps.txt", "what": "Preset file with exact filter values", "type": "forum" },
+    { "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/main/presets/eql-genre-competitive.txt", "what": "Generic preset used for comparison", "type": "forum" },
+    { "url": "https://github.com/luanfernandes/eqloadout/blob/main/presets/README.md", "what": "States presets are not measured or tested curves", "type": "forum" },
+    { "url": "https://www.youtube.com/watch?v=fUQ-Y2BfnAg", "what": "PLANET POTARA G HUB EQ for A50 Gen 5/X (2025-12-14); description only", "type": "video" },
+    { "url": "https://www.youtube.com/watch?v=-ocQML0a4xw", "what": "PLANET POTARA Astro A40/A50 EQ for THE FINALS (2023-12-10); description only", "type": "video" }
+  ]
+}

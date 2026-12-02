@@ -1,0 +1,261 @@
+{
+  "id": "pubg",
+  "title": "PUBG: BATTLEGROUNDS",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Unreal Engine 4 game with Audiokinetic Wwise as audio middleware (PUBG appears in Wikipedia's list of Wwise titles - secondary source, no developer statement found) plus an HRTF plugin (vendor/name of the plugin not found; PUBG Corp only calls it 'the HRTF plugin').",
+    "headphoneSpatialization": "Built-in HRTF. In-game option name: 'HRTF' (Settings > Audio), reported as On by default (GamersDecide 2023). History: before May 2018 the HRTF plugin processed only movement sounds (footsteps), explosions and shell casings; with PC 1.0 Update #13 (May 2018, explained by PUBG Corp on 2018-05-23/24) it was extended to other players' gunshots to fix front/back confusion and the missing above/below cue. A later patch (Update #21, per search snippet only - page not opened) fixed HRTF not working as intended. Community note (2018): some players felt HRTF made gunshot distance harder to judge.",
+    "multichannelOutput": "Not found in any source that could be opened. No developer statement or measurement on whether PUBG renders 5.1/7.1 when Windows is set to 7.1, or what happens to the HRTF render in that case (UNKNOWN - needs a channel-meter probe). Only indirect evidence: on Xbox, a 2023 guide says to use 'Stereo Uncompressed' because other formats are not really supported by PUBG; PC players in 2018 threads ran HRTF On with the USB dongle's 7.1 Off.",
+    "recommendedForHeadphones": "Stereo + in-game HRTF On, all OS/headset virtual surround off. hone.gg (2025-05-31, updated 2026-08-14): HRTF Enabled ('every pro uses it'), Windows Sonic / Dolby Atmos for Headphones Off because they conflict with PUBG's HRTF; allow 2-3 games to adapt. DoveSonic (2026): HRTF On for front/back and vertical cues, avoid a second spatial layer. GamersDecide (2023): check HRTF is on. Dissent (Steam, 2018): one user prefers HRTF Off plus an external virtual surround product, claiming HRTF makes gunshots louder and distance harder; another reports footstep positioning is much worse without HRTF. The developer statement plus newer guides favour HRTF On.",
+    "sources": [
+      "https://www.pcgamer.com/pubg-apologises-for-lack-of-transparency-on-gunshot-audio-changes",
+      "https://kotaku.com/it-s-now-easier-to-tell-where-gunshots-are-coming-from-1826261405",
+      "https://hone.gg/blog/best-pubg-pc-settings/",
+      "https://gamersdecide.com/articles/pubg-best-audio-settings",
+      "https://dovesonic.com/guides/pubg-audio-settings-eq-guide",
+      "https://steamcommunity.com/app/578080/discussions/1/1760230437369040469",
+      "https://en.wikipedia.org/wiki/Audiokinetic_Wwise"
+    ]
+  },
+  "inGameSettings": [
+    { "name": "HRTF", "recommended": "On / Enabled", "why": "Game's own binaural rendering for footsteps, explosions and (since May 2018) enemy gunshots; gives front/back and above/below cues. Disable Windows Sonic/Atmos so it is not processed twice.", "source": "https://hone.gg/blog/best-pubg-pc-settings/" },
+    { "name": "Weapon Sound Effects (Weapon Sound Select System)", "recommended": "Current or Legacy - preference; several pro-settings lists use Legacy", "why": "Added in Update 10.3 (console 1.61, 2021-02-23): choose original vs remastered sounds for M249, M416, Kar98k and SKS. No source shows a competitive audibility difference.", "source": "https://www.psu.com/news/pubg-update-1-61-hits-ps4-includes-weapon-sound-selection-system/" },
+    { "name": "Master Volume", "recommended": "100 (GamersDecide) / 70-100 (hone.gg); control loudness outside the game", "why": "Footsteps are quiet relative to gunfire; players raise volume to hear them, which makes gunfire dangerously loud (PUBG's own 2019 dev letter acknowledges this).", "source": "https://gamersdecide.com/articles/pubg-best-audio-settings" },
+    { "name": "Lobby Music / Music Volume", "recommended": "Disabled / low", "why": "Distraction only.", "source": "https://hone.gg/blog/best-pubg-pc-settings/" },
+    { "name": "Emote volume", "recommended": "lowered", "why": "Keeps emotes from covering gameplay sounds.", "source": "https://gamersdecide.com/articles/pubg-best-audio-settings" },
+    { "name": "Instant volume reducer (F7)", "recommended": "use when needed (plane, vehicles, voice comms)", "why": "Added in Update 4.2 (Aug 2019): lowers all game volume by a fixed, unpublished percentage; meant for the loud starting plane, red zone and vehicles. A volume-adjustment guide in settings plays the loudest sounds so the master level can be set safely.", "source": "https://wccftech.com/pubg-pc-sound-improvement-plan/" },
+    { "name": "Windows: Spatial sound (outside the game)", "recommended": "Off (no Windows Sonic / Dolby Atmos for Headphones)", "why": "Conflicts with PUBG's HRTF.", "source": "https://hone.gg/blog/best-pubg-pc-settings/" },
+    { "name": "Windows Loudness Equalization / limiter (outside the game)", "recommended": "optional: Loudness Equalization (DoveSonic suggests 50-80% in its own tool; max not recommended because distant enemies sound close), or a limiter such as Sound Lock / LoudMax", "why": "PUBG has a very large dynamic range (gunfire vs footsteps); compression raises footsteps relative to gunfire but distorts distance judgement.", "source": "https://dovesonic.com/guides/pubg-audio-settings-eq-guide" }
+  ],
+  "footsteps": {
+    "summary": "No published spectrogram with numbers and no developer-stated Hz band was found. Developer facts are structural: footsteps are per-surface samples with random variations, and since Update 8.1 (2020-07-22) each surface/movement type has separate short / mid / long range sound designs instead of the old 'lower volume + low-pass with distance' approach, specifically so mid/long-range steps are less muffled. The best quasi-measured claim (DoveSonic, built 'by watching PUBG's spectrum in real time', no data shown) puts the useful footstep information at about 1-4 kHz (presence/texture 1-2.3 kHz, edge/definition around 4.1 kHz) with a small body component near 150 Hz, and says PUBG is more upper-mid focused than bass-heavy shooters. Other guides disagree with each other (2-4 kHz wood/metal and 6-8 kHz grass/dirt; 200 Hz-2 kHz for PUBG Mobile), which shows the band is not established by measurement.",
+    "bands": [
+      { "fromHz": 1000, "toHz": 4000, "role": "main useful footstep information (presence, surface texture, definition)", "evidence": "single opinion", "source": "https://dovesonic.com/guides/pubg-audio-settings-eq-guide" },
+      { "fromHz": 1000, "toHz": 2300, "role": "presence and surface texture", "evidence": "single opinion", "source": "https://dovesonic.com/guides/pubg-audio-settings-eq-guide" },
+      { "fromHz": 4100, "toHz": 4100, "role": "edge / footstep definition (centre frequency of the guide's largest boost)", "evidence": "single opinion", "source": "https://dovesonic.com/guides/pubg-audio-settings-eq-guide" },
+      { "fromHz": 150, "toHz": 150, "role": "small amount of footstep body (centre frequency)", "evidence": "single opinion", "source": "https://dovesonic.com/guides/pubg-audio-settings-eq-guide" },
+      { "fromHz": 2000, "toHz": 4000, "role": "footsteps on wood / metal (guide claim, no measurement)", "evidence": "single opinion", "source": "https://hone.gg/blog/best-pubg-pc-settings/" },
+      { "fromHz": 6000, "toHz": 8000, "role": "footsteps on grass / dirt (guide claim, no measurement)", "evidence": "single opinion", "source": "https://hone.gg/blog/best-pubg-pc-settings/" },
+      { "fromHz": 1000, "toHz": 4000, "role": "'treble sounds like footsteps' - Steam user rule of thumb (2017)", "evidence": "single opinion", "source": "https://steamcommunity.com/app/578080/discussions/1/2381701715719099988/" },
+      { "fromHz": 60, "toHz": 2000, "role": "author who viewed PUBG footsteps in Audacity's spectrogram warns NOT to cut bass (60-250 Hz) and low mids (500-2000 Hz) the way generic guides do, because PUBG footsteps have energy there (no numbers given)", "evidence": "measured spectrogram", "source": "https://gist.github.com/f232094099a4258aedb4b13ae5d3e7d4" },
+      { "fromHz": 200, "toHz": 2000, "role": "PUBG MOBILE claim (sweet spot 800-1200 Hz) - different game build, unsourced", "evidence": "single opinion", "source": "https://bittopup.com/article/PUBG-Mobile-Audio-Settings-Master-EQ-Guide-for-Footsteps" }
+    ],
+    "notes": "Distance design: old system = volume drop plus high-frequency roll-off with distance (distant steps were dull); since 8.1 distinct short/mid/long samples per material and movement type. Shoes vs barefoot: before 8.1 barefoot was much quieter at some distances; since 8.1 close-range timbre still differs but volume is equalized, and mid/long range sounds are identical. Surfaces: soil, sand and grass were singled out as poor quality before 8.1; landing sounds differ by surface since 4.3. Audible range: community test (WackyJacky101, reported 2019-01-13) found standing-run footsteps audible to about 56 m after the Vikendi update versus 40 m in March 2018, no barefoot/snow difference at that time. Update 4.3 (live 2019-09-25): footstep volume/attenuation rebalanced with a sharper cut-off at the edge of audible range - reported as reverted after backlash (revert article could not be opened; the 8.1 dev letter itself confirms the earlier change was rolled back). Rustle/rattle (Update 27, 2019-03-29): gear noise from non-pistol weapons and backpacks, loudest when sprinting, shorter range than footsteps - an extra movement cue. Vertical cues: come from HRTF (developer statement covers gunshots explicitly); no footstep-specific vertical processing (pitch/filter) is documented. Enemy vs teammate vs own footstep mix: not found. No footstep-specific audio change was found in 2024-2026 patch notes that were opened (33.1, 38.1, 42.1).",
+    "sources": [
+      "https://devtrackers.gg/pubg/p/5c0da102-dev-letter-footstep-sound-rebalance",
+      "https://www.dbltap.com/posts/pubg-sound-team-announce-changes-to-footstep-sounds-01edc0bccqp9",
+      "https://wccftech.com/pubg-pc-update-4-3-live/",
+      "https://tipsall360.blogspot.com/2019/08/dev-letter-sound-improvement-plan.html",
+      "https://pcgamesn.com/player-unknowns-battlegrounds/louder-footsteps-vikendi",
+      "https://www.gamermaps.net/news/pubg-dev-letter-rustle-rattle-sounds-improvement",
+      "https://dovesonic.com/guides/pubg-audio-settings-eq-guide",
+      "https://gist.github.com/f232094099a4258aedb4b13ae5d3e7d4"
+    ]
+  },
+  "maskers": [
+    { "sound": "gunfire (muzzle report, near and distant)", "bands": "spectrum not published", "notes": "Gunshots use distance-blended samples (close = louder and clearer, distant = different sample; suppressors change max distance and attenuation) with a propagation delay at 340 m/s. Designed audible ranges: sniper ~1 km, shotgun ~700 m, handgun ~400 m (2020 interview). Gunfire is the dominant masker: the 8.1 dev letter lists the firing-vs-footstep balance as still unresolved, and the 2019 sound plan admits players raise volume for footsteps and then get hit by very loud gunfire.", "source": "https://www.pcgamer.com/how-gunshot-sounds-work-in-playerunknowns-battlegrounds" },
+    { "sound": "bullet crack / whizz (incoming fire)", "bands": "spectrum not published (crack = supersonic bow shockwave, short broadband transient by nature)", "notes": "Crack radius is smaller than whizz radius: whizz + crack = very close pass, whizz only = near miss. Subsonic bullets produce only the whizz. At 1000 m with an AWM (900 m/s) the crack arrives ~1 s after the flash and the muzzle report ~3 s after - so crack precedes thump and the gap encodes distance.", "source": "https://www.pcgamer.com/how-gunshot-sounds-work-in-playerunknowns-battlegrounds" },
+    { "sound": "red zone / black zone explosions", "bands": "not published (low-frequency heavy by nature; guides cut 100-500 Hz for 'explosion and vehicle bass')", "notes": "Named by the sound team as one of the excessively loud sounds; volume reduced in Update 4.3 (2019-09). Update 33.1 (2024-12-03) reworked the red zone to missile impacts with a loud ground-impact warning sound and new/updated effects.", "source": "https://pubg.com/news/7988" },
+    { "sound": "vehicles and starting plane", "bands": "not published; hone.gg suggests reducing 100-500 Hz; DoveSonic headset guides cut 100 Hz by 3-7 dB to manage engine/explosion masking", "notes": "Plane and vehicles are listed by the developers as overly loud (reason for the F7 reducer). DoveSonic advises testing footstep audibility next to an idling vehicle.", "source": "https://tipsall360.blogspot.com/2019/08/dev-letter-sound-improvement-plan.html" },
+    { "sound": "wind / ambience (ocean, flies)", "bands": "wind and 'muddy' build-up around 350-450 Hz (DoveSonic claim; its preset cuts 450 Hz by 2 dB)", "notes": "Developers listed ocean and fly sounds in the planned overall volume rebalance (2019).", "source": "https://dovesonic.com/guides/pubg-audio-settings-eq-guide" },
+    { "sound": "own gear rustle/rattle and own movement", "bands": "not published", "notes": "Own weapon/backpack rattle is loudest when sprinting (Update 27); accessory and bag-content sounds were removed for balance because they were too noisy on long runs.", "source": "https://www.gamermaps.net/news/pubg-dev-letter-rustle-rattle-sounds-improvement" },
+    { "sound": "music", "bands": "n/a", "notes": "No in-match music; lobby music only (set off).", "source": "https://hone.gg/blog/best-pubg-pc-settings/" }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "PUBG Footstep EQ (PUBGeq.txt)",
+      "author": "DoveSonic (vendor of DoveSonicEQ; page marked 2026)",
+      "url": "https://dovesonic.com/guides/pubg-audio-settings-eq-guide",
+      "target": "PC parametric EQ (DoveSonicEQ; Equalizer APO compatible style), headphone-agnostic",
+      "filters": [
+        { "type": "PK", "freqHz": 150, "gainDb": 3.0, "q": 4.0 },
+        { "type": "PK", "freqHz": 450, "gainDb": -2.0, "q": 5.2 },
+        { "type": "PK", "freqHz": 1010, "gainDb": 3.0, "q": 4.5 },
+        { "type": "PK", "freqHz": 1505, "gainDb": 2.5, "q": 6.0 },
+        { "type": "PK", "freqHz": 2300, "gainDb": 4.5, "q": 4.5 },
+        { "type": "PK", "freqHz": 4100, "gainDb": 6.0, "q": 3.5 }
+      ],
+      "preampDb": null,
+      "reliability": "medium",
+      "comment": "Filter type not stated on the page (assumed peaking). Said to be built by watching PUBG's live spectrum, but no data, method or date is shown and the page sells a product. Most specific PUBG preset found. Tips: cut 350-450 Hz further if wind distracts, drop the 4.1 kHz boost 1-2 dB if harsh."
+    },
+    {
+      "name": "HyperX Cloud III for PUBG (starter filters)",
+      "author": "DoveSonic (2026)",
+      "url": "https://dovesonic.com/guides/hyperx-cloud-iii-pubg-eq",
+      "target": "HyperX Cloud III wired, PC parametric EQ",
+      "filters": [
+        { "type": "PK", "freqHz": 100, "gainDb": -2.9, "q": 0.5 },
+        { "type": "PK", "freqHz": 2800, "gainDb": 7.0, "q": 0.9 },
+        { "type": "PK", "freqHz": 6300, "gainDb": -7.0, "q": 3.5 }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Headset-specific (mixes headphone correction with game tuning); full preset has more unlisted bands; listening-test only."
+    },
+    {
+      "name": "Logitech G Pro X for PUBG (starter filters)",
+      "author": "DoveSonic (2026)",
+      "url": "https://dovesonic.com/guides/logitech-g-pro-x-pubg-eq",
+      "target": "Logitech G Pro X via USB adapter, PC parametric EQ",
+      "filters": [
+        { "type": "PK", "freqHz": 100, "gainDb": -7.0, "q": 0.5 },
+        { "type": "PK", "freqHz": 3900, "gainDb": 7.0, "q": 1.7 },
+        { "type": "PK", "freqHz": 7100, "gainDb": -3.8, "q": 4.2 }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Headset-specific; common pattern with the Cloud III preset: broad 100 Hz cut, +7 dB broad upper-mid boost (2.8-3.9 kHz), narrow 6-7 kHz cut."
+    },
+    {
+      "name": "PUBG (10-band table)",
+      "author": "Windows Report (article dated 2025-08-13, titled 2026)",
+      "url": "https://windowsreport.com/equalizer-settings-gaming/",
+      "target": "generic 10-band graphic EQ",
+      "filters": [
+        { "type": "GEQ", "freqHz": 30, "gainDb": 1.0, "q": null },
+        { "type": "GEQ", "freqHz": 60, "gainDb": 8.0, "q": null },
+        { "type": "GEQ", "freqHz": 120, "gainDb": 6.0, "q": null },
+        { "type": "GEQ", "freqHz": 250, "gainDb": 6.0, "q": null },
+        { "type": "GEQ", "freqHz": 500, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 15.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 10.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": 5.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "No author rationale, no source, extreme gains (+15 dB at 4 kHz would clip without about -15 dB preamp). Useful only as another vote for a 4 kHz peak plus retained bass."
+    },
+    {
+      "name": "Steam user 8-band (ThermaL1102)",
+      "author": "ThermaL1102, Steam discussions, 2017-10-25",
+      "url": "https://steamcommunity.com/app/578080/discussions/1/2381701715719099988/",
+      "target": "Razer Synapse graphic EQ (headset with built-in amp)",
+      "filters": [
+        { "type": "GEQ", "freqHz": 125, "gainDb": 5.0, "q": null },
+        { "type": "GEQ", "freqHz": 250, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 500, "gainDb": 2.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 6.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": 4.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Single forum post, pre-dates every footstep rework (2019, 2020). Peak at 2 kHz."
+    },
+    {
+      "name": "Steam user 8-band (Ozull)",
+      "author": "Ozull, Steam discussions, 2017-10-22",
+      "url": "https://steamcommunity.com/app/578080/discussions/1/2381701715719099988/",
+      "target": "Razer Synapse graphic EQ",
+      "filters": [
+        { "type": "GEQ", "freqHz": 125, "gainDb": 1.0, "q": null },
+        { "type": "GEQ", "freqHz": 250, "gainDb": -1.0, "q": null },
+        { "type": "GEQ", "freqHz": 500, "gainDb": 1.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": -1.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": -1.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": 3.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Single forum post from 2017; author himself was not satisfied. Units assumed dB."
+    },
+    {
+      "name": "Steam user 8-band, 7.1 headset (LordViolin)",
+      "author": "LordViolin, Steam discussions, 2018-03-26",
+      "url": "https://steamcommunity.com/app/578080/discussions/1/1520386297696031934",
+      "target": "graphic EQ on a 7.1 headset (software unspecified, thread is about Equalizer APO)",
+      "filters": [
+        { "type": "GEQ", "freqHz": 125, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 250, "gainDb": 5.0, "q": null },
+        { "type": "GEQ", "freqHz": 500, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 5.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": 7.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Single forum post ('settings my ear likes'); units not stated (assumed dB); 2018."
+    },
+    {
+      "name": "hone.gg optional EQ advice (bands only)",
+      "author": "hone.gg (2025-05-31, updated 2026-08-14)",
+      "url": "https://hone.gg/blog/best-pubg-pc-settings/",
+      "target": "any EQ",
+      "filters": [
+        { "type": "PK", "freqHz": 3000, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 7000, "gainDb": null, "q": null },
+        { "type": "HS", "freqHz": 10000, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 250, "gainDb": null, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Page gives only directions, no gains: slight boost 2-4 kHz (wood/metal steps), slight boost 6-8 kHz (grass/dirt), slight boost 10-16 kHz (clarity), slight cut 100-500 Hz (explosion/vehicle bass). The freqHz values here are band centres chosen to represent those ranges, not numbers from the page. The same page says most pros use HRTF with good headphones and no EQ."
+    },
+    {
+      "name": "FxSound PUBG preset (PUBG.fac)",
+      "author": "doolhoofd, FxSound forum, 2023-09-23",
+      "url": "https://forum.fxsound.com/t/hi-need-help-with-a-eq-setting-pubg/2304",
+      "target": "FxSound",
+      "filters": [
+        { "type": "GEQ", "freqHz": 6350, "gainDb": null, "q": null },
+        { "type": "GEQ", "freqHz": 11760, "gainDb": null, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": null, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Advice is to push the three top sliders to maximum (dB of 'maximum' not stated) plus Dynamic Boost and Clarity. A 2026 reply questions boosting only highs when footsteps sit lower than gunshots; unanswered."
+    }
+  ],
+  "otherCues": [
+    { "cue": "distance of a shooter from crack-to-report delay", "bands": "timing cue, not spectral: sound travels 340 m/s in game; crack/whizz arrives before the muzzle report for supersonic rounds", "source": "https://www.pcgamer.com/how-gunshot-sounds-work-in-playerunknowns-battlegrounds" },
+    { "cue": "direction/elevation of enemy gunshots", "bands": "HRTF-rendered since May 2018 (front/back and above/below)", "source": "https://www.pcgamer.com/pubg-apologises-for-lack-of-transparency-on-gunshot-audio-changes" },
+    { "cue": "reload", "bands": "not published; reload sounds were overhauled around 2019 with magazine-touch and part-rattle layers", "source": "https://devtrackers.gg/pubg/p/b2a9efd9-getting-a-sense-of-pubg-pt-4" },
+    { "cue": "gear rustle/rattle of a moving enemy", "bands": "not published; only non-pistol weapons and backpacks, loudest when sprinting, shorter range than footsteps", "source": "https://www.gamermaps.net/news/pubg-dev-letter-rustle-rattle-sounds-improvement" },
+    { "cue": "landing / ledge grab / vault", "bands": "not published; landing sound depends on surface and carries farther for higher falls (planned 2019, shipped 4.3)", "source": "https://wccftech.com/pubg-pc-update-4-3-live/" },
+    { "cue": "red zone / black zone warning (missile impact, siren)", "bands": "not published; loud ground-impact sound precedes each red-zone explosion since 33.1 (2024-12)", "source": "https://pubg.com/news/7988" },
+    { "cue": "Panzerfaust sight deployment", "bands": "not published; made louder and audible from farther in Update 38.1 (2025-10-14)", "source": "https://pubg.com/news/9273" },
+    { "cue": "vehicle direction, grenade pin, healing", "bands": "not found in any opened source", "source": "https://tipsall360.blogspot.com/2019/08/dev-letter-sound-improvement-plan.html" }
+  ],
+  "confidence": "Spatial/settings: medium (developer statements from 2018-2020 plus 2023-2026 guides agree on HRTF On + stereo; the plugin vendor, Wwise use and 7.1 behaviour are not confirmed by a primary source). Footstep frequency content: LOW-MEDIUM - no published spectrogram numbers; one vendor guide claiming live-spectrum observation puts the useful band at ~1-4 kHz with ~150 Hz body, other guides conflict (6-8 kHz for grass, 800-1200 Hz for Mobile), and one author who looked at a spectrogram says low/low-mid energy matters. Structure of the footstep system (per-surface, three distance tiers since 8.1, equalized barefoot/shoes) is HIGH confidence. EQ presets: 7 with concrete numbers, only one (DoveSonic generic) is recent and game-specific; all Steam ones pre-date the 2019/2020 footstep reworks. Unknown / needs probing: real footstep spectra per surface and distance tier, enemy vs own/teammate mix, behaviour with a 7.1 Windows device, any audio changes from the 2026 engine/roadmap work, SteelSeries Sonar PUBG preset values (no SteelSeries PUBG page found), Astro/'Emperor Potara' video presets (values only in video). Reddit, YouTube and dotesports could not be opened from this environment.",
+  "allSources": [
+    { "url": "https://www.pcgamer.com/pubg-apologises-for-lack-of-transparency-on-gunshot-audio-changes", "what": "PUBG Corp statement (2018-05-24): HRTF plugin extended from movement/explosions/casings to enemy gunshots; fixes front/back and above/below", "type": "official" },
+    { "url": "https://kotaku.com/it-s-now-easier-to-tell-where-gunshots-are-coming-from-1826261405", "what": "Coverage of the May 2018 HRTF change (2018-05-23)", "type": "guide" },
+    { "url": "https://www.pcgamer.com/how-gunshot-sounds-work-in-playerunknowns-battlegrounds", "what": "Developer explanation (2017-03-29) of propagation delay 340 m/s, crack vs whizz, distance-blended gunshot samples", "type": "official" },
+    { "url": "https://devtrackers.gg/pubg/p/5c0da102-dev-letter-footstep-sound-rebalance", "what": "Dev Letter: Footstep Sound Rebalance (July 2020, Update 8.1): distance tiers, per-surface detail, shoes vs barefoot", "type": "official" },
+    { "url": "https://www.dbltap.com/posts/pubg-sound-team-announce-changes-to-footstep-sounds-01edc0bccqp9", "what": "8.1 footstep changes summary, release 2020-07-22", "type": "guide" },
+    { "url": "https://tipsall360.blogspot.com/2019/08/dev-letter-sound-improvement-plan.html", "what": "Mirror of Dev Letter: Sound Improvement Plan (2019-08-20): F7 reducer, footstep falloff, red zone, vehicles, reverb", "type": "official" },
+    { "url": "https://wccftech.com/pubg-pc-sound-improvement-plan/", "what": "Summary of the 2019 sound improvement plan (2019-08-13)", "type": "guide" },
+    { "url": "https://wccftech.com/pubg-pc-update-4-3-live/", "what": "Update 4.3 notes (2019-09-25): footstep attenuation rebalance, red zone volume down, surface landing sounds", "type": "guide" },
+    { "url": "https://www.gamermaps.net/news/pubg-dev-letter-rustle-rattle-sounds-improvement", "what": "Mirror of Dev Letter: Rustle/Rattle Sounds (2019-03-29, Update 27)", "type": "official" },
+    { "url": "https://devtrackers.gg/pubg/p/b2a9efd9-getting-a-sense-of-pubg-pt-4", "what": "Getting a Sense of PUBG pt.4 (2020-11-19): designed audible ranges of guns, reload overhaul, removed accessory sounds", "type": "official" },
+    { "url": "https://pubg.com/news/7988", "what": "Patch Notes 33.1 (2024-12-03): red zone rework with new sounds", "type": "official" },
+    { "url": "https://pubg.com/news/9273", "what": "Patch Notes 38.1 (2025-10-14): Panzerfaust sight sound louder, Karakin gunfire/black zone sound fixes", "type": "official" },
+    { "url": "https://pubg.com/news/10179", "what": "Patch Notes 42.1 (2026-06-16): opened, no sound/HRTF/footstep items found", "type": "official" },
+    { "url": "https://www.psu.com/news/pubg-update-1-61-hits-ps4-includes-weapon-sound-selection-system/", "what": "Update 10.3 / console 1.61 (2021-02-23): Weapon Sound Select System (original vs remastered for 4 guns)", "type": "guide" },
+    { "url": "https://pcgamesn.com/player-unknowns-battlegrounds/louder-footsteps-vikendi", "what": "Community measurement (WackyJacky101, 2019-01-13): footstep audible range 40 m -> 56 m", "type": "measurement" },
+    { "url": "https://hone.gg/blog/best-pubg-pc-settings/", "what": "Settings guide (2025-05-31, updated 2026-08-14): HRTF on, Windows spatial off, EQ band advice", "type": "guide" },
+    { "url": "https://gamersdecide.com/articles/pubg-best-audio-settings", "what": "Audio settings tips (2023-05-12): HRTF default on, stereo uncompressed on Xbox, Sound Lock, loudness equalization", "type": "guide" },
+    { "url": "https://dovesonic.com/guides/pubg-audio-settings-eq-guide", "what": "PUBG audio/EQ guide with 6-filter preset and band claims (2026)", "type": "guide" },
+    { "url": "https://dovesonic.com/guides/hyperx-cloud-iii-pubg-eq", "what": "Headset-specific PUBG EQ starter (2026)", "type": "guide" },
+    { "url": "https://dovesonic.com/guides/logitech-g-pro-x-pubg-eq", "what": "Headset-specific PUBG EQ starter (2026)", "type": "guide" },
+    { "url": "https://windowsreport.com/equalizer-settings-gaming/", "what": "Generic per-game 10-band tables incl. PUBG (2025-08-13)", "type": "guide" },
+    { "url": "https://gist.github.com/f232094099a4258aedb4b13ae5d3e7d4", "what": "Equalizer APO guide for PUBG (maxxhaxx, last active 2024-10-02): spectrogram-based advice to keep bass/low-mid, no numbers", "type": "measurement" },
+    { "url": "https://gist.github.com/maxxhaxx/74162cdf6fe95aaa04816bd6e706a596", "what": "Follow-up guide: LoudMax limiter + separate Discord routing (values only in an image)", "type": "guide" },
+    { "url": "https://steamcommunity.com/app/578080/discussions/1/2381701715719099988/", "what": "Steam thread 2017: two user 8-band EQs, '1-4 kHz' rule of thumb", "type": "forum" },
+    { "url": "https://steamcommunity.com/app/578080/discussions/1/1520386297696031934", "what": "Steam thread 2017-2018: one user 8-band EQ for a 7.1 headset", "type": "forum" },
+    { "url": "https://steamcommunity.com/app/578080/discussions/1/1760230437369040469", "what": "Steam thread 2018-07: HRTF on vs off debate, 7.1 dongle off", "type": "forum" },
+    { "url": "https://forum.fxsound.com/t/hi-need-help-with-a-eq-setting-pubg/2304", "what": "FxSound forum 2023: PUBG preset advice (max top three bands)", "type": "forum" },
+    { "url": "https://vortexgaming.io/en/postdetail/495839", "what": "Index of an 'Emperor Potara' Astro/G HUB PUBG footstep EQ video; values only in the video (not captured)", "type": "video" },
+    { "url": "https://bittopup.com/article/PUBG-Mobile-Audio-Settings-Master-EQ-Guide-for-Footsteps", "what": "PUBG Mobile EQ guide (2025-11-01): 200 Hz-2 kHz claim, unsourced, different game", "type": "guide" },
+    { "url": "https://en.wikipedia.org/wiki/Audiokinetic_Wwise", "what": "Wwise title list includes PlayerUnknown's Battlegrounds", "type": "guide" }
+  ]
+}

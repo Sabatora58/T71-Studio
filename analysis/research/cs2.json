@@ -1,0 +1,930 @@
+{
+  "id": "cs2",
+  "title": "Counter-Strike 2",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Source 2 in-house audio. Third-party guides (csdb.gg reviewed 2026-07-13, gamesenselab 2026) state the 3D positional audio is Valve's Steam Audio; the console variable name snd_steamaudio_enable_perspective_correction (documented by the settings guide) supports this. No Valve statement naming Steam Audio for CS2 was found in the release notes (official confirmation = not found).",
+    "headphoneSpatialization": "Headphone-oriented 3D (HRTF-style) processing is always on; there is no HRTF on/off option and no speaker-layout menu. Valve's release notes show its evolution: 2023-06-29 'improvements to 3d sound processing', distance effects on all positional sources; 2023-09-27 (launch) 'Added new audio customization settings' = EQ Profile (Natural default / Crisp / Smooth; snd_headphone_eq 0/1/2), L/R Isolation (0-100%, default 0%; snd_spatialize_lerp 0-1) and Perspective Correction (Yes/No; snd_steamaudio_enable_perspective_correction), and removal of legacy CS:GO audio convars. L/R Isolation blends from the physically modelled binaural result (0%) towards hard left/right panning (100%, CS:GO-like). Perspective Correction makes sound directions match the on-screen field of view.",
+    "multichannelOutput": "CS2 outputs stereo only. The CS:GO speaker options (headphones/2/4/5.1/7.1) were not carried over; users with physical 5.1/7.1 report a 2-channel mix since launch (Steam thread 2023-09-27 to 2024-08, no Valve reply). A speaker_config console variable exists (default -1; values 2/4/5 documented by a command database) but no opened source confirms that it yields real multichannel output in CS2. Consequence: with Windows set to 7.1 a headphone virtualizer receives only front L/R that already contain Valve's binaural processing, so it cannot add positional information and stacks a second HRTF on top.",
+    "recommendedForHeadphones": "Stereo output with every external virtualizer off (Windows Sonic, Dolby Atmos, DTS, vendor 7.1): prosettings.net (2026-09-25) 'turn off all virtual surround sound processing'; csdb.gg: set Windows to stereo. Reason: the game already applies its own headphone 3D processing; a second spatializer causes double processing. Pro usage (esportfire survey of 60+ pros credited to @ThourCS2, c. 2024-09): EQ Natural ~62.5% / Crisp 37.5% / Smooth 0%; most use L/R Isolation 0%; 75% keep Perspective Correction on. Guides are split between 'CS2-style' (0% isolation, correction on) and 'CS:GO-style' (high isolation, correction off).",
+    "sources": [
+      "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json",
+      "https://csdb.gg/guides/audio-guide/",
+      "https://esports-rambles.squarespace.com/blog/cs2-audio-settings",
+      "https://prosettings.net/guides/cs2-options",
+      "https://esportfire.com/article/the-best-cs2-audio-settings",
+      "https://steamcommunity.com/app/730/discussions/0/3881596897252654194",
+      "https://totalcsgo.com/commands/speakerconfig",
+      "https://www.gamesenselab.pro/guides/cs2-audio-settings"
+    ]
+  },
+  "inGameSettings": [
+    {
+      "name": "EQ Profile (snd_headphone_eq)",
+      "recommended": "Natural (0) if an external EQ is applied; Crisp (1) if not using an external EQ; never Smooth (2)",
+      "why": "Crisp lifts mids/highs (one community spectrogram comparison saw slightly more 1-10 kHz energy on footsteps, small difference); Natural is uncoloured and is what ~62% of surveyed pros use; Smooth reduces mids/highs and no surveyed pro uses it. Valve publishes no dB curves, so stacking Crisp with an external boost double-counts an unknown amount.",
+      "source": "https://esportfire.com/article/the-best-cs2-audio-settings"
+    },
+    {
+      "name": "L/R Isolation (snd_spatialize_lerp)",
+      "recommended": "0% (default, physically accurate; majority of pros) - or 50%+ for CS:GO-like hard panning; personal preference",
+      "why": "0% keeps the full binaural cues incl. front/back; higher values push sounds to one ear, easier left/right but less natural. Guides range from 0% to 100%; prosettings.net calls it preference.",
+      "source": "https://prosettings.net/guides/cs2-options"
+    },
+    {
+      "name": "Perspective Correction (snd_steamaudio_enable_perspective_correction)",
+      "recommended": "Yes (75% of surveyed pros); No for a more CS:GO-like left/right feel",
+      "why": "Aligns apparent sound direction with the field of view; the game suggests it for players sitting close to the monitor.",
+      "source": "https://esportfire.com/article/the-best-cs2-audio-settings"
+    },
+    {
+      "name": "Windows output format / spatial sound / headset virtual surround",
+      "recommended": "Stereo, all spatial processing off",
+      "why": "CS2 already renders headphone 3D audio and outputs only stereo.",
+      "source": "https://prosettings.net/guides/cs2-options"
+    },
+    {
+      "name": "Round Start Volume / Round Action Volume / Round End Volume / MVP Volume / Death Camera Volume",
+      "recommended": "0%",
+      "why": "Music cues mask footsteps and grenades (e.g. approaching enemy while saving, killer's direction after death).",
+      "source": "https://prosettings.net/guides/cs2-options"
+    },
+    {
+      "name": "Ten Second Warning Volume",
+      "recommended": "0-20% (csdb: 10-30%)",
+      "why": "Since 2023-10-17 the bomb itself has a new beep for the final 10 s, so the music cue is optional.",
+      "source": "https://prosettings.net/guides/cs2-options"
+    },
+    {
+      "name": "Bomb/Hostage Volume",
+      "recommended": "0% (prosettings) or 10-20% (csdb)",
+      "why": "Music cue only; can distract.",
+      "source": "https://csdb.gg/guides/audio-guide/"
+    },
+    {
+      "name": "Mute MVP Music When Players On Both Teams Are Alive",
+      "recommended": "Enabled",
+      "why": "Keeps music out of live play.",
+      "source": "https://prosettings.net/guides/cs2-options"
+    },
+    {
+      "name": "Master Volume (snd_gamevolume)",
+      "recommended": "preference; set level with system/headset",
+      "why": "No competitive effect by itself.",
+      "source": "https://prosettings.net/guides/cs2-options"
+    },
+    {
+      "name": "Streamlined Push To Talk",
+      "recommended": "On only if push-to-talk causes a hitch",
+      "why": "Valve added it 2024-06-11 to avoid the first-PTT hitch.",
+      "source": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json"
+    },
+    {
+      "name": "Windows Loudness Equalization",
+      "recommended": "Off / optional",
+      "why": "Raises quiet steps but flattens level-based distance cues (csnn.pro); gear-rank recommends it - sources conflict.",
+      "source": "https://csnn.pro/en/guides/how-to-boost-footsteps-in-cs2-equalizer-and-windows-setup/"
+    }
+  ],
+  "footsteps": {
+    "summary": "Valve publishes no frequency data, and no reproducible spectrogram of CS2 footsteps could be opened. Closest to measurements: (a) equalizerapoguide.com claims an Audacity analysis of 120+ footstep cycles across Apex/CS2/Valorant: 'thump' 200-450 Hz and 'texture' 3-6 kHz, masked below 250 Hz by gunfire/explosions; (b) a community spectrogram comparison of the three in-game EQ profiles on 10 s of footsteps (Thour, X, 2025-03; page itself could not be opened, known via search snippet and the esportfire article crediting him) found Crisp only slightly stronger around 1-10 kHz. Guides give inconsistent ranges: 1-3 kHz (joltfly), 1.5-3.5 kHz attack / 2-6 kHz (gearfps), 2-4 kHz detail with 250-500 Hz fundamentals (csdb.gg), 2-6 kHz (AceZone), 400 Hz-4 kHz (csnn.pro, ferc.jp), 2-8 kHz (gear-rank). Working picture (low confidence): body 250-500 Hz, attack/scuff 1.5-4 kHz, surface detail up to ~6 kHz.",
+    "bands": [
+      {
+        "fromHz": 250,
+        "toHz": 500,
+        "role": "footstep fundamentals / body (csdb.gg frequency reference); equalizerapoguide: thump 200-450 Hz",
+        "evidence": "community consensus",
+        "source": "https://csdb.gg/guides/audio-guide/"
+      },
+      {
+        "fromHz": 1500,
+        "toHz": 3500,
+        "role": "footstep attack and surface impact",
+        "evidence": "single opinion",
+        "source": "https://www.gearfps.com/guides/cs2-audio-settings-guide-footsteps"
+      },
+      {
+        "fromHz": 2000,
+        "toHz": 4000,
+        "role": "footstep detail/attack, reload clicks ('critical' band in csdb.gg; eqloadout: 'footstep scuffs at 2-4 kHz')",
+        "evidence": "community consensus",
+        "source": "https://csdb.gg/guides/audio-guide/"
+      },
+      {
+        "fromHz": 3000,
+        "toHz": 6000,
+        "role": "high-mid texture / directional cues (claimed Audacity analysis pooled over Apex, CS2, Valorant)",
+        "evidence": "single opinion",
+        "source": "https://equalizerapoguide.com/"
+      },
+      {
+        "fromHz": 4000,
+        "toHz": 8000,
+        "role": "metallic details: ladder rungs, pin pulls, shell casings, defuse wire",
+        "evidence": "single opinion",
+        "source": "https://www.gearfps.com/guides/cs2-audio-settings-guide-footsteps"
+      },
+      {
+        "fromHz": 1000,
+        "toHz": 10000,
+        "role": "range in which the in-game Crisp profile shows slightly more footstep energy than Natural/Smooth (community spectrogram, source page not opened)",
+        "evidence": "measured spectrogram",
+        "source": "https://esportfire.com/article/the-best-cs2-audio-settings"
+      }
+    ],
+    "notes": "Official patch history (Steam news feed): 2023-06-06 own footsteps predicted on client; 2023-06-29 distance effects on all positional sources, fix for sounds ignoring occlusion (appearing closer), fix for missing low frequencies at distance for grenades/weapon fire, unique occlusion layer for vertical positioning on Nuke; 2023-09-13 lowered occlusion and distance effects for gunfire, footsteps and reloads, fixed wrong footstep/jump-land sounds on elevated edges; 2023-09-27 adjusted vertical audio occlusion boundaries on Nuke and Vertigo, fixed mis-tagged surfaces; 2023-10-17 tweaks/bug fixes around occlusion filters and footstep clarity; 2023-11-08 improved occlusion filter quality, jump-land sounds given the same max audible distance as footsteps and a new falloff curve to convey distance; 2023-11-16 unique sounds for running/jumping on metal railings and poles; 2024-02-06 'further reduced occlusion effects', fix for player-centric sounds perceived slightly behind the player; 2024-10-02 fix for step sounds playing locally but not broadcasting (and vice versa); 2024-11-14 mud footstep bug fix; 2026-01-21 reduced audio output latency; 2026-04-01 vertical occlusion more gradual at transition points on Nuke and Vertigo, mix accentuates jump landing during combat; 2026-05-07 fixed sounds/surface types for various materials; 2026-05-20 material blending adjusted to improve footstep sound accuracy. So occlusion is a low-pass style 'occlusion filter' whose strength Valve reduced several times - footsteps behind geometry lose highs, which an external EQ cannot fully undo. Surface dependence is strong and material-driven (metal clang, wood hollow thud, concrete, dirt/gravel crunch, water splash, snow on Cobblestone 2026-11). Shift-walking is silent to enemies and csdb.gg gives running audibility ~1100 units (~28 m) (third-party figure). Enemy vs teammate vs own footstep mix differences: not found. Vertical cues: Nuke/Vertigo use dedicated vertical occlusion layers; gamesenselab advises using audio for side and map knowledge for level. A cited I3DA 2021 study (Unity + Steam Audio, 22 participants; not CS2) reports localisation error 7.9 deg in plain stereo vs 3.2 deg with spatial audio - cited second-hand, original paper not opened."
+  },
+  "maskers": [
+    {
+      "sound": "gunfire",
+      "bands": "body 60-250 Hz (csdb.gg), mids 500 Hz-2 kHz; AWP/unsilenced rifles strong sub-bass (gearfps: 20-150 Hz). A community AWP-shot comparison reportedly showed Crisp adding energy above ~15 kHz (source page 404, not verified)",
+      "notes": "Valve: 2025-05-15 shortened the front end of the AK-47 fire sound; attacker body-hit feedback now momentarily ducks weapon fire and ambience; 2023-06-29 restored missing low frequencies at distance for weapon fire and grenades.",
+      "source": "https://csdb.gg/guides/audio-guide/"
+    },
+    {
+      "sound": "explosions (HE, C4)",
+      "bands": "sub-bass/bass 20-150 Hz (gearfps), 60-125 Hz (csnn.pro)",
+      "notes": "All guides cut this region by 3-8 dB; no measured spectra.",
+      "source": "https://www.gearfps.com/guides/cs2-audio-settings-guide-footsteps"
+    },
+    {
+      "sound": "flashbang ring",
+      "bands": "high frequencies, 8 kHz and above (csnn.pro); AceZone says its Dupreeh EQ strongly reduces 'the flashbang range' without giving Hz",
+      "notes": "Reason some presets avoid treble boosts.",
+      "source": "https://csnn.pro/en/guides/how-to-boost-footsteps-in-cs2-equalizer-and-windows-setup/"
+    },
+    {
+      "sound": "ambience",
+      "bands": "low ambient map rumble below ~100 Hz (joltfly); 8-20 kHz 'ambient shimmer' (csdb.gg)",
+      "notes": "Valve tweaked ambient levels 2026-04-01; ambient loops no longer restart between zones (2026-01-21).",
+      "source": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games"
+    },
+    {
+      "sound": "music (round start/action/end, MVP, death cam, 10-second warning)",
+      "bands": "broadband; not characterised",
+      "notes": "Removed with in-game volume sliders, not EQ.",
+      "source": "https://prosettings.net/guides/cs2-options"
+    },
+    {
+      "sound": "voice chat",
+      "bands": "500 Hz-2 kHz (AceZone, csdb.gg)",
+      "notes": "Overlaps footstep band; manage with VOIP volume.",
+      "source": "https://www.acezone.io/en-us/blogs/guides/how-to-set-up-your-gaming-headset-for-optimal-sound-in-cs2"
+    }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "In-game EQ Profile: Natural / Crisp / Smooth",
+      "author": "Valve (added at launch 2023-09-27)",
+      "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json",
+      "target": "CS2 built-in (snd_headphone_eq 0/1/2)",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "high",
+      "comment": "Official but Valve publishes no curve. Qualitative: Natural = no colouration; Crisp = boosted mids/highs (community spectrogram: slightly more 1-10 kHz, 'not that much'); Smooth = reduced mids/highs. Exact dB values = null / needs own loopback measurement."
+    },
+    {
+      "name": "Sonar 'CS:GO' game preset (with FaZe Twistzz); a CS2 preset exists in Sonar per third-party guides",
+      "author": "SteelSeries",
+      "url": "https://steelseries.com/blog/best-audio-settings-fortnite-valorant-and-csgo-781",
+      "target": "SteelSeries GG / Sonar parametric EQ",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "high",
+      "comment": "Official vendor preset, values not published. Described (2022-05-23, CS:GO era): boosts high-frequency bomb-plant beeps and defuse-kit rustle, raises frequencies of approaching footsteps, reloads and knife pulls, reduces flashbang noise. Numbers must be read from the app."
+    },
+    {
+      "name": "eqloadout 'Footsteps' - Counter-Strike 2 (eql-cs2-footsteps.txt)",
+      "author": "luanfernandes/eqloadout (GitHub, 2026-10-28, 0 stars)",
+      "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/HEAD/presets/eql-cs2-footsteps.txt",
+      "target": "Equalizer APO (on top of headphone correction)",
+      "filters": [
+        {
+          "type": "LS",
+          "freqHz": 160,
+          "gainDb": -2.5,
+          "q": 0.7
+        },
+        {
+          "type": "PK",
+          "freqHz": 350,
+          "gainDb": -1.5,
+          "q": 1.0
+        },
+        {
+          "type": "PK",
+          "freqHz": 2000,
+          "gainDb": 1.5,
+          "q": 1.0
+        },
+        {
+          "type": "PK",
+          "freqHz": 4000,
+          "gainDb": 2.0,
+          "q": 1.2
+        }
+      ],
+      "preampDb": -2.0,
+      "reliability": "low",
+      "comment": "Exact APO text. 'Trims low boom and mud, lifts footstep scuffs at 2-4 kHz.' No measurement; gentle."
+    },
+    {
+      "name": "FootStep-EQ 'CS2 - Precision Footsteps'",
+      "author": "santiniss (GitHub, 2026-11-25, 0 stars)",
+      "url": "https://raw.githubusercontent.com/santiniss/FootStep-EQ/HEAD/src/StrikeEQ/Services/PresetLibrary.cs",
+      "target": "FootStep-EQ / StrikeEQ app (10-band); transferable",
+      "filters": [
+        {
+          "type": "LS",
+          "freqHz": 32,
+          "gainDb": -4.0,
+          "q": 0.8
+        },
+        {
+          "type": "PK",
+          "freqHz": 64,
+          "gainDb": -3.5,
+          "q": 1.2
+        },
+        {
+          "type": "PK",
+          "freqHz": 125,
+          "gainDb": -2.5,
+          "q": 1.3
+        },
+        {
+          "type": "PK",
+          "freqHz": 250,
+          "gainDb": -2.0,
+          "q": 1.4
+        },
+        {
+          "type": "PK",
+          "freqHz": 500,
+          "gainDb": -0.5,
+          "q": 1.4
+        },
+        {
+          "type": "PK",
+          "freqHz": 1000,
+          "gainDb": 1.5,
+          "q": 1.4
+        },
+        {
+          "type": "PK",
+          "freqHz": 2000,
+          "gainDb": 4.5,
+          "q": 1.6
+        },
+        {
+          "type": "PK",
+          "freqHz": 4000,
+          "gainDb": 5.5,
+          "q": 1.5
+        },
+        {
+          "type": "PK",
+          "freqHz": 8000,
+          "gainDb": 3.0,
+          "q": 1.3
+        },
+        {
+          "type": "HS",
+          "freqHz": 16000,
+          "gainDb": 1.0,
+          "q": 0.9
+        }
+      ],
+      "preampDb": -3.5,
+      "reliability": "low",
+      "comment": "Read from source. Description: cuts grenade/AWP bass (64-250 Hz), highlights steps on concrete/metal (2-4 kHz) and defuse/pin sounds (8 kHz). Ships with compressor (threshold -20 dB, ratio 4, attack 2.5 ms, release 95 ms, makeup +4.5 dB). No evidence."
+    },
+    {
+      "name": "Preset 3 'FPS gaming, footstep clarity' (Apex, Valorant, CS2, PUBG, R6)",
+      "author": "Walter Green, equalizerapoguide.com (2026-08)",
+      "url": "https://equalizerapoguide.com/",
+      "target": "Equalizer APO",
+      "filters": [
+        {
+          "type": "PK",
+          "freqHz": 60,
+          "gainDb": -4.0,
+          "q": 0.8
+        },
+        {
+          "type": "PK",
+          "freqHz": 250,
+          "gainDb": -3.0,
+          "q": 1.1
+        },
+        {
+          "type": "PK",
+          "freqHz": 3800,
+          "gainDb": 5.0,
+          "q": 1.4
+        },
+        {
+          "type": "PK",
+          "freqHz": 6500,
+          "gainDb": 3.5,
+          "q": 1.6
+        }
+      ],
+      "preampDb": -6.5,
+      "reliability": "medium",
+      "comment": "Exact APO text; claims Audacity analysis of 120+ footstep cycles in Apex/CS2/Valorant (no plots shown; one curve for five games)."
+    },
+    {
+      "name": "Competitive EQ suggestion (csdb.gg audio guide)",
+      "author": "csdb.gg (reviewed 2026-07-13)",
+      "url": "https://csdb.gg/guides/audio-guide/",
+      "target": "any external EQ",
+      "filters": [
+        {
+          "type": "LS",
+          "freqHz": null,
+          "gainDb": -4.5,
+          "q": null,
+          "rangeHz": [
+            20,
+            60
+          ],
+          "gainRangeDb": [
+            -6,
+            -3
+          ]
+        },
+        {
+          "type": "PK",
+          "freqHz": null,
+          "gainDb": -1.0,
+          "q": null,
+          "rangeHz": [
+            60,
+            250
+          ],
+          "gainRangeDb": [
+            -2,
+            0
+          ]
+        },
+        {
+          "type": "PK",
+          "freqHz": null,
+          "gainDb": 2.0,
+          "q": null,
+          "rangeHz": [
+            250,
+            500
+          ],
+          "gainRangeDb": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "PK",
+          "freqHz": null,
+          "gainDb": 0.0,
+          "q": null,
+          "rangeHz": [
+            500,
+            2000
+          ]
+        },
+        {
+          "type": "PK",
+          "freqHz": null,
+          "gainDb": 3.0,
+          "q": null,
+          "rangeHz": [
+            2000,
+            4000
+          ],
+          "gainRangeDb": [
+            2,
+            4
+          ]
+        },
+        {
+          "type": "PK",
+          "freqHz": null,
+          "gainDb": 1.0,
+          "q": null,
+          "rangeHz": [
+            4000,
+            8000
+          ],
+          "gainRangeDb": [
+            0,
+            2
+          ]
+        },
+        {
+          "type": "HS",
+          "freqHz": 8000,
+          "gainDb": null,
+          "q": null,
+          "note": "slight cut if harsh"
+        }
+      ],
+      "preampDb": null,
+      "reliability": "medium",
+      "comment": "CS-specialised site; ranges only (gainDb here = midpoint of the published range). Not measurement-backed but internally consistent (keeps 250-500 Hz body AND lifts 2-4 kHz)."
+    },
+    {
+      "name": "'Perfect Hearing' preset",
+      "author": "csnn.pro (2026-02-22, no author)",
+      "url": "https://csnn.pro/en/guides/how-to-boost-footsteps-in-cs2-equalizer-and-windows-setup/",
+      "target": "Equalizer APO or vendor software",
+      "filters": [
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": -5.0,
+          "q": null,
+          "rangeHz": [
+            60,
+            125
+          ],
+          "gainRangeDb": [
+            -6,
+            -4
+          ]
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": 0.0,
+          "q": null,
+          "rangeHz": [
+            250,
+            500
+          ],
+          "note": "0 or slight increase"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": 4.0,
+          "q": null,
+          "rangeHz": [
+            1000,
+            4000
+          ],
+          "gainRangeDb": [
+            3,
+            5
+          ]
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 8000,
+          "gainDb": 0.0,
+          "q": null,
+          "note": "0 or slight reduction (flashbang ring)"
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Says footsteps sit ~400 Hz-4 kHz; no measurement."
+    },
+    {
+      "name": "CS2 competitive mode preset (ferc.jp)",
+      "author": "ferc.jp (2026-09-13, no author)",
+      "url": "https://www.ferc.jp/archives/539",
+      "target": "generic EQ",
+      "filters": [
+        {
+          "type": "LS",
+          "freqHz": null,
+          "gainDb": -5.5,
+          "q": null,
+          "rangeHz": [
+            20,
+            100
+          ],
+          "gainRangeDb": [
+            -6,
+            -5
+          ]
+        },
+        {
+          "type": "PK",
+          "freqHz": null,
+          "gainDb": 5.0,
+          "q": null,
+          "rangeHz": [
+            1000,
+            4000
+          ],
+          "gainRangeDb": [
+            4,
+            6
+          ]
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "States footsteps 400 Hz-4 kHz; no method."
+    },
+    {
+      "name": "CS2 starting values (band gains only)",
+      "author": "Richard Scott, goopfinder.com 2026-02-19 (same numbers on switchbladegaming.com 2026)",
+      "url": "https://goopfinder.com/blog/competitive-fps-eq-guide/",
+      "target": "generic 6-band EQ",
+      "filters": [
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": -8.0,
+          "q": null,
+          "band": "sub bass (20-60 Hz)"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": -6.0,
+          "q": null,
+          "band": "bass (60-250 Hz)"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": -2.0,
+          "q": null,
+          "band": "low mids"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": 4.0,
+          "q": null,
+          "band": "mid"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": 6.0,
+          "q": null,
+          "band": "high mids (2-4 kHz)"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": 1.0,
+          "q": null,
+          "band": "highs (8 kHz+)"
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Author's starting points, no centre frequencies/Q, no measurement; aggressive (+6/-8 dB)."
+    },
+    {
+      "name": "CS2 quick EQ (joltfly)",
+      "author": "Sophea Dave, joltfly.com 2025-11-22",
+      "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games",
+      "target": "Equalizer APO + Peace",
+      "filters": [
+        {
+          "type": "HP",
+          "freqHz": 100,
+          "gainDb": null,
+          "q": null,
+          "note": "cut below 100 Hz, amount not given"
+        },
+        {
+          "type": "PK",
+          "freqHz": 2000,
+          "gainDb": 3.0,
+          "q": null
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Claims footsteps live at 1-3 kHz; generic row for 'Valorant and CS2': 60-125 Hz -3, 2 kHz +4, 4 kHz +5, 8 kHz +2 dB."
+    },
+    {
+      "name": "Equalizer APO + Peace starting preset (any game)",
+      "author": "Andrew T., gear-rank.com 2026-09-22",
+      "url": "https://gear-rank.com/guides/cs2-valorant-audio-settings-footsteps-guide",
+      "target": "Equalizer APO + Peace",
+      "filters": [
+        {
+          "type": "LS",
+          "freqHz": 80,
+          "gainDb": -5.0,
+          "q": null
+        },
+        {
+          "type": "PK",
+          "freqHz": 200,
+          "gainDb": -3.0,
+          "q": null
+        },
+        {
+          "type": "PK",
+          "freqHz": 2500,
+          "gainDb": 4.0,
+          "q": null
+        },
+        {
+          "type": "PK",
+          "freqHz": 5000,
+          "gainDb": 3.0,
+          "q": null
+        },
+        {
+          "type": "PK",
+          "freqHz": 10000,
+          "gainDb": 2.0,
+          "q": null
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Untested starting point, no Q."
+    },
+    {
+      "name": "AceZone CS2 guidance (and Dupreeh EQ, values undisclosed)",
+      "author": "AceZone 2026-01-07",
+      "url": "https://www.acezone.io/en-us/blogs/guides/how-to-set-up-your-gaming-headset-for-optimal-sound-in-cs2",
+      "target": "AceZone headsets / generic",
+      "filters": [
+        {
+          "type": "PK",
+          "freqHz": null,
+          "gainDb": null,
+          "q": null,
+          "rangeHz": [
+            2000,
+            6000
+          ],
+          "note": "boost, amount not given"
+        },
+        {
+          "type": "LS",
+          "freqHz": 100,
+          "gainDb": null,
+          "q": null,
+          "note": "reduce, amount not given"
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Vendor blog; directions only. Mentions a pro-made (Dupreeh) EQ that strongly reduces the flashbang range - numbers not published."
+    },
+    {
+      "name": "'Footstep Focus EQ Profile' (generic)",
+      "author": "CenterPoint Gaming (2026-01)",
+      "url": "https://centerpointgaming.com/best-eq-settings-footsteps.html",
+      "target": "10-band graphic EQ; page says its CS2 profile keeps bass while boosting mids",
+      "filters": [
+        {
+          "type": "GEQ",
+          "freqHz": 31,
+          "gainDb": -6.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 62,
+          "gainDb": -4.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 125,
+          "gainDb": -2.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 250,
+          "gainDb": 0.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 500,
+          "gainDb": 2.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 1000,
+          "gainDb": 4.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 2000,
+          "gainDb": 6.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 4000,
+          "gainDb": 4.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 8000,
+          "gainDb": 2.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 16000,
+          "gainDb": 0.0,
+          "q": null
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Marketing page, no evidence, not CS2-specific."
+    }
+  ],
+  "otherCues": [
+    {
+      "cue": "bomb beep (final 10 s)",
+      "bands": "frequency not published; new dedicated sound for the last 10 seconds added 2023-10-17",
+      "source": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json"
+    },
+    {
+      "cue": "C4 plant / defuse",
+      "bands": "frequency not published. 2023-09-27: fixed plant/defuse sounds being inaudible in some locations; 2023-11-08: spark sound restored when a defuse is aborted; 2026-04-01: new C4 equip sound. SteelSeries (CS:GO preset) describes plant beeps as high-frequency and defuse as gear rustle",
+      "source": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json"
+    },
+    {
+      "cue": "reload",
+      "bands": "guides: 2-4 kHz clicks. 2023-09-13 occlusion/distance effects lowered for reloads; 2025-07-28 reload/draw sounds improved; 2026-10-28 fixed first reload sound being audible during 'silent reload'",
+      "source": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json"
+    },
+    {
+      "cue": "jump landing",
+      "bands": "frequency not published; same max audible distance as footsteps and distance-conveying falloff since 2023-11-08; mix accentuates it during combat since 2026-04-01",
+      "source": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json"
+    },
+    {
+      "cue": "grenades (pin pull, bounce, throw)",
+      "bands": "pin pulls/shell casings 4-8 kHz (csdb.gg). 2023-11-08 bounce audible distance reduced; 2025-09-16 unique higher-fidelity draw/pin-pull/throw sounds per grenade; 2024-08-19 jump-throw grunt audible to nearby players",
+      "source": "https://csdb.gg/guides/audio-guide/"
+    },
+    {
+      "cue": "sniper scope / knife / weapon draw",
+      "bands": "not published. 2026-09-22 un-scoping no longer makes a sound; 2026-01-21 draw sounds no longer overlap, knife impacts differ by attack type",
+      "source": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json"
+    },
+    {
+      "cue": "headshot / damage feedback",
+      "bands": "not published. 2023-11-08 attacker dink no longer confusable with incoming damage; 2025-05-15 hit feedback ducks gunfire and ambience",
+      "source": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json"
+    }
+  ],
+  "confidence": "Spatial/settings and patch history: HIGH (Valve release notes read directly from the Steam news feed up to 2026-11-19; setting semantics from several concordant guides; pro-usage percentages MEDIUM, single survey c. 2024). Stereo-only output: MEDIUM-HIGH (consistent user reports and guides, no Valve statement). Footstep/masker frequency content: LOW - no Valve data, no openable reproducible spectrogram; ranges from guides disagree (1-3 kHz ... 2-8 kHz). EQ presets: 13 recorded, 11 with concrete numbers or ranges, none official with published numbers. Still unknown: the actual curves of Natural/Crisp/Smooth, real per-surface footstep spectra, enemy/ally/own footstep mix, the occlusion filter cutoff, whether speaker_config can force multichannel, official Steam Audio confirmation, Sonar CS2 preset values. Recommendation: loopback-record footsteps per surface with snd_headphone_eq 0/1/2 to measure both the cue spectrum and the in-game EQ curves.",
+  "allSources": [
+    {
+      "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=730&count=400&maxlength=0&format=json",
+      "what": "Official CS2 release notes 2023-03 to 2026-11 via Steam news API (all SOUND/AUDIO sections read)",
+      "type": "official"
+    },
+    {
+      "url": "https://patched.gg/games/counter-strike-2/counter-strike-2-update-2026-04-01",
+      "what": "patched.gg mirror of the 2026-04-01 release notes (audio items)",
+      "type": "official"
+    },
+    {
+      "url": "https://csdb.gg/guides/audio-guide/",
+      "what": "csdb.gg CS2 audio guide (reviewed 2026-07-13): Steam Audio always on, settings, frequency reference, EQ ranges",
+      "type": "guide"
+    },
+    {
+      "url": "https://esports-rambles.squarespace.com/blog/cs2-audio-settings",
+      "what": "Esports Rambles: CS2 audio settings explained with console commands (snd_headphone_eq, snd_spatialize_lerp, snd_steamaudio_enable_perspective_correction)",
+      "type": "guide"
+    },
+    {
+      "url": "https://prosettings.net/guides/cs2-options",
+      "what": "prosettings.net CS2 options guide (mod. 2026-09-25): audio table and reasoning",
+      "type": "guide"
+    },
+    {
+      "url": "https://esportfire.com/article/the-best-cs2-audio-settings",
+      "what": "esportfire: audio settings of 60+ pros (EQ/isolation/perspective stats), research by @ThourCS2",
+      "type": "measurement"
+    },
+    {
+      "url": "https://x.com/ThourCS2/status/1900176742415032651",
+      "what": "Thour's X post comparing EQ profiles on footstep audio (waveform/spectrogram) - NOT OPENED (HTTP 402); content known only from search-result snippet",
+      "type": "measurement"
+    },
+    {
+      "url": "https://clutchhub.gg/cs2/guides/cs2-audio-settings/",
+      "what": "clutchhub.gg CS2 audio settings (2026-11-16)",
+      "type": "guide"
+    },
+    {
+      "url": "https://racoon.gg/counter-stirke-2/blog/cs2-best-audio-sound-settings-guide",
+      "what": "racoon.gg CS2 audio guide (2026-08-30)",
+      "type": "guide"
+    },
+    {
+      "url": "https://waytosmurf.com/cs2-audio-settings-guide-eq-profiles-footsteps",
+      "what": "waytosmurf CS2 audio guide (2026-09-15)",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.gearfps.com/guides/cs2-audio-settings-guide-footsteps",
+      "what": "gearfps CS2 audio guide (2026-09/11): frequency breakdown claims",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.gamesenselab.pro/guides/cs2-audio-settings",
+      "what": "GameSense Lab (2026): summarises I3DA 2021 HRTF study, Steam Audio always on",
+      "type": "guide"
+    },
+    {
+      "url": "https://csnn.pro/en/guides/how-to-boost-footsteps-in-cs2-equalizer-and-windows-setup/",
+      "what": "csnn.pro footstep EQ + Windows setup (2026-02-22)",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.acezone.io/en-us/blogs/guides/how-to-set-up-your-gaming-headset-for-optimal-sound-in-cs2",
+      "what": "AceZone CS2 headset setup (2026-01-07)",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.ferc.jp/archives/539",
+      "what": "ferc.jp (2026-09-13): CS2 400 Hz-4 kHz, competitive preset ranges",
+      "type": "guide"
+    },
+    {
+      "url": "https://steamcommunity.com/app/730/discussions/0/3881596897252654194",
+      "what": "Steam discussion '5.1 Speaker setup' (2023-09 to 2024-08): CS2 stereo-only reports",
+      "type": "forum"
+    },
+    {
+      "url": "https://totalcsgo.com/commands/speakerconfig",
+      "what": "totalcsgo: speaker_config command, default -1",
+      "type": "guide"
+    },
+    {
+      "url": "https://steelseries.com/blog/best-audio-settings-fortnite-valorant-and-csgo-781",
+      "what": "SteelSeries blog (2022-05-23): Sonar CS:GO preset by Twistzz described qualitatively",
+      "type": "official"
+    },
+    {
+      "url": "https://steelseries.com/blog/best-eq-settings-for-gaming",
+      "what": "SteelSeries EQ guide (2025-07-24): generic bands",
+      "type": "guide"
+    },
+    {
+      "url": "https://equalizerapoguide.com/",
+      "what": "equalizerapoguide.com footstep preset with claimed Audacity analysis",
+      "type": "measurement"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/HEAD/presets/eql-cs2-footsteps.txt",
+      "what": "eqloadout CS2 footsteps APO preset (raw file)",
+      "type": "forum"
+    },
+    {
+      "url": "https://github.com/luanfernandes/eqloadout/issues/5",
+      "what": "eqloadout issue #5 showing the same CS2 preset",
+      "type": "forum"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/santiniss/FootStep-EQ/HEAD/src/StrikeEQ/Services/PresetLibrary.cs",
+      "what": "FootStep-EQ source with CS2 10-band preset",
+      "type": "forum"
+    },
+    {
+      "url": "https://goopfinder.com/blog/competitive-fps-eq-guide/",
+      "what": "goopfinder per-game band gains (2026-02-19)",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.switchbladegaming.com/game-settings/best-audio-fps-games/",
+      "what": "switchbladegaming FPS audio guide (2026)",
+      "type": "guide"
+    },
+    {
+      "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games",
+      "what": "joltfly footstep EQ guide (2025-11-22)",
+      "type": "guide"
+    },
+    {
+      "url": "https://gear-rank.com/guides/cs2-valorant-audio-settings-footsteps-guide",
+      "what": "gear-rank CS2 & Valorant footsteps guide (2026-09-22)",
+      "type": "guide"
+    },
+    {
+      "url": "https://centerpointgaming.com/best-eq-settings-footsteps.html",
+      "what": "CenterPoint Gaming footstep EQ profile (2026-01)",
+      "type": "guide"
+    }
+  ]
+}

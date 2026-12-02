@@ -1,0 +1,13 @@
+# 個人の設定バックアップ(公開しない)
+backups/
+# ビルド生成物
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+.venv*/
+node_modules/
+# 作業用
+tools/i18n-keys.json
+tools/_tmp_*.json

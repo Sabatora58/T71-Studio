@@ -1,0 +1,180 @@
+{
+  "id": "ow2",
+  "title": "Overwatch 2",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Blizzard proprietary engine with Audiokinetic Wwise as audio middleware (GDC 2016 slides reference Wwise bucket indices and an 'Object_Sound_Importance' RTPC; Wikipedia's Wwise article lists Overwatch). Custom systems on top: threat-based 'Importance' mix, path-diverted raycast occlusion (adapted from Pharah AI pathfinding), 'Quad Delay' early reflections (4 multi-tap delays + 4 parametric EQs + 4 panners, 1 ms per metre per the 2017 talk summary).",
+    "headphoneSpatialization": "Built-in binaural renderer: 'Dolby Atmos for Headphones' inside the game (PC only at launch, announced at GDC 2016, shipped in the May 2016 open beta; the first game to render Atmos for ordinary stereo headphones in-game; no Dolby Access licence needed for the in-game option). In Overwatch 2 the option lives under Sound > 'Spatial Audio' with the values 'System Settings' and 'Dolby Atmos For Headphones' (2022 settings guide; one 2022 forum poster also mentions an 'HRTF mode' — exact current list is [NEEDS_PROBE]). Tooltip, as quoted by players: regular stereo headphones are required, and 5.1/7.1 options in headset drivers should be turned off. Since the 2018-11 PTR/1.31 era the PC client also supports Windows Spatial Audio (Windows Sonic, Dolby Atmos for Headphones/Home Theater), and Blizzard's notes say the Windows setting takes priority over the in-game setting. Default state of the in-game Atmos option was not found.",
+    "multichannelOutput": "The game does produce real multichannel/object output: the 2016 talk describes a 9.1.2 Atmos speaker layout, forum users report working 7.1, and a user test (2023-01) on a calibrated Atmos room confirmed OW2 natively outputs Atmos for home theater with (weak) height content. So with Windows set to 5.1/7.1 and the in-game Atmos-for-Headphones option off, the game sends surround channels and any headset 'virtual 7.1' then downmixes them. With in-game 'Dolby Atmos For Headphones' on, the game itself renders binaural stereo — adding headset/Windows virtual surround on top double-processes the signal (players describe a doubled filter / echo). Exact channel behaviour when Windows is 7.1 AND in-game Atmos is on is not documented [NEEDS_PROBE].",
+    "recommendedForHeadphones": "Developer/Dolby guidance since 2016: stereo headphones + the in-game Dolby Atmos for Headphones option, with every other virtual surround (headset software, Windows spatial sound) disabled. Community experience is split and worth knowing: several players (2019-2025) report Atmos ON gives a more enveloping, bassier image with better behind/above cues, while Atmos OFF (plain stereo) gives cleaner left-right imaging and clearer direction; one poster says Atmos adds reverb and channel bleed. Nobody published a controlled test. Safe rule that all sources agree on: use exactly one spatializer — either in-game Atmos on a stereo device, or plain stereo — never headset 7.1 stacked on in-game Atmos. For EQ work, plain stereo (Spatial Audio = System Settings with Windows spatial sound off) is the reference condition; Atmos-on changes tonal balance (reported bassier) so an EQ tuned in one mode does not transfer exactly [INFERENCE from the forum reports].",
+    "sources": [
+      "https://archive.org/stream/GDC2016Lawlor/GDC2016-Lawlor_djvu.txt",
+      "https://awesomegameaudio.wordpress.com/2017/02/06/overwatch-play-by-sound/",
+      "https://www.pcgamesn.com/overwatch/overwatch-devs-on-creating-a-game-you-can-play-by-sound-and-announcing-dolby-atmos-support",
+      "https://www.highdefdigest.com/news/show/games/option/stereo/Surround_Sound/headset/hey-overwatch-pc-players-dont-forget-to-enable-dolby-atmos-for-headphones/32262",
+      "https://overwatch.blizzard.com/en-us/news/patch-notes/ptr/2018/11/",
+      "https://whatifgaming.com/?p=47150",
+      "https://us.forums.blizzard.com/en/overwatch/t/dolby-atmos-on-or-off/429288",
+      "https://us.forums.blizzard.com/en/overwatch/t/71-sound-on-headphones/576973",
+      "https://us.forums.blizzard.com/en/overwatch/t/about-ows-support-for-doby-atmos-audio-systems/692383",
+      "https://us.forums.blizzard.com/en/overwatch/t/whats-your-headset-audio-mode/963833",
+      "https://us.forums.blizzard.com/en/overwatch/t/7-1-surround-vs-dolby-atmos/433839",
+      "https://en.wikipedia.org/wiki/Audiokinetic_Wwise"
+    ]
+  },
+  "inGameSettings": [
+    {
+      "name": "Spatial Audio (values: 'System Settings' / 'Dolby Atmos For Headphones')",
+      "recommended": "Either 'Dolby Atmos For Headphones' on a plain stereo device with all other virtual surround off (developer/Dolby intent), or 'System Settings' with Windows spatial sound off for the cleanest stereo imaging. Pick one and keep it; never stack.",
+      "why": "In-game Atmos is rendered with full knowledge of object positions incl. height; stacking with headset 7.1 or Windows spatial sound double-filters the audio. Players are split on which is better for pure direction (Atmos = more height/behind + more bass/reverb; stereo = cleaner). The 2018 addition of Windows Spatial Audio support means a Windows-level setting overrides the in-game one, and its first release (Dec 2018) broke enemy footsteps/gunfire for some users until disabled.",
+      "source": "https://us.forums.blizzard.com/en/overwatch/t/dolby-atmos-on-or-off/429288"
+    },
+    {
+      "name": "Audio Mix (values listed by players in 2022: Studio Reference, Home Theatre, Television, Headphones, Handheld; Night Mode is also referenced in 2022-2026 sources)",
+      "recommended": "No single evidence-backed best. Most-cited competitive picks: 'Night Mode' (less bass and reverb, smaller loud/quiet swings, cues stand out in team fights) or 'Headphones' (gaming headsets; reported to exaggerate directional effect; recommended by Dexerto FR 2026). 'Studio Reference' is the PC default since 2022-11-17 and is the flattest/widest-dynamics mix, preferred by users with neutral headphones + DAC/amp.",
+      "why": "Blizzard has not documented what each mix does (no EQ curves or compression figures published). Forum descriptions: Night Mode mostly removes excess bass and reverb that hinder directional hearing (but the payload/push robot gets loud); Studio Reference was very bass-heavy in the first OW2 beta and later corrected. For building an EQ, Studio Reference is the most sensible reference state because it is the default and the least processed [INFERENCE]; exact differences are [NEEDS_PROBE].",
+      "source": "https://us.forums.blizzard.com/en/overwatch/t/audio-mix-settings/675788"
+    },
+    {
+      "name": "Audio Mix default",
+      "recommended": "Studio Reference (PC default)",
+      "why": "Official patch note 2022-11-17: default audio mix on PC changed to 'studio reference'.",
+      "source": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2022/11"
+    },
+    {
+      "name": "Sound Effects Volume",
+      "recommended": "100 (keep highest of all sliders)",
+      "why": "Footsteps and ability cues live on this bus; helps hear flankers such as Sombra/Tracer.",
+      "source": "https://www.dexerto.fr/overwatch/meilleurs-parametres-audio-overwatch-1638804/"
+    },
+    {
+      "name": "Music Volume",
+      "recommended": "about 20 (low but not zero)",
+      "why": "Lets important sounds stand out while keeping the end-of-match / overtime music cues audible.",
+      "source": "https://www.dexerto.fr/overwatch/meilleurs-parametres-audio-overwatch-1638804/"
+    },
+    {
+      "name": "In-Game Voice Volume + subtitles for critical lines",
+      "recommended": "High enough to always hear ultimate voice lines; optionally enable subtitles for enemy/ally ult lines",
+      "why": "Ultimate lines are the highest-importance sounds in the mix by design; subtitles are a backup when sounds overlap.",
+      "source": "https://boostroom.com/blog/overwatch-2-settings-guide-fps-fov-audio-and-keybinds"
+    },
+    {
+      "name": "Play Sound When Enemy Eliminated / Play Sound When Teammate Eliminated",
+      "recommended": "On",
+      "why": "Fight-state information without looking at the kill feed.",
+      "source": "https://whatifgaming.com/?p=47150"
+    },
+    {
+      "name": "Windows spatial sound / headset virtual 7.1",
+      "recommended": "Off when the in-game Dolby Atmos For Headphones option is used",
+      "why": "Game tooltip (as quoted by players) requires regular stereo headphones and asks to disable 5.1/7.1 driver options; combined use doubles the filtering.",
+      "source": "https://us.forums.blizzard.com/en/overwatch/t/71-sound-on-headphones/576973"
+    }
+  ],
+  "footsteps": {
+    "summary": "No measured spectrum of Overwatch 2 footsteps was found anywhere (no spectrograms, no developer frequency figures). What is established is the MIX LOGIC, from Blizzard's GDC 2016 talk: footsteps are per-hero (size, footwear, weight make each hero identifiable), enemy footsteps are deliberately louder than allies' (friendlies normally fall into the 'Cull' importance bucket), and every third-person footstep is driven by an importance value (0-120) plus an occlusion percentage that control Volume, Make-up Gain, voice Low-pass and High-pass filters, pitch and an aux (reverb) send. So an enemy's footstep spectrum is not fixed: a low-threat or occluded enemy is quieter AND filtered (duller/thinner), a high-threat unoccluded one is louder and full-range. The only frequency number published for Overwatch footsteps is an unsupported '~4 kHz peak' in a generic EQ blog.",
+    "bands": [
+      { "fromHz": 2000, "toHz": 4000, "role": "claimed footstep 'key range' with Overwatch peak listed at ~4000 Hz", "evidence": "single opinion (chart in a generic EQ blog, no method, internally inconsistent for other games)", "source": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games/" },
+      { "fromHz": null, "toHz": null, "role": "occluded / low-importance footsteps: low-pass and high-pass filtered plus gain-reduced by the game (cut-off frequencies not published)", "evidence": "developer statement (GDC 2016 slides: footstep occlusion 0-100% drives Voice LPF/HPF, Make-up Gain, aux send)", "source": "https://archive.org/stream/GDC2016Lawlor/GDC2016-Lawlor_djvu.txt" }
+    ],
+    "notes": "ENEMY vs FRIENDLY vs OWN: enemy footsteps louder than ally footsteps by design (Game Developer 2016 summary of the talk); friendlies sit in the Cull bucket; importance factors and weights from the slides — Shot At 0.6, Damaged 0.5, Scripted 0.4, Distance 0.3, My Size on Enemy Screen 0.3, Seen By 0.3, Enemy Size on My Screen 0.1 (each with a memory time 0.2-3 s); Wwise buckets: 1 = High (one sound at a time per the 2017 summary), 2 = Normal, 4-10 = Low, rest = Cull. PER HERO: every hero has unique footsteps (talk showed a video of each hero approaching round a corner); crouch-walking is quieter. Player reports (2018, 2023) of specific heroes sounding too quiet (McCree/Cassidy, Mei) or too loud (Widowmaker, Mercy, Lucio at ~40 m) are anecdotal. VERTICAL / WALLS: the team replaced on/off occlusion with path-distance raycasts so players can tell upstairs/downstairs and 'play by listening to the walls'; players still report above/behind confusion. PATCH HISTORY: OW1 patch-1.45-era PTR fixed an occlusion bug that muffled footsteps more than intended (Dot Esports, page not openable — snippet only); 2018-12 Windows Spatial Audio release broke enemy footsteps/gunfire for some until Blizzard disabled it; 2022-02-22 patch (1.69) caused quiet/non-positional audio for some PCs; OW2 2023-01-24: 'Adjusted footstep audio mixing to make enemy footsteps more audible'; 2023-02-07 Season 3 silently changed enemy-footstep distance attenuation -> complaints that all footsteps sounded close/loud with lost distance and direction cues; 2023-03-07: 'Distance Attenuation on Enemy Footsteps' set to a middle ground between Season 2 and the Feb value. No footstep-specific patch note from 2024-2026 was found (not exhaustively checked) — May 2025 forum posts say audio became harsher after the perks update (anecdotal). SURFACE dependence: no published information."
+  },
+  "maskers": [
+    { "sound": "game-wide bass / low rumble (abilities, explosions, ults)", "bands": "low frequencies (players: 'low rumbling from anything'); no measured band", "notes": "2024 forum thread: excess bass masks even a Reinhardt charging behind you; advice was EQ bass reduction, Night Mode mix or Headphones mix. A 2023 Atmos-room test also found OW2 bass heavier than OW1.", "source": "https://us.forums.blizzard.com/en/overwatch/t/how-do-i-make-the-sound-more-clear/875740" },
+    { "sound": "reverb + bass in the default mix", "bands": "not published", "notes": "Players report Night Mode mainly removes excess bass and reverb that make direction hard to judge; footsteps otherwise 'blend into the soundscape' in fights.", "source": "https://us.forums.blizzard.com/en/overwatch/t/fix-your-sound-mixing-or-so-help-me-god/741400" },
+    { "sound": "the importance/priority system itself (voice limiting, culling)", "bands": "n/a — level and filter changes, not a frequency band", "notes": "Only the top-threat sound gets the High bucket; lower buckets are attenuated/filtered and the rest culled. Players have long reported that distant or 'wrong' sounds can win the priority while nearby footsteps or ult lines drop out (2018, 2023 threads, anecdotal). EQ cannot recover a culled sound.", "source": "https://us.forums.blizzard.com/en/overwatch/t/audio-priorities-issue-bug/140900" },
+    { "sound": "ultimates and hero VO", "bands": "not published", "notes": "Ultimate lines carry the highest importance for both teams (enemy version louder than ally version), so they intentionally sit on top of footsteps.", "source": "https://awesomegameaudio.wordpress.com/2017/02/06/overwatch-play-by-sound/" },
+    { "sound": "music", "bands": "not published", "notes": "Guides lower music to ~20 so SFX stand out; music still signals match state.", "source": "https://www.dexerto.fr/overwatch/meilleurs-parametres-audio-overwatch-1638804/" },
+    { "sound": "specific harsh SFX", "bands": "not published ('frequencies some players found uncomfortable')", "notes": "2022-11-17 official note: Mercy's first-person glide sound was adjusted to reduce uncomfortable frequencies — evidence that Blizzard re-EQs individual sounds over time.", "source": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2022/11" }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "Joltfly 'Competitive Steps' (generic FPS, article lists Overwatch footstep peak ~4 kHz)",
+      "author": "Sophea Dave, joltfly.com (2025-11-22)",
+      "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games/",
+      "target": "Equalizer APO + Peace (graphic bands)",
+      "filters": [
+        { "type": "GEQ", "freqHz": 60, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 125, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 5.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 2.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "NOT Overwatch-specific; generic footstep curve from a blog whose per-game frequency charts have no methodology. Included because no OW2-specific numeric preset exists in the sources I could open."
+    },
+    {
+      "name": "GameVoyages generic footstep EQ",
+      "author": "gamevoyages.com (checked 2026-10-31)",
+      "url": "https://gamevoyages.com/what-frequencies-correspond-to-footsteps/",
+      "target": "Any EQ",
+      "filters": [
+        { "type": "LS", "freqHz": 250, "gainDb": -3.0, "q": null, "band": "60-250 Hz: cut 2-4 dB", "gainRangeDb": [-4, -2] },
+        { "type": "PK", "freqHz": 3500, "gainDb": 3.0, "q": null, "band": "2-5 kHz: boost 2-4 dB", "gainRangeDb": [2, 4] }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Generic cross-game advice (Overwatch not named); gainDb = midpoint of the stated range. Unmeasured."
+    },
+    {
+      "name": "Razer BlackShark V2 Pro bass/treble suggestions (thread about OW2 footsteps)",
+      "author": "SalabhBhamri, Razer Insider (2023-10-03)",
+      "url": "https://insider.razer.com/audio-10/blackshark-v2-pro-wirless-eq-settings-43021",
+      "target": "Razer Synapse (Bass Boost / Treble Boost controls, THX Spatial on/off) — BlackShark V2 Pro",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "No band values: three variants — THX on, Bass +2, Treble +2; THX off, Bass +4, Treble +1; THX off, Bass -2, Treble +3. Game not stated by the poster, no testing described, post contains an unrelated spam link."
+    }
+  ],
+  "otherCues": [
+    { "cue": "ultimate voice lines", "bands": "not published. By design allies and enemies hear DIFFERENT lines for the same ultimate; both get top importance, enemy version mixed louder than the allied one. Each VO line has a broadcast scope (Player / Friendly+Player / Enemy+Player / Involved / All) and category (Chatter, Exerts, Critical, Pain, Death).", "source": "https://awesomegameaudio.wordpress.com/2017/02/06/overwatch-play-by-sound/" },
+    { "cue": "Tracer Pulse Bomb beep, Junkrat Steel Trap deployment and similar low 'tells'", "bands": "asserted: significant content below 100 Hz and at 100-250 Hz — so cutting all bass creates a blind spot (vendor blog, no measurement; a pulse-bomb 'beep' being sub-250 Hz is doubtful, treat with caution)", "source": "https://attackshark.com/blogs/knowledges/audio-tuning-frequency-response-esports" },
+    { "cue": "early reflections / room cue ('Quad Delay')", "bands": "not published; 4 rays at 45-degree angles, delay 1 ms per metre, each tap has its own parametric EQ", "source": "https://awesomegameaudio.wordpress.com/2017/02/06/overwatch-play-by-sound/" },
+    { "cue": "enemy weapon fire / abilities behind walls", "bands": "not published; share the footstep occlusion system (path-distance based gain + LPF/HPF) so muffled = cannot hurt you yet", "source": "https://archive.org/stream/GDC2016Lawlor/GDC2016-Lawlor_djvu.txt" },
+    { "cue": "elimination confirmation sounds (enemy / teammate eliminated)", "bands": "not published", "source": "https://whatifgaming.com/?p=47150" }
+  ],
+  "confidence": "Overall MEDIUM for mix/spatial behaviour, LOW for frequencies. HIGH confidence (primary sources): Wwise + importance system with exact factor weights and buckets, enemy-louder-than-ally footsteps, occlusion-driven LPF/HPF on footsteps, in-game Dolby Atmos for Headphones since 2016 and the 'stereo device, no other virtual surround' rule, Windows Spatial Audio support since late 2018, PC default mix = Studio Reference since 2022-11-17, enemy-footstep mix changes on 2023-01-24 and 2023-03-07. LOW confidence: every Hz figure (only an unsupported '4 kHz peak' and an unsupported 'low-frequency tells' claim exist). STILL UNKNOWN / NEEDS_PROBE: (1) measured spectra of enemy footsteps (per hero, per importance bucket, occluded vs open) and of weapons/ults; (2) what each Audio Mix actually changes (EQ/compression) and the exact current option list incl. Night Mode / HRTF; (3) default state of Dolby Atmos For Headphones; (4) channel output when Windows = 7.1 with in-game Atmos on; (5) any footstep audio changes in 2024-2026 patches; (6) no OW2-specific numeric EQ preset was found — SteelSeries Sonar/Astro presets for Overwatch exist only as in-app presets or YouTube videos ('OVERWATCH 2 EQ ASTRO GAMING BEST EVER SETTINGS FOR FOOTSTEPS' by PLANET POTARA; values not readable). Could not open: Audiokinetic 'Overwatch – Game Audio Using Wwise' blog parts 1-2 (403), PC Gamer / Tom's Guide / GameSpot article bodies, Dot Esports occlusion-bug article (451), Audeze Atmos support article (403), Reddit.",
+  "allSources": [
+    { "url": "https://archive.org/stream/GDC2016Lawlor/GDC2016-Lawlor_djvu.txt", "what": "Slide text of GDC 2016 'Overwatch – The Elusive Goal: Play by Sound': pillars, importance weights, Wwise buckets, occlusion/filters on footsteps, Quad Delay, Atmos", "type": "official" },
+    { "url": "https://gdcvault.com/play/1023010/Overwatch-The-Elusive-Goal-Play", "what": "GDC Vault session page (Scott Lawlor, Tomas Neumann, 2016)", "type": "official" },
+    { "url": "https://www.pcgamesn.com/overwatch/overwatch-devs-on-creating-a-game-you-can-play-by-sound-and-announcing-dolby-atmos-support", "what": "2016-03-18 report of the talk: importance system, unique hero footsteps, path-distance fix for upstairs enemies, Atmos announcement", "type": "guide" },
+    { "url": "https://gamedeveloper.com/audio/video-how-i-overwatch-i-was-designed-so-people-could-play-by-sound-", "what": "2016-07-07: enemy footsteps louder than ally footsteps", "type": "guide" },
+    { "url": "https://awesomegameaudio.wordpress.com/2017/02/06/overwatch-play-by-sound/", "what": "2017-02 detailed talk summary: importance 0-120, buckets, RTPC make-up gain, different ult lines for allies/enemies, quad delay, 9.1.2 Atmos", "type": "guide" },
+    { "url": "https://www.highdefdigest.com/news/show/games/option/stereo/Surround_Sound/headset/hey-overwatch-pc-players-dont-forget-to-enable-dolby-atmos-for-headphones/32262", "what": "2016-05-24: in-game Dolby Atmos for Headphones option (PC), disable other virtual surround", "type": "guide" },
+    { "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/ptr/2018/11/", "what": "Official PTR notes Nov 2018: Windows Spatial Audio option, overrides in-game setting", "type": "official" },
+    { "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2022/11", "what": "Official notes 2022-11-17: PC default audio mix = studio reference; Mercy glide sound re-EQ", "type": "official" },
+    { "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2023/01", "what": "Official notes 2023-01-24: footstep mixing adjusted to make enemy footsteps more audible", "type": "official" },
+    { "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2023/02", "what": "Official Feb 2023 notes (no footstep entry — the Season 3 attenuation change was undocumented)", "type": "official" },
+    { "url": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2023/03", "what": "Official notes 2023-03-07: Distance Attenuation on Enemy Footsteps set to middle ground", "type": "official" },
+    { "url": "https://comicbook.com/gaming/news/overwatch-2-ow2-patch-notes-update-roadhog/", "what": "Coverage of the 2023-01-24 patch incl. the footstep mixing fix", "type": "guide" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/footstep-audio-not-working-correctly-known-issue/784111", "what": "Feb 2023: Season 3 footsteps too loud/close, lost distance cues; settings used (Studio Reference, Atmos on/off)", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/super-loud-footsteps-off-sound-locations/784900", "what": "Feb 2023: loud footsteps at 40 m, direction problems, sound-limit theory", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/audio-mix-settings/675788", "what": "June 2022: list of Audio Mix options and user impressions (Headphones vs Studio Reference)", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/fix-your-sound-mixing-or-so-help-me-god/741400", "what": "Nov 2022: Night Mode reduces bass/reverb; Studio Reference history", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/how-do-i-make-the-sound-more-clear/875740", "what": "Jan 2024: bass rumble masks cues; Atmos + Headphones mix suggestion; EQ bass cut advice", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/whats-your-headset-audio-mode/963833", "what": "May 2025: Atmos on = immersive but weaker direction, off = clearer direction; one spatial layer advice", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/dolby-atmos-on-or-off/429288", "what": "2019-2021: in-game Atmos tooltip text, Atmos on vs off impressions, EQ advice (boost highs, cut lows)", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/71-sound-on-headphones/576973", "what": "Jan 2021: do not combine headset 7.1 with in-game Atmos; double filtering", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/7-1-surround-vs-dolby-atmos/433839", "what": "Dec 2019: user comparison virtual 7.1 vs in-game Atmos (anecdotal)", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/7-1-headset-vs-dolby-atmos-option/218457", "what": "Sept 2018: use either headset 7.1 or stereo + Atmos, not both", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/about-ows-support-for-doby-atmos-audio-systems/692383", "what": "2022-2023: OW2 Atmos home-theater support, user test in calibrated Atmos room, heavy bass note", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/does-ow-support-true-7-1-surround-sound/58739", "what": "2018: claim that Overwatch supports 7.1 and Atmos output", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/feb-22-2022-patch-no-surround-sound-dull-sound-cues-issue/654528", "what": "Feb-Mar 2022: patch 1.69 broke positional/surround audio for some PCs; Blizzard support replies", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/spatial-sound-is-broken-heres-a-workaround/268288", "what": "Dec 2018: Windows spatial sound release muted enemy footsteps/gunfire; Blizzard disabled feature temporarily", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/audio-priorities-issue-bug/140900", "what": "2018: importance system misprioritising sounds (quiet footsteps of some heroes)", "type": "forum" },
+    { "url": "https://us.forums.blizzard.com/en/overwatch/t/footstep-audio-still-muffled-by-rest-of-game-sounds/412278", "what": "Oct 2019: footsteps drowned by ults/VO/music/abilities; suggested disabling Atmos/spatial sound", "type": "forum" },
+    { "url": "https://whatifgaming.com/?p=47150", "what": "2022-11-05 OW2 settings guide: Spatial Audio values, Audio Mix, elimination sounds", "type": "guide" },
+    { "url": "https://www.dexerto.fr/overwatch/meilleurs-parametres-audio-overwatch-1638804/", "what": "2026-02-11 Dexerto FR audio settings: SFX 100, music 20, Audio Mix = Headphones", "type": "guide" },
+    { "url": "https://boostroom.com/blog/overwatch-2-settings-guide-fps-fov-audio-and-keybinds", "what": "2026-05-11 guide: Night Mode first, Studio Reference alternative, no stacked spatial processing", "type": "guide" },
+    { "url": "https://gamersdecide.com/articles/overwatch-2-best-audio-settings", "what": "2023-05 volume-slider guide (no mix/Atmos advice)", "type": "guide" },
+    { "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games/", "what": "2025-11 generic EQ guide; unsupported chart 'Overwatch footstep peak 4000 Hz'", "type": "guide" },
+    { "url": "https://attackshark.com/blogs/knowledges/audio-tuning-frequency-response-esports", "what": "2026 vendor blog: OW2 tells claimed below 250 Hz (asserted)", "type": "guide" },
+    { "url": "https://gamevoyages.com/what-frequencies-correspond-to-footsteps/", "what": "Generic footstep EQ advice; notes no developer publishes footstep frequencies", "type": "guide" },
+    { "url": "https://insider.razer.com/audio-10/blackshark-v2-pro-wirless-eq-settings-43021", "what": "2023 Razer Insider thread asking for OW2 footstep EQ; only bass/treble suggestions", "type": "forum" },
+    { "url": "https://en.wikipedia.org/wiki/Audiokinetic_Wwise", "what": "Lists Overwatch among Wwise titles (secondary)", "type": "guide" },
+    { "url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=oWDhrs3tRGs&format=json", "what": "Confirms existence/title of an Astro OW2 footstep EQ video by PLANET POTARA (values not readable)", "type": "video" }
+  ]
+}

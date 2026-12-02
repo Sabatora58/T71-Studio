@@ -1,0 +1,262 @@
+{
+  "id": "apex",
+  "title": "Apex Legends",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Modified Valve Source engine with the Miles Sound System (RAD Game Tools) as audio middleware, integrated during Titanfall 2 and extended by Respawn with a spline-based sound system, a Soundscapes tool (per-area reverb/occlusion) and ambient blending (Respawn sound team interview, A Sound Effect, 2019-04-17). Respawn's 2025-10-21 audio dev blog describes the runtime mix as: mix snapshots, audio voice priority, material-based occlusion filtering, reverb, and distance modelling (frequency + gain change with distance).",
+    "headphoneSpatialization": "No built-in HRTF / 3D-headphone option was found in any official source opened (the 2025-10-21 dev blog and the Season 25-31 patch notes list no such option). The headphone-relevant option that does exist is the audio mix choice 'Focused' vs 'Original': Focused was added and made default in Season 27 (2025-11-04) and is a mix/priority change (own weapons+abilities lowered, squadmate footsteps removed, enemy footsteps louder), not a spatializer. Since the 2026-03-23 midseason patch, enemy footsteps outside the field of view are additionally boosted, and the boost grows the further behind the listener the source is (loud beside, louder over the shoulder, loudest directly behind) - i.e. Respawn compensates weak rear localisation with level, not with HRTF. Whether stereo output uses plain speaker-style panning is claimed in EA forum threads, but those pages returned HTTP 403 and could not be verified.",
+    "multichannelOutput": "Not confirmed by an official or measurement source. One low-reliability guide (VersaciBoosts, 2025-05-26) states that on PC 7.1 output is selected with sound_num_speakers \"8\" in settings.cfg and stereo can be forced with the launch option +miles_channels 2. The commonly cited 2020 'Audio Royale' article on Apex surround output and the PCGamingWiki page both returned HTTP 403 and could not be opened, so what happens to panning/downmix when Windows is set to 7.1 remains unverified. Because the game has no HRTF of its own, a virtual-surround layer (Sonar, Windows Sonic, Atmos) would only get true directional information if the game is actually fed a multichannel device.",
+    "recommendedForHeadphones": "No developer recommendation found. Guides conflict: DoveSonic's headset guides say to keep headset spatial processing (e.g. Sonar spatial) off/flat and use stereo + EQ + moderate loudness levelling; VersaciBoosts claims a 42% stereo / 58% surround split among pros but gives no source; SteelSeries' generic guidance is to use its Apex Sonar preset. Trust level: low for all of these. Practical reading: stereo + the in-game Focused mix is the only officially supported 'threat detection' configuration; 7.1 virtual surround is an untested alternative for this game as of 2026-12.",
+    "sources": [
+      "https://www.asoundeffect.com/apex-legends-sound/",
+      "https://www.ea.com/games/apex-legends/news/showdown-audio-update",
+      "https://www.ea.com/games/apex-legends/apex-legends/news/aftershock-event",
+      "https://www.versaciboosts.com/blog/best-audio-settings-for-apex-legends",
+      "https://dovesonic.com/guides/steelseries-nova-7-apex-legends-eq"
+    ]
+  },
+  "inGameSettings": [
+    {
+      "name": "Audio mix: Focused (vs Original)",
+      "recommended": "Focused (default since Season 27, 2025-11-04)",
+      "why": "Official mix optimised for threat detection: lowers your own weapon and ability volume, removes squadmate footsteps entirely, makes enemy footsteps louder and narrows the jog/sprint loudness gap. Works together with the threat system (ducks non-priority ambience in combat, raises enemy footsteps) and multiband sidechain compression keyed on the primary frequencies of enemy footsteps. A bug where this setting did not save on consoles was fixed 2026-03-23.",
+      "source": "https://www.ea.com/games/apex-legends/news/showdown-audio-update"
+    },
+    {
+      "name": "Sound Effects Volume",
+      "recommended": "100% (High)",
+      "why": "Footsteps, gunfire and ability cues are on this bus; guides keep it at maximum and set loudness with the headset/system volume.",
+      "source": "https://wasdlife.com/gaming/apex/best-apex-legends-audio-settings/"
+    },
+    {
+      "name": "Music Volume / Lobby Music Volume",
+      "recommended": "0% (or very low)",
+      "why": "Removes a masker; in-match music is sparse by design (used at character select and skydive) so little is lost.",
+      "source": "https://wasdlife.com/gaming/apex/best-apex-legends-audio-settings/"
+    },
+    {
+      "name": "Dialogue Volume",
+      "recommended": "30-50%",
+      "why": "Keeps legend/announcer lines from covering movement cues (WASD Life 30%, VersaciBoosts 30-70% start at 50%, Beats for Athletes 40-60%).",
+      "source": "https://www.versaciboosts.com/blog/best-audio-settings-for-apex-legends"
+    },
+    {
+      "name": "Legend Dialogue / Ping Dialogue / Announcer Dialogue (granular options, Season 28, 2026-02)",
+      "recommended": "not specified by any source (default shown as 'All')",
+      "why": "Added in Season 28 to give finer control over dialogue that competes with gameplay sounds; no competitive recommendation published.",
+      "source": "https://www.ea.com/games/apex-legends/apex-legends/news/breach-game-updates"
+    },
+    {
+      "name": "Sound in Background",
+      "recommended": "Off",
+      "why": "Listed by WASD Life; no competitive effect, convenience only.",
+      "source": "https://wasdlife.com/gaming/apex/best-apex-legends-audio-settings/"
+    },
+    {
+      "name": "Windows Loudness Equalization (outside the game)",
+      "recommended": "optional; DoveSonic suggests a partial levelling of about 60-65% (48-50% in its headset guides) rather than full",
+      "why": "Compresses dynamics so quiet footsteps come up and gunfire comes down; too much makes everything sound equally close and removes distance cues.",
+      "source": "https://dovesonic.com/guides/apex-legends-audio-settings-eq-guide"
+    },
+    {
+      "name": "Dynamic Range (Night Mode / Small Speakers)",
+      "recommended": "unverified",
+      "why": "Only one low-reliability guide (Beats for Athletes, 2026-03-11) lists this option for Apex; no other source or official note confirms such an option exists in the current game. Treat as unconfirmed.",
+      "source": "https://beatsforathletes.com/blogs/news/best-apex-legends-audio-settings-for-footsteps-and-enemy-positioning"
+    },
+    {
+      "name": "settings.cfg sound_num_speakers / launch option +miles_channels 2",
+      "recommended": "unverified (claimed: \"8\" = 7.1, +miles_channels 2 = force stereo)",
+      "why": "Single low-reliability source; listed here only because it is the sole statement found on how the output channel layout is chosen.",
+      "source": "https://www.versaciboosts.com/blog/best-audio-settings-for-apex-legends"
+    }
+  ],
+  "footsteps": {
+    "summary": "No official or independently documented spectrogram of Apex footsteps was found. Respawn confirms footsteps have identifiable 'primary frequencies' (its multiband sidechain compressor isolates them to duck explosions/ordnance) but publishes no numbers. The published numbers fall into two clusters: (1) a low-mid 'body/thump' band around 200-450 Hz, with a community recording analysis reporting the strongest component near 288 Hz, and (2) an upper-mid 'texture/edge' band around 1.5-4 kHz (specific vendor picks: ~1 kHz, 2.3 kHz, 3.8 kHz). The only source claiming actual analysis for both bands is the EQ-tool vendor DoveSonic (live spectrum of gameplay, undocumented). Everything above 4 kHz and the 2-8 kHz claim come from unsourced SEO-type guides.",
+    "bands": [
+      { "fromHz": 280, "toHz": 300, "role": "strongest single component reported (~288 Hz) in a community recording analysis (Reddit r/apexlegends 'most common frequency in Apex footsteps', relayed by a 2026-09-13 note.com article; the Reddit thread itself could not be opened)", "evidence": "measured spectrogram (secondhand, original not verified)", "source": "https://note.com/aperun39/n/nc0b8dea91156" },
+      { "fromHz": 200, "toHz": 450, "role": "body / impact / thump", "evidence": "vendor live-spectrum analysis (undocumented) + listening tests", "source": "https://dovesonic.com/guides/apex-legends-audio-settings-eq-guide" },
+      { "fromHz": 900, "toHz": 1100, "role": "presence (~1 kHz)", "evidence": "vendor live-spectrum analysis (undocumented)", "source": "https://dovesonic.com/guides/apex-legends-audio-settings-eq-guide" },
+      { "fromHz": 2300, "toHz": 3800, "role": "texture / edge / movement detail", "evidence": "vendor live-spectrum analysis (undocumented)", "source": "https://dovesonic.com/guides/apex-legends-audio-settings-eq-guide" },
+      { "fromHz": 1500, "toHz": 4000, "role": "footsteps (also shield batteries and ziplines) - attributed by the guide to a SteelSeries analysis of the game's audio files, but no link or document is given", "evidence": "single opinion (unsourced attribution)", "source": "https://wasdlife.com/gaming/apex/best-apex-legends-audio-settings/" },
+      { "fromHz": 1500, "toHz": 3500, "role": "claimed footstep peak; described as inconsistent by legend and surface", "evidence": "single opinion", "source": "https://www.ragequitters.in/blog/best-eq-settings-gaming-headset" },
+      { "fromHz": 200, "toHz": 400, "role": "footstep emphasis band (also ~3.17 kHz for directional cues / distant gunshots)", "evidence": "single opinion", "source": "https://www.versaciboosts.com/blog/best-audio-settings-for-apex-legends" },
+      { "fromHz": 2000, "toHz": 8000, "role": "claimed footstep range (page is internally inconsistent: FAQ says 2-6 kHz)", "evidence": "single opinion", "source": "https://evezone.evetech.co.za/performance-pulse/best-eq-settings-apex-footsteps/" }
+    ],
+    "notes": "Enemy vs teammate vs own: under the default Focused mix (Season 27, 2025-11-04) squadmate footsteps are removed completely, enemy footsteps are louder with a smaller jog/sprint gap, and the player's own weapon/ability sounds are lowered; the Original mix remains selectable. Voice priority favours enemy sounds over squadmates and threat sounds over ambience. Rear boost: since 2026-03-23 enemy footsteps outside the field of view are louder, increasing the further behind the listener they are. Vertical cues: third-person footsteps use different custom assets depending on whether the source is on an upper floor, lower floor or rooftop (2019 sound-team interview) - so vertical position is signalled by timbre, not only by panning. Surface/legend dependence: guides say timbre varies by surface and legend (Pathfinder's servo layer is mid-range and pitched; Horizon is claimed to be quieter), no measurements published. Known problems and patches: 2019-05 patch raised footstep volume and gave enemy footsteps priority over other footsteps; Season 25 (2025-05-05) added telemetry/audio-report prompts for excessive dropped footstep events, fixed occlusion filtering wrongly applied on higher ground, and made Revenant wall-climb footsteps clearer; reported average footstep interruptions per player-match fell from ~125 (Season 24) to ~20 (Season 25); enemy footsteps are still culled when too many play at once (dev blog 2025-10-21); Season 27 added the threat system, multiband sidechain compression and smoother indoor/outdoor blending; Season 28 (2026-02-09) split enemy vs geometry bullet-impact audio; 2026-09-14 fixed abnormally loud interiors on Olympus and E-District and missing third-person footsteps with Sparrow's Hunt Target upgrade. Seasons 30-31 (2026-08 to 2026-11) list no further footstep mix changes, so the March 2026 state is believed current."
+  },
+  "maskers": [
+    { "sound": "explosions / ordnance / abilities", "bands": "low-frequency dominated (no official numbers); guides place the masking rumble below ~100-250 Hz", "notes": "Respawn names explosions and ordnance as the 'overwhelming sounds' that the Season 27 multiband sidechain compressor ducks in the footstep bands (press example: Fuse's Knuckle Cluster). Guides single out Bangalore's Rolling Thunder and Gibraltar's ultimate for low-end masking. Thermite (distance tail) and Horizon's Black Hole were turned down slightly in Season 25.", "source": "https://www.ea.com/games/apex-legends/news/showdown-audio-update" },
+    { "sound": "own gunfire and own abilities", "bands": "broadband; weapons have 4+ distance layers with DSP EQ by distance/facing (no numbers); one blogger describes harsh content at 8 kHz and above that a cut there tames", "notes": "Lowered for the local player in the Focused mix (enemies unaffected). Own Pathfinder grapple was also lowered for the user in Season 25. Tools like DoveSonic 'Lower Own Gunfire' target centred (mono) content rather than a frequency band.", "source": "https://www.pcgamesn.com/apex-legends/audio-fix" },
+    { "sound": "squadmate footsteps", "bands": "same bands as enemy footsteps (direct masker / false cue)", "notes": "Reported as often louder than enemy steps before Season 27; removed entirely in the Focused mix.", "source": "https://www.pcgamesn.com/apex-legends/audio-fix" },
+    { "sound": "ambience (loot bins, Ring static, ambient emitters, interiors)", "bands": "not published", "notes": "Threat system lowers non-priority ambient sounds (e.g. loot bins) during combat; Ring static drops when not looked at; ambient emitters were kept understated by design to avoid false enemy cues. Hardlight mesh shatter volume lowered 2026-03-23; over-loud interiors on Olympus/E-District fixed 2026-09-14.", "source": "https://www.asoundeffect.com/apex-legends-sound/" },
+    { "sound": "music / dialogue", "bands": "not published", "notes": "Music is not played continuously in matches by design; guides still set Music 0 and Dialogue 30-50%. Squad threat level gates non-combat legend dialogue since Season 27.", "source": "https://www.ea.com/games/apex-legends/news/showdown-audio-update" },
+    { "sound": "sub-bass rumble in general", "bands": "below ~70-125 Hz (guides cut here: LS 70 Hz -8 dB; 32-125 Hz -3 dB; HP 125 Hz)", "notes": "Consensus across otherwise disagreeing presets: reduce the lowest octave(s) so rumble does not mask the 200-450 Hz step body.", "source": "https://dovesonic.com/guides/apex-legends-audio-settings-eq-guide" }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "Apex Legends Footstep EQ (ApexLegendsEQ.txt)",
+      "author": "DoveSonic (vendor of DoveSonicEQ / NodeEQ)",
+      "url": "https://dovesonic.com/static/presets/ApexLegendsEQ.txt",
+      "target": "Equalizer APO text format (also NodeEQ / DoveSonicEQ); headset-agnostic 'untuned' version, guide page titled 2026",
+      "filters": [
+        { "type": "LS", "freqHz": 70, "gainDb": -8.0, "q": 0.8 },
+        { "type": "PK", "freqHz": 215, "gainDb": 6.0, "q": 1.6 },
+        { "type": "PK", "freqHz": 425, "gainDb": 3.0, "q": 4.5 },
+        { "type": "PK", "freqHz": 1000, "gainDb": 4.0, "q": 2.0 },
+        { "type": "PK", "freqHz": 2300, "gainDb": 3.5, "q": 5.0 },
+        { "type": "PK", "freqHz": 3800, "gainDb": 2.0, "q": 6.0 },
+        { "type": "PK", "freqHz": 9800, "gainDb": -2.0, "q": 6.0 }
+      ],
+      "preampDb": 0.0,
+      "reliability": "medium",
+      "comment": "Exact values read from the preset file. Vendor says it was derived from a live spectrum of Apex gameplay plus listening tests, but publishes no data; commercial interest. Preamp 0 dB with +6 dB boosts will clip unless headroom is added (the vendor pairs it with its own levelling at ~60-65%). Headset-corrected V1/V2 variants exist but are member-locked (values not public)."
+    },
+    {
+      "name": "Apex footstep EQ (Equalizer APO + Peace, 13-band graphic)",
+      "author": "えぺるん@FPSマインド (note.com), 2026-09-13",
+      "url": "https://note.com/aperun39/n/nc0b8dea91156",
+      "target": "Equalizer APO + Peace graphic EQ, earphones/IEMs; filter type and Q not stated (Peace graphic-EQ defaults)",
+      "filters": [
+        { "type": "GEQ", "freqHz": 10, "gainDb": -8.0, "q": null },
+        { "type": "GEQ", "freqHz": 21, "gainDb": -8.0, "q": null },
+        { "type": "GEQ", "freqHz": 42, "gainDb": -7.0, "q": null },
+        { "type": "GEQ", "freqHz": 83, "gainDb": -5.0, "q": null },
+        { "type": "GEQ", "freqHz": 166, "gainDb": -1.0, "q": null },
+        { "type": "GEQ", "freqHz": 333, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 577, "gainDb": 1.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": 2.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": -1.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": -2.0, "q": null },
+        { "type": "GEQ", "freqHz": 20000, "gainDb": -2.0, "q": null }
+      ],
+      "preampDb": -5.0,
+      "reliability": "low",
+      "comment": "Single blogger, tuned by ear as a starting point (author says adjust in 1-2 dB steps per headphone). Built around the 288 Hz Reddit finding plus the 2-4 kHz edge band; the 8 kHz+ cut is meant to soften harsh gunshot highs. Sensible headroom (-5 dB preamp)."
+    },
+    {
+      "name": "Best EQ Settings for Apex Legends Footsteps (10-band table)",
+      "author": "AudioAlchemist / Evetech EVEZONE, 2026-01-27",
+      "url": "https://evezone.evetech.co.za/performance-pulse/best-eq-settings-apex-footsteps/",
+      "target": "generic 10-band graphic EQ in headset software",
+      "filters": [
+        { "type": "GEQ", "freqHz": 32, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 64, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 125, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 250, "gainDb": -1.0, "q": null },
+        { "type": "GEQ", "freqHz": 500, "gainDb": -1.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": 1.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": 1.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "The page gives ranges (32-125 Hz -3, 250-500 Hz -1, 1 kHz +1, 2-4 kHz +4, 8 kHz +3, 16 kHz +1); the 64 Hz entry is my expansion of the stated 32-125 Hz range onto standard ISO bands. Retailer content with no measurements and internal contradictions; note it cuts the 250-500 Hz body band that the measurement-leaning sources boost."
+    },
+    {
+      "name": "General FPS preset + Apex tweak",
+      "author": "RageQuitters blog, 2026-05-04",
+      "url": "https://www.ragequitters.in/blog/best-eq-settings-gaming-headset",
+      "target": "generic 10-band graphic EQ",
+      "filters": [
+        { "type": "GEQ", "freqHz": 31, "gainDb": -4.0, "q": null },
+        { "type": "GEQ", "freqHz": 62, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 125, "gainDb": -2.0, "q": null },
+        { "type": "GEQ", "freqHz": 250, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 500, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": 2.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 1.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": 0.0, "q": null },
+        { "type": "PK", "freqHz": 3000, "gainDb": 4.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "First ten rows are the site's general FPS preset; the last row is its Apex-specific tweak ('boost 3 kHz by +4 dB', or alternatively a wider 1.5-4 kHz lift). Unclear whether the tweak replaces or adds to the 2k/4k values. No evidence cited."
+    },
+    {
+      "name": "PC Equalizer APO + Peace suggestion (partial)",
+      "author": "Nicolas Gomez / VersaciBoosts, 2025-05-26",
+      "url": "https://www.versaciboosts.com/blog/best-audio-settings-for-apex-legends",
+      "target": "Equalizer APO + Peace",
+      "filters": [
+        { "type": "HP", "freqHz": 125, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 300, "gainDb": null, "q": 2.2 },
+        { "type": "PK", "freqHz": 3170, "gainDb": null, "q": 4.0 }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Frequencies and Q are given but no gain values (boost direction only). Also suggests a notch around 4 kHz against harsh shield-crack sounds and attributes '200-400 Hz up, 4 kHz down' to a pro player without provenance. Boosting-service blog, pre-Season-27 (before the Focused mix)."
+    },
+    {
+      "name": "Generic footstep recipe (all games incl. Apex)",
+      "author": "FIFINE blog, 2026-06-24 (modified 2026-10-18)",
+      "url": "https://blog.fifinedesign.com/learn/how-to-hear-footsteps-audio-better/",
+      "target": "parametric EQ (Equalizer APO style), plus Windows bass boost ~150 Hz about +6 dB and Loudness Equalization on",
+      "filters": [
+        { "type": "HP", "freqHz": 100, "gainDb": null, "q": null },
+        { "type": "HS", "freqHz": 1000, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 3700, "gainDb": -9.0, "q": 9.0 },
+        { "type": "PK", "freqHz": 10500, "gainDb": -9.0, "q": 9.0 }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Not game-specific (the article claims footstep frequencies are the same across games); high-shelf boost amount not given. The two narrow -9 dB cuts are described as taming flash 'concussion spike' (3.7 kHz) and grenade ringing (10.5 kHz) - CS-style reasoning, not validated for Apex."
+    },
+    {
+      "name": "SteelSeries Sonar 'Apex Legends' game preset",
+      "author": "SteelSeries (official vendor preset)",
+      "url": "https://steelseries.com/blog/best-eq-settings-for-gaming",
+      "target": "SteelSeries Sonar 10-band parametric EQ (works with any headset)",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "high",
+      "comment": "Preset exists (Sonar ships 200+ game presets, 'very often' made with the developers) but SteelSeries publishes no band values anywhere I could open; a third-party guide describes it as boosting mid-range and suppressing low bass and high treble. Values must be read from the Sonar app itself - not found online."
+    }
+  ],
+  "otherCues": [
+    { "cue": "shield batteries (heal/charge) and ziplines", "bands": "claimed 1.5-4 kHz, same band as footsteps (unsourced attribution to a SteelSeries file analysis)", "source": "https://wasdlife.com/gaming/apex/best-apex-legends-audio-settings/" },
+    { "cue": "shield crack / break", "bands": "described as harsh around 4 kHz (single opinion; guide suggests a notch there if fatiguing). Combat feedback distinguishes shield hit, shield break, flesh hit and finishing blow by design.", "source": "https://www.versaciboosts.com/blog/best-audio-settings-for-apex-legends" },
+    { "cue": "Octane Stim", "bands": "deliberately trimmed in low and high end (i.e. mid-band, liquid-like) so it does not mask combat sounds", "source": "https://www.asoundeffect.com/apex-legends-sound/" },
+    { "cue": "Pathfinder servo steps / zipline gun", "bands": "mid-range servo layer auto-tuned to two alternating pitches per step; zipline uses a real zipline recording (no Hz given)", "source": "https://www.asoundeffect.com/apex-legends-sound/" },
+    { "cue": "Deathbox 'Respawn In-Progress' sound", "bands": "not published; volume and audible radius for enemies increased 2026-06-23", "source": "https://www.ea.com/games/apex-legends/apex-legends/news/overclocked-midseason-patch-notes" },
+    { "cue": "bullet impacts (hit confirmation)", "bands": "not published; enemy-hit vs geometry impacts split and prioritised independently since Season 28 (2026-02-09)", "source": "https://www.ea.com/games/apex-legends/news/breach-patch-notes" },
+    { "cue": "Seer passive / Crypto drone cloak", "bands": "not published; Seer heartbeat passive made quieter and Crypto's cloak given a close-range giveaway sound (2024-08-05)", "source": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes" },
+    { "cue": "reload sounds", "bands": "generic claim only: 4-5 kHz 'clarity' region (not Apex-specific)", "source": "https://blog.fifinedesign.com/learn/how-to-hear-footsteps-audio-better/" }
+  ],
+  "confidence": "Overall: medium for how the mix behaves (official 2025-2026 Respawn sources, current as of the 2026-11 patch notes); low for frequency data and for spatialization details. Unknown / not found: (1) any official or independently documented spectrogram of footsteps - the 288 Hz figure is secondhand and the 200-450 Hz + 1-4 kHz picture rests on one vendor's undocumented spectrum work; (2) enemy vs own footstep spectral differences, surface- and legend-specific spectra; (3) whether Apex applies any HRTF, and exactly what it outputs when Windows is set to 5.1/7.1 (key pages returned 403); (4) band values of the official SteelSeries Sonar Apex preset; (5) frequency content of gunfire, abilities and heals; (6) which bands Respawn's multiband sidechain actually protects. Web-search quota ran out before Japanese-language preset sites and YouTube analyses could be searched further; EA forum EQ threads (HTTP 403) could not be opened, so their Sonar band lists are not recorded.",
+  "allSources": [
+    { "url": "https://www.ea.com/games/apex-legends/news/showdown-audio-update", "what": "Respawn audio dev blog 2025-10-21: Focused mix, threat system, multiband sidechain compression, priority/culling, telemetry (no Hz numbers)", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/news/amped-patch-notes", "what": "Season 27 patch notes (2025-11-03) confirming the audio features shipped", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/apex-legends/news/prodigy-patch-notes", "what": "Season 25 patch notes (2025-05-05): dropped-footstep monitoring, occlusion fix, per-legend audio tweaks", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/news/breach-patch-notes", "what": "Season 28 patch notes (2026-02-09): granular dialogue options, split bullet-impact audio", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/apex-legends/news/breach-game-updates", "what": "Season 28 preview (2026-02-03): new audio customization options", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/apex-legends/news/aftershock-event", "what": "Midseason patch notes 2026-03-23: enemy footsteps outside FOV louder (more so behind), console mix-setting save fix", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/news/overclocked-patch-notes", "what": "Season 29 patch notes (2026-05-04): audio fixes only, no footstep changes", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/apex-legends/news/overclocked-midseason-patch-notes", "what": "2026-06-22 midseason notes: Deathbox respawn sound louder/farther", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-patch-notes", "what": "Season 30 patch notes (2026-08-03): no audio changes", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-midseason-patch-notes", "what": "2026-09-14 notes: loud-interior fix (Olympus, E-District), Sparrow footstep fix, weapon dialogue toggle", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/apex-legends/news/cipher-patch-notes", "what": "Season 31 patch notes (2026-11-02): no footstep/mix changes", "type": "official" },
+    { "url": "https://www.ea.com/games/apex-legends/news/shockwave-patch-notes", "what": "Season 22 patch notes (2024-08-05): Seer/Crypto audio cue changes, no footstep changes", "type": "official" },
+    { "url": "https://www.asoundeffect.com/apex-legends-sound/", "what": "2019 interview with Respawn's sound team: Miles + Source, floor-dependent footstep assets, distance modelling, ability sound design", "type": "official" },
+    { "url": "https://www.pcgamesn.com/apex-legends/audio-fix", "what": "Press summary (2025-10-22) of the Season 27 audio changes incl. footstep interruption numbers", "type": "guide" },
+    { "url": "https://www.slashgear.com/apex-legends-patch-adds-bug-fixes-louder-footsteps-performance-boost-18577136", "what": "2019-05 patch: louder footsteps, enemy footstep priority", "type": "guide" },
+    { "url": "https://dovesonic.com/guides/apex-legends-audio-settings-eq-guide", "what": "Vendor guide (2026) with spectrum-derived footstep bands and EQ preset", "type": "measurement" },
+    { "url": "https://dovesonic.com/static/presets/ApexLegendsEQ.txt", "what": "Raw Equalizer APO preset file for the DoveSonic Apex EQ", "type": "measurement" },
+    { "url": "https://dovesonic.com/guides/steelseries-nova-7-apex-legends-eq", "what": "Headset-specific Apex guide: Sonar EQ/spatial off, levelling ~48-50% (filter values not public)", "type": "guide" },
+    { "url": "https://dovesonic.com/eq-presets", "what": "Index of DoveSonic preset files (free vs member-locked variants)", "type": "guide" },
+    { "url": "https://note.com/aperun39/n/nc0b8dea91156", "what": "Japanese blog 2026-09-13: Peace EQ preset for Apex, cites 288 Hz Reddit analysis", "type": "guide" },
+    { "url": "https://evezone.evetech.co.za/performance-pulse/best-eq-settings-apex-footsteps/", "what": "Retailer EQ guide 2026-01-27 (2-8 kHz claim, 10-band table)", "type": "guide" },
+    { "url": "https://wasdlife.com/gaming/apex/best-apex-legends-audio-settings/", "what": "Settings guide (2026): volumes, Loudness EQ, 1.5-4 kHz claim", "type": "guide" },
+    { "url": "https://www.versaciboosts.com/blog/best-audio-settings-for-apex-legends", "what": "Settings guide 2025-05-26: volumes, sound_num_speakers/miles_channels, partial EQ", "type": "guide" },
+    { "url": "https://beatsforathletes.com/blogs/news/best-apex-legends-audio-settings-for-footsteps-and-enemy-positioning", "what": "Settings guide 2026-03-11: directional EQ advice (no dB values)", "type": "guide" },
+    { "url": "https://www.ragequitters.in/blog/best-eq-settings-gaming-headset", "what": "EQ guide 2026-05-04 with Apex tweak (3 kHz +4 dB; 1.5-3.5 kHz claim)", "type": "guide" },
+    { "url": "https://blog.fifinedesign.com/learn/how-to-hear-footsteps-audio-better/", "what": "Generic footstep EQ recipe 2026 applied to all games", "type": "guide" },
+    { "url": "https://steelseries.com/blog/best-eq-settings-for-gaming", "what": "SteelSeries 2025-07-24: generic band roles (footsteps ~1-4 kHz), Sonar game presets", "type": "guide" }
+  ]
+}

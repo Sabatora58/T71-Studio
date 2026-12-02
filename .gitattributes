@@ -1,0 +1,5 @@
+* text=auto
+# The launcher batch file is Shift_JIS with CRLF line endings; keep its bytes as they are.
+*.bat -text
+*.png binary
+*.ico binary

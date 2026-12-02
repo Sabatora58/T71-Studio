@@ -1,0 +1,225 @@
+{
+  "id": "tarkov",
+  "title": "Escape from Tarkov",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Unity game with a third-party spatializer that changed several times. Patch 12.6 (May 2020) added an optional 'Steam Audio: Binaural audio' setting (off by default); it was rolled back in Dec 2020 and returned in 12.10 (2021). Patch 0.13.0.0 (2022-12-28) removed Steam Audio completely and replaced it with Oculus Audio (Oculus Spatializer); 0.13.1.0 (2023-07) shipped a major Oculus Spatializer update. The sister title EFT: Arena, which shares the audio engine, lists 'Meta XR Audio 71.0.0' (the renamed Oculus/Meta audio SDK) in its 2025-02-25 patch. Patch 0.16.7.0 (2025-06-23) significantly expanded the audio engine (occlusion/obstruction, wall and floor transmission). Engine version and whether mainline EFT is on the same Meta XR Audio version: not found in an opened official source.",
+    "headphoneSpatialization": "Built-in HRTF (binaural) rendering through the Oculus/Meta spatializer. Historically a user toggle called 'Binaural audio' (first 'Steam Audio: Binaural audio', default off). BSG recommended enabling it in the 0.13.0.0 notes and said the new positioning logic applies whether or not it is enabled. The toggle was then removed: EFT: Arena patch 0.2.7.0 (2025-02-25) explicitly 'removed the option to select binaural audio in the game settings', and a settings guide updated 2026-08 states that the option was removed from the main game in the 0.16 cycle (exact mainline patch number not verified - a wiki changelog snippet attributes it to 0.16.9.0 / 2025-08-20, but the official 0.16.9.0 notes I opened do not mention it). Conclusion: on current 1.0.x builds there is no binaural on/off choice; several 2026 guides that still say 'turn Binaural Audio on' are outdated. Whether the always-on path is HRTF or a non-HRTF panner was not stated by any opened official source [UNKNOWN].",
+    "multichannelOutput": "Not found. No opened source documents whether EFT outputs discrete 5.1/7.1 when Windows is set to 7.1, or what the spatializer does in that case. All guides simply tell headphone users to set Windows to Stereo and to disable Windows Sonic / Dolby Atmos / DTS and headset virtual 7.1, on the reasoning that the game already produces a 2-channel headphone mix and a second virtualizer smears it. Needs an in-game probe (channel-count capture with Windows set to 7.1).",
+    "recommendedForHeadphones": "Stereo output, no external virtual surround, Windows spatial sound off, enhancements off (consistent across audioendgame 2026-06, wasdlife 2026, bigproject 2026-07, hifisoundgear 2025, dovesonic 2026). These are guide opinions, not measurements. When the binaural toggle still existed opinion was split: BSG recommended on (0.13), some guides recommended off for consistency or CPU cost; this is moot now that the toggle is gone. A light dynamic-range compressor / Windows Loudness Equalization is commonly recommended to tame own gunfire, with the caveat that it distorts distance judgement.",
+    "sources": [
+      "https://www.dbltap.com/posts/escape-from-tarkov-0-13-patch-notes-revealed-01gnd34w8xeg",
+      "https://www.ginx.tv/en/patch-notes-14",
+      "https://liquipedia.net/tarkovarena/Patch_0.2.7.0.35219",
+      "https://consolepcgaming.com/escape-from-tarkov-arena-february-25-patch-notes-revealed",
+      "https://skycoach.gg/blog/escape-from-tarkov/articles/best-escape-from-tarkov-settings",
+      "https://m.vk.ru/@escapefromtarkov-patch-01690",
+      "https://wccftech.com/escape-from-tarkov-patch-0-16-7-adds-fixes-for-audio-ai-and-several-highly-requested-quality-of-life-updates/",
+      "https://www.audioendgame.com/articles/escape-from-tarkov-audio-settings-audiophile-guide",
+      "https://wasdlife.com/gaming/eft/best-audio-settings-for-tarkov/"
+    ]
+  },
+  "inGameSettings": [
+    { "name": "Binaural audio", "recommended": "No longer selectable (option removed in the 0.16 cycle; removed in Arena on 2025-02-25). Older advice: On per BSG 0.13 notes.", "why": "BSG removed the toggle; positioning logic was already stated to apply regardless of the setting. Guides telling you to tick it are outdated.", "source": "https://liquipedia.net/tarkovarena/Patch_0.2.7.0.35219" },
+    { "name": "Overall Volume", "recommended": "100 (control loudness at the OS/amp)", "why": "Keeps quiet cues audible; guide opinion.", "source": "https://wasdlife.com/gaming/eft/best-audio-settings-for-tarkov/" },
+    { "name": "Music Volume", "recommended": "0", "why": "Music carries no positional information and masks quiet cues.", "source": "https://wasdlife.com/gaming/eft/best-audio-settings-for-tarkov/" },
+    { "name": "Interface Volume", "recommended": "10-20", "why": "Non-gameplay sound; keep low.", "source": "https://wasdlife.com/gaming/eft/best-audio-settings-for-tarkov/" },
+    { "name": "Hideout Volume", "recommended": "10", "why": "Comfort only.", "source": "https://wasdlife.com/gaming/eft/best-audio-settings-for-tarkov/" },
+    { "name": "Chat (VoIP) Volume", "recommended": "about 50; VoIP volume, noise suppression and mic sensitivity options were added in 0.16.9.0", "why": "Callouts audible without masking footsteps.", "source": "https://m.vk.ru/@escapefromtarkov-patch-01690" },
+    { "name": "In-raid active headset (item choice, not a menu option)", "recommended": "ComTac 4 / ComTac 5-6 / FAST RAC / XCEL 500BT class; avoid GSSh-01", "why": "Headsets change hearing range, ambient level and tonal profile (see maskers). Community range tests: no headset 47 m walk / 52 m run, GSSh-01 53/59, ComTac 2 55/60, M32 59/64, Razor 62/69, Tactical Sport 65/70, XCEL 500BT 69/75, FAST RAC 71/73, ComTac 4 76/84 (offline test, Perception 24, patch not stated - comparative only; other sites give different absolute numbers).", "source": "https://eft-ammo.com/headsets-table" },
+    { "name": "Windows: output format / spatial sound (outside the game)", "recommended": "Stereo, spatial sound off, enhancements off; optional Loudness Equalization or a 2:1-3:1 compressor", "why": "Avoid double spatialization; compression protects hearing from own gunfire but flattens distance cues.", "source": "https://www.audioendgame.com/articles/escape-from-tarkov-audio-settings-audiophile-guide" }
+  ],
+  "footsteps": {
+    "summary": "No independent spectrogram measurement of Tarkov footsteps could be opened. The best available evidence is (a) SteelSeries' official Sonar preset description, which assigns footsteps on different surfaces to bands at 200 / 3000 / 4000 Hz, and (b) DoveSonic's preset, which the vendor says was built by recording and analysing Tarkov footsteps: body around 320 Hz, surface detail/presence around 1-1.7 kHz, crunch and direction cues around 4.2-9.4 kHz, with sub-100 Hz content acting as a masker. Generic guides cluster on 'boost somewhere in 1-6 kHz, cut below 80-100 Hz'. Taken together: a low-mid body component (~200-450 Hz) plus a broad upper-mid/treble transient region (~1-5 kHz, extending to ~9 kHz on gritty surfaces). Exact per-surface spectra remain unmeasured in public sources.",
+    "bands": [
+      { "fromHz": 200, "toHz": 200, "role": "footstep body band used by the official Sonar Arena preset (listed together with 3000 and 4000 Hz)", "evidence": "developer statement", "source": "https://steelseries.com/en-gb/blog/best-audio-settings-for-escape-from-tarkov-1133" },
+      { "fromHz": 3000, "toHz": 4000, "role": "footstep surface detail and bullet ricochets (Sonar Arena preset 'Footsteps' bands)", "evidence": "developer statement", "source": "https://steelseries.com/en-gb/blog/best-audio-settings-for-escape-from-tarkov-1133" },
+      { "fromHz": 320, "toHz": 320, "role": "footstep body (preset boosts +3 dB, Q 2.5)", "evidence": "measured spectrogram", "source": "https://dovesonic.com/guides/escape-from-tarkov-audio-settings-eq-guide" },
+      { "fromHz": 1000, "toHz": 1700, "role": "surface detail / presence", "evidence": "measured spectrogram", "source": "https://dovesonic.com/guides/escape-from-tarkov-audio-settings-eq-guide" },
+      { "fromHz": 4200, "toHz": 9400, "role": "crunch and direction cues (fine detail at 4.2 kHz and 9.4 kHz)", "evidence": "measured spectrogram", "source": "https://dovesonic.com/guides/escape-from-tarkov-audio-settings-eq-guide" },
+      { "fromHz": 1000, "toHz": 4000, "role": "footsteps and movement (generic boost region)", "evidence": "single opinion", "source": "https://www.ludo.guide/guide/escape-from-tarkov/the-ultimate-survival-guide/technical-performance/12-2-audio-settings-and-sound-equalization" },
+      { "fromHz": 2000, "toHz": 6000, "role": "high-mid footstep region (article body says 2-8 kHz, FAQ says 2-6 kHz)", "evidence": "single opinion", "source": "https://evezone.evetech.co.za/deep-dives/best-audio-settings-tarkov-compressor-eq/" },
+      { "fromHz": 400, "toHz": 900, "role": "'body thumps'", "evidence": "single opinion", "source": "https://evezone.evetech.co.za/deep-dives/best-audio-settings-tarkov-compressor-eq/" },
+      { "fromHz": 2000, "toHz": 4000, "role": "gentle boost of a few dB so steps cut through", "evidence": "single opinion", "source": "https://www.audioendgame.com/articles/escape-from-tarkov-audio-settings-audiophile-guide" },
+      { "fromHz": 800, "toHz": 4000, "role": "where most footstep sound is said to sit; +2-3 dB suggested", "evidence": "single opinion", "source": "https://hifisoundgear.com/blogs/basics-and-beyond/what-are-good-iems-for-escape-from-tarkov" },
+      { "fromHz": 1000, "toHz": 3000, "role": "branch snaps and steps on concrete", "evidence": "single opinion", "source": "https://bigproject.cc/en/guides/tarkov-nastroyka-zvuka-binaural-2026" }
+    ],
+    "notes": "Loudness and range depend on movement type, speed, weight and surface. Patch history: 0.13.0.2 (2023-01-27) fixed wrong footstep volume for crouched/standing movement and binaural duplication/stutter; 0.13.1.0 (2023-07) fixed spatializer positioning with many sources, mono-to-stereo jumps on gunshots, door occlusion, and adjusted interior reverb when wearing active headsets; a May 2023 patch equalised headset volume, gave each headset its own EQ with amplified highs and let some headsets extend footstep/voice hearing radius; 0.14.5.5 (2024-04-15) made slow crouch-walking louder (creator test: crouch audible to ~43 m, sprint >100 m with a light kit) and adjusted container-search, gear and weapon-swap sounds; Arena 0.2.7.0 (2025-02-25) made movement hearing radius vary with speed/type and improved attenuation and filtering by vertical position; 0.16.7.0 (2025-06-23) reworked obstruction/occlusion, wall-thickness transmission, floor-to-floor and stairway propagation and made bushes quieter (BSG warned behaviour was not final); 0.16.9.0 (2025-08-19/20) fixed occlusion on Streets and Customs. Arena-only 2026 changes (announced 2026-05-20, patch 0.5.1.5 on 2026-06-10): distance-based sound prioritisation so footsteps/gunshots survive busy fights, rebalanced walk/run/sprint volume and radius, ambient briefly ducked during loud gunfire, supersonic crack disabled - not confirmed for the main game. Vertical audio (stairwells, multi-floor buildings) has been the long-running weak point and is still described as unreliable in 2026 guides. Own vs enemy footstep mix difference: not documented in any opened source."
+  },
+  "maskers": [
+    { "sound": "gunfire", "bands": "Power/body at roughly 70 / 120 / 200 Hz; location and clarity cues (also chambering and ricochets) at roughly 9 / 12 kHz", "notes": "From the official Sonar 'Escape From Tarkov Arena' preset description, which also applies a 30 Hz high-pass to make gunshot and footstep location easier to hear. Own gunfire is by far the loudest element of the mix; guides recommend a compressor (ratio 2:1-3:1, threshold about -20 dB, attack 5-10 ms, release 100-200 ms) rather than EQ to deal with it. No published spectrum of specific weapons was found.", "source": "https://steelseries.com/en-gb/blog/best-audio-settings-for-escape-from-tarkov-1133" },
+    { "sound": "low-frequency rumble (explosions, wind, weather)", "bands": "below about 80-100 Hz", "notes": "DoveSonic's analysis-based preset removes it with a -12 dB low shelf at 90 Hz because it masks steps; other guides suggest cutting below 80-100 Hz for wind roar on open maps. Exact spectra of rain/wind not published.", "source": "https://dovesonic.com/guides/escape-from-tarkov-audio-settings-eq-guide" },
+    { "sound": "ambience / foliage", "bands": "not published", "notes": "Bush rustle loudness was reduced in first and third person in 0.16.7.0 (2025-06-23). Active headsets differ in how much ambient (wind, rain) they pass.", "source": "https://www.pcgamesn.com/escape-from-tarkov/update-audio-overhaul" },
+    { "sound": "in-game active headsets (spectrum and dynamics)", "bands": "Per-headset EQ with boosted high frequencies and reduced overall volume (May 2023 patch); per-headset numeric EQ curves not found in an opened source", "notes": "Each headset is a DSP profile: own equalisation, compression of loud sounds, ambient level and a hearing-distance multiplier. A fan database lists 'boost' (distance multiplier) and 'distortion' per model, e.g. ComTac VI +13.5% / 8%, ComTac V +11.5% / 10%, FAST RAC +10% / 5%, Liberator HP 2.0 +9% / 8%, ComTac IV +8% / 10%, Tactical Sport +7.5% / 13%, XCEL 500BT +5% / 14%, Sordin +3.8% / 12%, ComTac II +3% / 15%, Razor +2% / 14%, M32 +1% / 15%, GSSh-01 0% / 15% (no patch/date stated). The game data also contains per-headset cutoff frequency, resonance, compressor threshold/attack/release/gain, ambient volume, dry volume and high-frequency gain (exposed by the tarkov.dev API), but the API was unavailable during this research and the community spreadsheet that tabulated them has been deleted, so those values are null here [NEEDS_PROBE]. Qualitative community descriptions: ComTac 4 clean with wind suppressed, Sordin bass-heavy, GSSh-01 harsh/treble-heavy with loud noise floor, Tactical Sport warmer. Interior reverb is adjusted when active headsets are worn (0.13.1.0). Arena reworked active headsets in 2026-06 so differences are mainly range, ambient volume and tonal profile.", "source": "https://tarkovforge.com/headsets" },
+    { "sound": "music / interface", "bands": "not published", "notes": "No in-raid music; menu/hideout music and UI sounds are irrelevant in raid - set Music 0.", "source": "https://wasdlife.com/gaming/eft/best-audio-settings-for-tarkov/" }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "Escape From Tarkov Arena (Sonar game preset)",
+      "author": "SteelSeries (official; Sonar presets are described as made with developer consultation)",
+      "url": "https://steelseries.com/en-gb/blog/best-audio-settings-for-escape-from-tarkov-1133",
+      "target": "SteelSeries Sonar (GG) parametric EQ; also Arctis Nova 5 companion app",
+      "filters": [
+        { "type": "HP", "freqHz": 30, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 70, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 120, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 200, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 3000, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 4000, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 9000, "gainDb": null, "q": null },
+        { "type": "PK", "freqHz": 12000, "gainDb": null, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "high",
+      "comment": "Official vendor preset (article dated 2024-08-07). Only the band centres and their purpose are given in text: 70/120/200 Hz immersion and gunshot weight, 30 Hz high-pass, 200/3000/4000 Hz footsteps and ricochets, 9000/12000 Hz highs/gunshot clarity. Gains and Q are only visible inside the Sonar app (not readable from the page) so they are null. Filter types other than the high-pass are assumed peaking. A separate 'Escape From Tarkov' preset (main game) exists with the stated goal of boosting footsteps on relevant surfaces, but no band values are published in text."
+    },
+    {
+      "name": "Escape from Tarkov footstep EQ",
+      "author": "DoveSonic",
+      "url": "https://dovesonic.com/guides/escape-from-tarkov-audio-settings-eq-guide",
+      "target": "DoveSonicEQ (parametric; values transferable to Equalizer APO / Peace)",
+      "filters": [
+        { "type": "LS", "freqHz": 90, "gainDb": -12.0, "q": 0.87 },
+        { "type": "PK", "freqHz": 320, "gainDb": 3.0, "q": 2.5 },
+        { "type": "PK", "freqHz": 1000, "gainDb": 1.5, "q": 6.0 },
+        { "type": "PK", "freqHz": 1700, "gainDb": 3.0, "q": 4.0 },
+        { "type": "PK", "freqHz": 4200, "gainDb": 3.5, "q": 3.0 },
+        { "type": "PK", "freqHz": 9400, "gainDb": 2.0, "q": 4.0 }
+      ],
+      "preampDb": null,
+      "reliability": "medium",
+      "comment": "Vendor states it recorded and analysed Tarkov footsteps and then tuned by ear with ComTac 5/6 in game (2026, undated). Methodology and data are not shown, so 'measurement-backed' is self-reported. Also recommends its 'Leveling' (loudness equalisation) at 42%. Most complete numeric Tarkov preset found."
+    },
+    {
+      "name": "Quick preset (PC headsets)",
+      "author": "AudioAlchemist / EveZone (Evetech)",
+      "url": "https://evezone.evetech.co.za/deep-dives/best-audio-settings-tarkov-compressor-eq/",
+      "target": "Equalizer APO + Peace, with a compressor",
+      "filters": [
+        { "type": "PK", "freqHz": 300, "gainDb": -2.0, "q": null },
+        { "type": "PK", "freqHz": 3000, "gainDb": 3.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Retailer blog (2026-01-16, modified 2026-05-23), no measurements. Also: cut below 100 Hz, compressor 2.5:1, threshold about -20 dB, attack 5-10 ms, release 100-200 ms."
+    },
+    {
+      "name": "Footsteps (eql-tarkov-footsteps.txt)",
+      "author": "luanfernandes / EQ Loadout project",
+      "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/main/presets/eql-tarkov-footsteps.txt",
+      "target": "Equalizer APO (applied on top of headphone correction)",
+      "filters": [
+        { "type": "LS", "freqHz": 100, "gainDb": -3.0, "q": 0.7 },
+        { "type": "PK", "freqHz": 450, "gainDb": -1.5, "q": 1.0 },
+        { "type": "PK", "freqHz": 4000, "gainDb": 3.0, "q": 1.2 },
+        { "type": "HS", "freqHz": 12000, "gainDb": -1.5, "q": 0.7 }
+      ],
+      "preampDb": -3.0,
+      "reliability": "low",
+      "comment": "The repository README says its presets are starting points from common advice and explicitly 'not measured or tested curves'."
+    },
+    {
+      "name": "Aggressive cuts (eql-tarkov-aggressive.txt)",
+      "author": "u/RodneyWhoosh (r/EscapefromTarkov), transcribed by the EQ Loadout project",
+      "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/main/presets/eql-tarkov-aggressive.txt",
+      "target": "Originally SteelSeries Sonar; transcribed to Equalizer APO",
+      "filters": [
+        { "type": "LS", "freqHz": 51.3, "gainDb": -12.0, "q": 0.71 },
+        { "type": "PK", "freqHz": 100.6, "gainDb": 2.8, "q": 0.71 },
+        { "type": "PK", "freqHz": 266.9, "gainDb": -3.6, "q": 0.86 },
+        { "type": "PK", "freqHz": 778.8, "gainDb": -12.0, "q": 0.5 },
+        { "type": "PK", "freqHz": 949.4, "gainDb": -12.0, "q": 0.82 },
+        { "type": "PK", "freqHz": 1290, "gainDb": 6.7, "q": 1.97 },
+        { "type": "HS", "freqHz": 9660, "gainDb": -12.0, "q": 0.66 }
+      ],
+      "preampDb": -6.7,
+      "reliability": "low",
+      "comment": "Single Reddit user's Sonar EQ (original post reddit.com/r/EscapefromTarkov/comments/13v8cmo, 2023 - Reddit itself could not be opened; values taken from the GitHub transcription). Author pairs it with a compressor/limiter and lists 'problem' frequencies to cut: 260, 780, 2367, 5600 and 14062 Hz. Extreme -12 dB cuts and a strong treble roll-off; contradicts most other presets, treat as an outlier."
+    },
+    {
+      "name": "Footsteps Boost (graphic EQ)",
+      "author": "Valkyrie (valkyrieee.com; page credits an AI content generator)",
+      "url": "https://www.valkyrieee.com/articles/tarkov-sound-settings/",
+      "target": "Graphic EQ / Equalizer APO",
+      "filters": [
+        { "type": "GEQ", "freqHz": 63, "gainDb": -4.0, "q": null },
+        { "type": "GEQ", "freqHz": 125, "gainDb": -3.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": 2.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 5.0, "q": null },
+        { "type": "GEQ", "freqHz": 6000, "gainDb": 4.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 2.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "2026-08-04. AI-generated article on a site that sells cheats; no measurements; several table rows had no frequency label and are omitted. A milder 'Balanced/Competitive' variant is given: 63 Hz -3, 125 Hz -2, 1 kHz +1, 2 kHz +3, 4 kHz +3, 6 kHz +2, 8 kHz +1 dB. Use only as an example of the common 'cut bass, boost 2-6 kHz' pattern."
+    },
+    {
+      "name": "Exemplary EQ (Sonic Studio III, 10-band)",
+      "author": "geiservicenzi (official EFT forum)",
+      "url": "https://forum.escapefromtarkov.com/topic/84242-equalizers-and-sound-settings-set-yourself/",
+      "target": "ASUS Sonic Studio III graphic EQ, Corsair HS50",
+      "filters": [
+        { "type": "GEQ", "freqHz": 32, "gainDb": 12.0, "q": null },
+        { "type": "GEQ", "freqHz": 64, "gainDb": 12.0, "q": null },
+        { "type": "GEQ", "freqHz": 125, "gainDb": -5.0, "q": null },
+        { "type": "GEQ", "freqHz": 250, "gainDb": 11.0, "q": null },
+        { "type": "GEQ", "freqHz": 500, "gainDb": -6.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": -6.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 9.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 6.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 6.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": 6.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Forum post from 2018-10-03, long before every audio-engine change; headset-specific and by ear. 250 Hz was given as +10 to +12 dB and 2 kHz as +8 to +10 dB (midpoints recorded). Historical interest only."
+    }
+  ],
+  "otherCues": [
+    { "cue": "weapon chambering / reload mechanics, bullet ricochets", "bands": "about 9-12 kHz emphasised by the official Sonar Arena preset for chambering and ricochets; ricochets also listed with the 3-4 kHz footstep bands", "source": "https://steelseries.com/en-gb/blog/best-audio-settings-for-escape-from-tarkov-1133" },
+    { "cue": "grenade (M67) fuze", "bands": "not published; note the M67 fuze ignite sound was removed in 0.16.9.0 (2025-08-19/20), so this cue no longer exists for that grenade", "source": "https://m.vk.ru/@escapefromtarkov-patch-01690" },
+    { "cue": "doors", "bands": "not published; since 0.13.1.0 an open door is fully hear-through and no longer muffles incorrectly; door/window occlusion improved again in 0.16.7.0", "source": "https://www.ginx.tv/en/patch-notes-14" },
+    { "cue": "looting / container search, gear rattle, weapon swap", "bands": "not published; volumes adjusted and weapon-swap sounds (by weapon length/type) added in 0.14.5.5 (2024-04-15)", "source": "https://mein-mmo.de/en/all-shooter-players-want-better-sound-but-in-escape-from-tarkov-it-is-now-too-good,1115647/" },
+    { "cue": "healing / voice lines", "bands": "not found", "source": null }
+  ],
+  "confidence": "medium-low. Well established: spatializer history (Steam Audio -> Oculus/Meta XR Audio), removal of the binaural toggle (explicit for Arena 2025-02-25; mainline removal reported by secondary sources, exact patch unverified), the 2023-2025 occlusion/vertical patches, and that in-game headsets are per-model DSP profiles with range multipliers. Weak: footstep frequency content - only one vendor description (SteelSeries band centres without gains) and one self-reported analysis (DoveSonic); no independent spectrogram was reachable. Unknown: multichannel (5.1/7.1) output behaviour; whether the current always-on path is HRTF; numeric per-headset EQ/compressor parameters (tarkov.dev API down, Fandom wiki and Reddit blocked, community spreadsheet deleted); own-vs-enemy footstep mix; spectra of specific weapons, rain and wind; any official 1.0.x (2025-11 onward) audio notes for the main game. The web-search quota ran out before 2026 mainline patch notes could be searched, so 2026 main-game audio changes may be missing.",
+  "allSources": [
+    { "url": "https://steelseries.com/en-gb/blog/best-audio-settings-for-escape-from-tarkov-1133", "what": "Official Sonar presets for EFT and EFT Arena with band centres and their purpose (2024-08-07)", "type": "official" },
+    { "url": "https://dovesonic.com/guides/escape-from-tarkov-audio-settings-eq-guide", "what": "Analysis-based footstep EQ with exact frequency/gain/Q and band roles (2026)", "type": "measurement" },
+    { "url": "https://www.dbltap.com/posts/escape-from-tarkov-0-13-patch-notes-revealed-01gnd34w8xeg", "what": "0.13.0.0 notes: Steam Audio replaced by Oculus Audio, binaural recommended (2022-12-28)", "type": "official" },
+    { "url": "https://www.ginx.tv/en/patch-notes-14", "what": "0.13.1.0 notes: Oculus Spatializer update, reverb with headsets, door occlusion (2023-07)", "type": "official" },
+    { "url": "https://www.theloadout.com/escape-from-tarkov/patch-crouch-audio-fix", "what": "0.13.0.2: crouch footstep volume and binaural duplication fixes (2023-01-27)", "type": "official" },
+    { "url": "https://www.techradar.com/news/escape-from-tarkovs-latest-update-fixes-a-long-standing-bug", "what": "May 2023 patch: headset volume lowered, highs amplified, hearing-radius bonus per headset", "type": "official" },
+    { "url": "https://mein-mmo.de/en/all-shooter-players-want-better-sound-but-in-escape-from-tarkov-it-is-now-too-good,1115647/", "what": "0.14.5.5 audio changes and audible-distance tests (2024-04)", "type": "guide" },
+    { "url": "https://wccftech.com/escape-from-tarkov-patch-0-16-7-adds-fixes-for-audio-ai-and-several-highly-requested-quality-of-life-updates/", "what": "0.16.7.0 audio engine expansion: obstruction, walls, floors, stairways, bushes (2025-06-23)", "type": "official" },
+    { "url": "https://www.pcgamesn.com/escape-from-tarkov/update-audio-overhaul", "what": "0.16.7.0 audio overhaul summary (2025-06-23)", "type": "official" },
+    { "url": "https://insider-gaming.com/tarkov-patch-overhauls-immersive-audio/", "what": "0.16.7.0 audio summary, vertical transmission, quieter bushes (2025-06-23)", "type": "official" },
+    { "url": "https://m.vk.ru/@escapefromtarkov-patch-01690", "what": "Official 0.16.9.0 notes (RU): sound volume fixes, M67 fuze sound removed, occlusion fixes, VoIP options (2025-08-19)", "type": "official" },
+    { "url": "https://liquipedia.net/tarkovarena/Patch_0.2.7.0.35219", "what": "Arena patch: binaural option removed, Meta XR Audio 71.0.0, speed-based hearing radius, vertical attenuation (2025-02-25)", "type": "official" },
+    { "url": "https://consolepcgaming.com/escape-from-tarkov-arena-february-25-patch-notes-revealed", "what": "Same Arena 2025-02-25 notes, second copy", "type": "official" },
+    { "url": "https://liquipedia.net/tarkovarena/Patch_0.2.9.0.36088", "what": "Arena patch: Meta XR Audio improvements (2025-04-03)", "type": "official" },
+    { "url": "https://liquipedia.net/tarkovarena/Patch_0.3.3.0.38762", "what": "Arena receives updated EFT audio engine (2025-08-20)", "type": "official" },
+    { "url": "https://arena.tarkov.com/news/sound-changes", "what": "BSG plan for Arena sound prioritisation, footstep propagation, occlusion (2026-05-20)", "type": "official" },
+    { "url": "https://arena.tarkov.com/news/patch-0515", "what": "Arena 0.5.1.5: weapon volume standardised, ambient ducking under gunfire, headset rework (2026-06-10)", "type": "official" },
+    { "url": "https://skycoach.gg/blog/escape-from-tarkov/articles/best-escape-from-tarkov-settings", "what": "Settings guide stating the binaural option was removed in the 0.16 cycle (updated 2026-08-17)", "type": "guide" },
+    { "url": "https://eft-ammo.com/headsets-table", "what": "In-game headset hearing-distance test table with methodology", "type": "measurement" },
+    { "url": "https://tarkovforge.com/headsets", "what": "Per-headset distance boost and distortion values", "type": "guide" },
+    { "url": "https://cheat.bz/en/article/eft-headset-tier-list", "what": "Headset range claims for 'patch 1.0' without methodology; cheat-seller site, low trust (2026-03-29)", "type": "guide" },
+    { "url": "https://wasdlife.com/gaming/eft/best-earpiece-tarkov/", "what": "Headset tier list with qualitative tonal descriptions (2026)", "type": "guide" },
+    { "url": "https://axeetech.com/tarkov-headset-tier-list-best-in-game-headsets-ranked/", "what": "Headset range table, notes that test setups are not comparable (2026-10-29)", "type": "guide" },
+    { "url": "https://www.youtube.com/watch?v=ChmMc0O0qOA", "what": "SheefGG headset comparison 2.0 (range, ambient reduction, directional tests); only title/description read (2024-08-28)", "type": "video" },
+    { "url": "https://wasdlife.com/gaming/eft/best-audio-settings-for-tarkov/", "what": "In-game volume values, stereo advice, Loudness Equalization (2026; still mentions the binaural toggle)", "type": "guide" },
+    { "url": "https://www.audioendgame.com/articles/escape-from-tarkov-audio-settings-audiophile-guide", "what": "Stereo/no-surround advice, +2-4 kHz boost (2026-06-29)", "type": "guide" },
+    { "url": "https://evezone.evetech.co.za/deep-dives/best-audio-settings-tarkov-compressor-eq/", "what": "Compressor and EQ numbers (2026-01-16)", "type": "guide" },
+    { "url": "https://www.ludo.guide/guide/escape-from-tarkov/the-ultimate-survival-guide/technical-performance/12-2-audio-settings-and-sound-equalization", "what": "Generic EQ directions and volume advice (2026-05)", "type": "guide" },
+    { "url": "https://hifisoundgear.com/blogs/basics-and-beyond/what-are-good-iems-for-escape-from-tarkov", "what": "800 Hz-4 kHz footstep claim, outdated Steam Audio statement (2025-01-31)", "type": "guide" },
+    { "url": "https://bigproject.cc/en/guides/tarkov-nastroyka-zvuka-binaural-2026", "what": "EQ directions and vertical-audio caveat; cheat-seller site, low trust (2026-07-23)", "type": "guide" },
+    { "url": "https://www.valkyrieee.com/articles/tarkov-sound-settings/", "what": "AI-generated guide with graphic-EQ table; cheat-seller site, low trust (2026-08-04)", "type": "guide" },
+    { "url": "https://forum.escapefromtarkov.com/topic/84242-equalizers-and-sound-settings-set-yourself/", "what": "2018 forum EQ example and discussion", "type": "forum" },
+    { "url": "https://github.com/luanfernandes/eqloadout/blob/main/presets/README.md", "what": "EQ Loadout preset list; states presets are not measured", "type": "forum" },
+    { "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/main/presets/eql-tarkov-footsteps.txt", "what": "Equalizer APO Tarkov footsteps preset", "type": "forum" },
+    { "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/main/presets/eql-tarkov-aggressive.txt", "what": "Transcription of a Reddit user's Sonar EQ for Tarkov", "type": "forum" },
+    { "url": "https://consolepcgaming.com/how-headsets-make-a-difference-in-escape-from-tarkov", "what": "Qualitative description of headset sound profiles (2024-01-16)", "type": "guide" }
+  ]
+}

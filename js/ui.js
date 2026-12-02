@@ -1,0 +1,208 @@
+// 画面全体の組み立て: タブ、接続・切断、再接続、状態の定期取得。
+import { h, app, toast, run } from './ui/core.js';
+import { T71Device } from './device.js';
+import { BridgeTransport, WebHidTransport } from './transport.js';
+import { MockTransport } from './mock.js';
+import { hex, STATUS_MASK } from './protocol.js';
+import * as eqTab from './ui/eq.js';
+import * as headphoneTab from './ui/headphone.js';
+import * as fpsTab from './ui/fps.js';
+import * as libraryTab from './ui/library.js';
+import { renderHome, renderSettings } from './ui/settings.js';
+import { $t, localeTag, LANGUAGES, currentLanguage, setLanguage } from './i18n.js';
+
+const TABS = [['home', $t('ホーム')], ['eq', $t('イコライザー')], ['headphone', $t('ヘッドホン補正')], ['fps', $t('FPS プロファイル')], ['library', $t('プロファイル管理')], ['settings', $t('本体設定')]];
+const $ = id => document.getElementById(id);
+const log = [];
+let makeTransport = null;            // 再接続に使う、最後に選んだ通信路の作り方
+let reconnecting = false;
+let pollTimer = null;
+
+const actions = {
+  go(tab) { app.tab = tab; render(); },
+  webHid: WebHidTransport.supported ? () => connect(() => new WebHidTransport(), false) : null,
+  logText: () => log.join('\n'),
+  // USB モードを切り替える。T71 が USB をつなぎ直すので、戻ってくるまで待って再接続する。
+  async switchUsbMode(index) {
+    reconnecting = true;
+    setPill('busy', $t('モード切り替え中…'));
+    await app.device.setUsbMode(index);
+    await waitReconnect();
+  },
+};
+
+function setPill(kind, text) { const el = $('connState'); el.className = `pill ${kind}`; el.textContent = text; }
+
+function render() {
+  const tabs = $('tabs');
+  tabs.replaceChildren(...TABS.map(([id, label]) => h('button', { role: 'tab', class: app.tab === id ? 'on' : '', 'aria-selected': String(app.tab === id), onclick: () => actions.go(id) }, label)));
+  const main = $('main');
+  const scroll = window.scrollY;
+  // 描き直しても入力中の欄を見失わないよう、フォーカスのある欄を覚えておく(欄は aria-label か placeholder で見分ける)
+  const active = main.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = active && ['INPUT', 'SELECT'].includes(active.tagName) ? [active.tagName, active.type, active.getAttribute('aria-label') ?? active.placeholder ?? ''] : null;
+  const caret = active && typeof active.selectionStart === 'number' ? [active.selectionStart, active.selectionEnd] : null;
+  main.replaceChildren();
+  switch (app.tab) {
+    case 'home': renderHome(main, actions); break;
+    case 'eq': eqTab.render(main); break;
+    case 'headphone': headphoneTab.render(main); break;
+    case 'fps': fpsTab.render(main); break;
+    case 'library': libraryTab.render(main); break;
+    case 'settings': renderSettings(main, actions); break;
+  }
+  window.scrollTo(0, scroll);
+  if (focusKey && focusKey[2]) {
+    const again = [...main.querySelectorAll(focusKey[0])].find(el => el.type === focusKey[1] && (el.getAttribute('aria-label') ?? el.placeholder ?? '') === focusKey[2]);
+    if (again) { again.focus({ preventScroll: true }); if (caret) { try { again.setSelectionRange(caret[0], caret[1]); } catch { /* 数値欄などは位置を指定できない */ } } }
+  }
+  const on = !!app.device;
+  $('btnConnect').hidden = on; $('btnDemo').hidden = on; $('btnDisconnect').hidden = !on;
+  if (!reconnecting) {
+    if (!on) setPill('off', $t('未接続'));
+    else if (app.demo) setPill('demo', $t('デモモード'));
+    else setPill('on', $t('接続中 ・ v{0}', [app.device.firmware]));
+  }
+}
+app.listeners.add(render);
+
+function attach(dev) {
+  dev.addEventListener('log', e => {
+    const { dir, cmd, data, time } = e.detail;
+    log.push(`${new Date(time).toLocaleTimeString(localeTag())} ${dir === 'tx' ? '→' : '←'} 0x${cmd.toString(16).padStart(4, '0')} ${hex(data)}`);
+    if (log.length > 400) log.splice(0, log.length - 400);
+  });
+  dev.addEventListener('error', e => toast(e.detail.message, 'error'));
+  dev.addEventListener('change', e => {
+    const d = e.detail;
+    if (app.device !== dev) return;
+    if (d.what === 'status') { if (app.tab === 'home') render(); return; }
+    if (app.tab === 'eq') { if (eqTab.onDeviceChange(d)) render(); return; }
+    eqTab.onDeviceChange(d);
+    if (d.what === 'config' && (app.tab === 'home' || app.tab === 'settings' || app.tab === 'fps')) render();
+  });
+  dev.addEventListener('disconnected', () => {
+    stopPolling();
+    if (app.device === dev) app.device = null;
+    eqTab.onDisconnect();
+    if (!reconnecting) { toast($t('T71 との接続が切れました'), 'error'); render(); }
+  });
+}
+
+async function connect(factory, isDemo) {
+  makeTransport = factory;
+  const dev = new T71Device(factory());
+  attach(dev);
+  try {
+    await dev.connect();
+  } catch (e) {
+    await dev.transport.close().catch(() => {});
+    throw e;
+  }
+  app.device = dev; app.demo = isDemo;
+  startPolling();
+  render();
+  return dev;
+}
+
+async function waitReconnect() {
+  setPill('busy', $t('再接続中…'));
+  const old = app.device;
+  // 切断が検知されるまで少し待つ
+  for (let i = 0; i < 20 && app.device === old && old?.connected; i++) await new Promise(r => setTimeout(r, 250));
+  if (app.device === old && old) { await old.transport.close().catch(() => {}); app.device = null; }
+  let lastError;
+  try {
+    for (let i = 0; i < 20; i++) {
+      await new Promise(r => setTimeout(r, i === 0 ? 800 : 1500));
+      try { await connect(makeTransport, app.demo); toast($t('USB モードを切り替えて再接続しました'), 'ok'); return; } catch (e) { lastError = e; }
+    }
+    throw new Error($t('T71 に再接続できませんでした。USB をつなぎ直してから「T71 に接続」を押してください({0})', [lastError?.message ?? '']));
+  } finally { reconnecting = false; render(); }
+}
+
+function startPolling() {
+  stopPolling();
+  const mask = STATUS_MASK.batt | STATUS_MASK.usb | STATUS_MASK.aud | STATUS_MASK.vol;
+  pollTimer = setInterval(() => {
+    const dev = app.device;
+    if (!dev?.connected || dev.applying || document.hidden || reconnecting) return;
+    dev.refreshStatus(mask).catch(() => {});
+  }, 4000);
+}
+function stopPolling() { clearInterval(pollTimer); pollTimer = null; }
+
+$('btnConnect').onclick = e => run(e.target, async () => {
+  try {
+    await connect(() => new BridgeTransport(''), false);
+  } catch (err) {
+    // サーバーに届かない(画面をファイルから直接開いた等)ときだけ WebHID を試す
+    if (err instanceof TypeError && WebHidTransport.supported) { await connect(() => new WebHidTransport(), false); return; }
+    throw err;
+  }
+}, $t('T71 に接続しました'));
+$('btnDemo').onclick = e => run(e.target, () => {
+  const mock = new MockTransport({ delay: 4 });      // モード切り替え後の再接続でも状態を保つため 1 台を使い回す
+  return connect(() => mock, true);
+}, $t('デモモードを開始しました(実機には書き込みません)'));
+$('btnDisconnect').onclick = e => run(e.target, async () => { const dev = app.device; app.device = null; stopPolling(); reconnecting = true; try { await dev?.disconnect(); } finally { reconnecting = false; } eqTab.onDisconnect(); render(); });
+
+window.addEventListener('beforeunload', () => { app.device?.disconnect(); });
+// ヘッダーの固定文言と言語の切り替え
+$('btnConnect').textContent = $t('T71 に接続');
+$('btnDemo').textContent = $t('デモモード');
+$('btnDemo').title = $t('実機なしで画面を試せます。設定は T71 に書き込まれません');
+$('btnDisconnect').textContent = $t('切断');
+$('brandSub').textContent = $t('Qudelix-T71 用・非公式');
+$('disclaimer').textContent = $t('Qudelix 社とは無関係の非公式ツールです。');
+const langSelect = $('langSelect');
+langSelect.replaceChildren(...LANGUAGES.map(([code, name]) => h('option', { value: code, selected: code === currentLanguage() }, name)));
+langSelect.onchange = () => {
+  // 切り替えにはページの読み直しが必要。接続中・編集中の内容は失われるので確認する
+  if (app.device && !confirm($t('言語を切り替えると画面を読み直します。T71 との接続は切れ、書き込んでいない変更は失われます。切り替えますか?'))) {
+    langSelect.value = currentLanguage();
+    return;
+  }
+  setLanguage(langSelect.value);
+};
+
+// ---- アプリとしての寿命: 画面が開いているあいだサーバーと 1 本つないでおく(サーバーは全画面が閉じられたら終了する)
+let quitting = false;
+async function keepAlive() {
+  if (!location.protocol.startsWith('http')) return;
+  let failures = 0;
+  while (!quitting) {
+    try {
+      const res = await fetch('/api/alive', { headers: { 'X-T71-Studio': '1' } });
+      if (!res.ok || !res.body) throw new Error(String(res.status));
+      const reader = res.body.getReader();
+      const first = await reader.read();
+      const hello = /data: (\{.*\})/.exec(new TextDecoder().decode(first.value ?? new Uint8Array()));
+      if (hello && JSON.parse(hello[1]).autoExit) $('btnQuit').hidden = false;
+      failures = 0;
+      for (;;) { if ((await reader.read()).done) break; }
+    } catch { /* サーバーに届かない */ }
+    if (quitting) return;
+    if (++failures === 3) toast($t('T71 Studio との接続が切れました。アプリを起動し直してください。'), 'error', 60000);
+    await new Promise(r => setTimeout(r, 2000));
+  }
+}
+$('btnQuit').textContent = $t('アプリを終了');
+$('btnQuit').onclick = async () => {
+  if (app.device && !confirm($t('T71 との接続を切ってアプリを終了します。書き込んでいない変更は失われます。終了しますか?'))) return;
+  quitting = true;
+  stopPolling();
+  try { await app.device?.disconnect(); } catch { /* 切断に失敗しても終了は続ける */ }
+  await fetch('/api/quit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-T71-Studio': '1' }, body: '{}' }).catch(() => {});
+  document.querySelector('.shell').replaceChildren(h('div', { class: 'card empty', style: 'margin:40px auto; max-width:460px' }, $t('T71 Studio を終了しました。このウィンドウを閉じてください。')));
+  window.close();
+};
+
+// アドレスの #demo や #tab=fps で、デモモードや表示する画面を直接指定できる(例: http://127.0.0.1:7171/#demo&tab=fps)
+const hashTab = /(?:^|[#&])tab=(\w+)/.exec(location.hash)?.[1];
+if (TABS.some(([id]) => id === hashTab)) app.tab = hashTab;
+
+render();
+headphoneTab.preload();
+keepAlive();
+if (/(?:^|[#&])demo(?:&|$)/.test(location.hash)) $('btnDemo').click();

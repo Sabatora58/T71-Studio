@@ -1,0 +1,268 @@
+{
+  "researchedAt": "2026-12-02",
+  "method": {
+    "note": "Every statement below is tied to a page that was actually opened on 2026-12-02 unless it is explicitly labelled 'search-snippet only' or 'inference'. Head-Fi pages could not be opened (bot-check page), doc-kr.qudelix.com could not be opened (TLS/navigation failure), and some publisher pages returned 403; those are listed in 'notOpened'.",
+    "labels": {
+      "documented": "stated in an opened primary source",
+      "userReport": "stated by a forum user in an opened page, not confirmed by Qudelix",
+      "searchSnippetOnly": "seen only in a search-engine summary; page itself not opened",
+      "inference": "my own reasoning from the documented facts"
+    }
+  },
+  "t71": {
+    "rendering": {
+      "summary": "For ordinary stereo headphones Qudelix itself describes the 7.1/5.1 path as a DSP 'down-mixing' to 2.0 using a 'proprietary algorithm'. No Qudelix document or staff post that I could open uses the word HRTF or binaural, publishes downmix gains, or describes delays/filters per virtual speaker. The only spatial processing documented as actually shipped for stereo outputs is a crossfeed control (called XFEED by users) that exists for the Front L/R pair and the Back L/R pair and not for the Side pair. So the evidence points to: per-channel-group USR EQ and channel volume, then a downmix (with optional crossfeed on front and back pairs), then stereo SPK EQ. It is NOT documented as an HRTF virtualizer; the product blog's wording about 'virtualization techniques' lists crossfeed, EQ, '3D' and FIR as tools and says DSP features will be updated over time.",
+      "evidence": "developer statement (signal chain, 'down-mixing', 'proprietary algorithm') + user report (XFEED only on Front and Back; side channels heard hard left/right) + inference (no HRTF). No user measurement exists.",
+      "confidence": "High that the path is officially a downmix and that the chain order is USR EQ -> downmix -> SPK EQ. Medium-high that there is no HRTF/binaural filtering in the default path (absence of any such statement, plus the user report of side channels being fully one-sided). Low/unknown for the actual downmix coefficients and for what the crossfeed filter is.",
+      "details": [
+        "DOCUMENTED (Qudelix Support, 2023-10-27): '7.1/5.1 Surround --> USER EQ (Front, Side, Back, Center, Bass) --> down-mixing --> 2.0 ch --> SPK EQ (L/R Independent) --> 2.5/3.5/4.4 output'. For 2.0 input: 'USER EQ (Front) --> SPK EQ (L/R Independent) --> output'.",
+        "DOCUMENTED (Qudelix Support, 2023-08-30): when 7.1/5.1 audio arrives and normal stereo earphones are connected, the T71 performs the downmix automatically; alternatives are 'PC downmix to 2.0 -> T71 2.0CH mode' or 'PC -> 5.1/7.1 -> T71 7.1CH mode -> T71 downmix to 2.0'. There is no separate downmix configuration page.",
+        "DOCUMENTED (qudelix.com T71 blog page): the DSP 'utilizes a proprietary algorithm' and 'mixes the audio channels into the appropriate speaker format based on the connected speakers or headphones'; stated goal is preserving 'relative dynamics' (level relationships between channels). The same page says per-channel processing lets users adjust 'gain, crossfeed level, EQ, 3D, FIR, and more', that Qudelix 'will update the DSP features', and that with stereo headphones a surround-like experience is 'achieved through virtualization techniques' using crossfeed, EQ, 3D processing and FIR filters, while conceding it does not replicate true surround positioning.",
+        "DOCUMENTED (GitBook key-specification page): lists 'Proprietary Down-Mixing Algorithm' and 'Channel Independent DSP'. Manual (May 2026): 'True 7.1 Mode' 96 kHz x 8 ch; surround mode auto-detected (2.0 / 7.1 or 5.1); manual contains no description of the rendering, crossfeed, downmix gains or gaming.",
+        "DOCUMENTED timeline: 2023-08-24 Qudelix Support said crossfeed control 'will be added' to the Chrome app; 2023-11-24 a user was still asking when '3D processing and crossfeed' would be released; by 2024-08-05 XFEED existed for Front L/R and Back L/R only.",
+        "USER REPORT (sproketz, 2024-08-05): without side crossfeed, side-channel sounds in games come out of only the left or only the right ear. INFERENCE: this is what a plain downmix (SL -> left ear only, SR -> right ear only) produces, and it is not what an HRTF renderer produces (an HRTF renderer always feeds the far ear with a delayed, filtered copy).",
+        "Center handling: not published. Qudelix Support only says dialogue normally sits in the center channel and that the user can change the center channel volume in the Chrome app. Users reported voices sounding too forward/loud in the downmix (partly explained by a since-fixed SPK EQ pre-gain bug, FW v1.3.0, 2023-10-31).",
+        "LFE handling: not published (whether LFE is mixed into L/R, at what gain, with or without +10 dB). The app's 'Bass' group / LFE volume / bass boost imply it is mixed in, but no source states the gain.",
+        "T71 IEM (8 drivers, 10-wire cable) is a different case: channels are routed to physical drivers and SPK EQ becomes 8-channel; a reviewer (M. G. Wagner) describes it as physically positioning sources with 4 drivers per ear 'instead of traditional binaural rendering'. This does not apply to ordinary headphones."
+      ],
+      "sources": [
+        "https://forum.qudelix.com/post/t71-spk-eq-usr-eq-12764422",
+        "https://forum.qudelix.com/post/qudelixt71-12037543?trail=180",
+        "https://forum.qudelix.com/post/qudelixt71-12037543?trail=150",
+        "https://forum.qudelix.com/post/qudelixt71-12037543?trail=210",
+        "https://www.qudelix.com/blogs/t71/qudelix-t71",
+        "https://qudelix.gitbook.io/home/t71",
+        "https://support-qudelix.github.io/Qudelix_T71_User_Manual.pdf",
+        "https://forum.qudelix.com/post/t71-side-left-and-right-xfeed-is-missing-13469437",
+        "https://forum.qudelix.com/post/t71-stereo-downmix-dsp-questions-12762721",
+        "https://lilac-pelican-dpny.squarespace.com/blog/the-most-customizable-iems-ever-made-qudelix-t71-deep-dive"
+      ]
+    },
+    "usrEqChannelGroups": {
+      "summary": "DOCUMENTED: USR EQ is 'content-oriented' and is applied per logical input channel group BEFORE the downmix; SPK EQ is for the transducer and is applied AFTER the downmix (2-ch L/R independent for normal headphones, 8-ch for the T71 IEM). For stereo input USR EQ is 2-ch; for 5.1/7.1 input it switches automatically to a separate 7.1 preset with 5 groups that Qudelix names 'Front, Side, Rear(Back), Center, Bass'; the manual names them 'Front, Center, LFE, Back, Side'. The manual states SPK EQ 'supports independent L/R channel EQ adjustment'; no such statement is made for USR EQ, and Qudelix always describes USR EQ as 5 groups rather than 8 channels, so L and R inside a group appear to share one EQ (INFERENCE from the 5-group description; consistent with the app structure already verified on the device). Mapping of 'Back' vs 'Side' to speaker positions is not spelled out by Qudelix; the device LCD labels channels BL, SL, FL, C, B, FR, SR, BR and the product page says it distinguishes '5.1 Rear', '5.1 Side' and '7.1' input layouts, so Back = BL/BR (rear pair) and Side = SL/SR, and a 5.1 game can arrive on either pair depending on the OS channel mask (INFERENCE from those labels). Per-channel volume: Qudelix Support confirms channel volumes can be adjusted independently in the Chrome app and suggests using the center volume for dialogue balance; one user needed to raise individual channel volume to restore level in 2.0 mode. The T71 keeps separate volume memories for 2.0 and 7.1 (user report). Practical user guidance (not Qudelix): put headphone correction in SPK EQ and use USR EQ only for per-channel tonal changes.",
+      "sources": [
+        "https://forum.qudelix.com/post/t71-spk-eq-usr-eq-12764422",
+        "https://forum.qudelix.com/post/t71-stereo-downmix-dsp-questions-12762721",
+        "https://support-qudelix.github.io/Qudelix_T71_User_Manual.pdf",
+        "https://www.qudelix.com/blogs/t71/qudelix-t71",
+        "https://forum.qudelix.com/post/qudelixt71-12037543?trail=150",
+        "https://forum.qudelix.com/post/qudelixt71-12037543?trail=180"
+      ]
+    },
+    "crossfeed": {
+      "summary": "DOCUMENTED: crossfeed is one of the per-channel DSP parameters Qudelix advertises; it was not available at launch (promised 2023-08-24) and by August 2024 existed for Front L/R and Back L/R only. Qudelix replied on 2024-08-07 that it was 'considering' adding Side crossfeed; the device as verified by the project still has only QX-FEED Front and QX-FEED Back, so Side crossfeed apparently was never added (INFERENCE). On Qudelix devices after the FW 3.0 EQ redesign the crossfeed control lives inside the USR EQ section (Qudelix Support, 2024-03-02, said this about the 5K). NOT FOUND: any published description of what the crossfeed does internally (cross-channel gain per step, low-pass corner, delay), any statement of how Front and Back differ other than which channel pair they act on, and any official explanation of the 0-50 scale.",
+      "recommendedForGaming": "not found - neither Qudelix nor any opened source gives recommended crossfeed values for games or for music. (A search-engine summary mentioned a reviewer suggesting roughly 10-25 on the 0-50 scale, but the originating page could not be identified or opened, so this is unverified.) The only game-related crossfeed statement opened is a user's view that side channels need crossfeed most in games and that front L/R content is usually already blended in the game mix.",
+      "sources": [
+        "https://www.qudelix.com/blogs/t71/qudelix-t71",
+        "https://forum.qudelix.com/post/qudelixt71-12037543?trail=150",
+        "https://forum.qudelix.com/post/qudelixt71-12037543?trail=210",
+        "https://forum.qudelix.com/post/t71-side-left-and-right-xfeed-is-missing-13469437",
+        "https://forum.qudelix.com/post/firmware-3-0-0-changes-12859106"
+      ]
+    },
+    "fpsRecommendations": [
+      {
+        "claim": "For games (asked specifically about FPS): set USB DAC mode to Surround 7.1CH, set DSP Channel mode to LOCK, and set the game's sound option so that it does NOT apply any surround processing but outputs each raw surround channel; verify on the T71 LCD channel map that all channels are arriving.",
+        "who": "Qudelix",
+        "source": "https://forum.qudelix.com/post/t71-is-so-good-for-music-but-so-bad-in-games-13708960"
+      },
+      {
+        "claim": "For gaming, lock the T71 channel mode (auto 7.1<->2.0 switching caused crackles/crashes when games switched between multichannel gameplay and stereo menus).",
+        "who": "Qudelix",
+        "source": "https://forum.qudelix.com/post/qudelixt71-12037543?trail=195"
+      },
+      {
+        "claim": "An FPS player using the T71 with IEMs found games sounded 'underwater' with shots and footsteps blended together and felt disoriented (settings not stated; Qudelix's reply was the 7.1 + LOCK + no-game-processing advice above). No follow-up result was posted.",
+        "who": "user",
+        "source": "https://forum.qudelix.com/post/t71-is-so-good-for-music-but-so-bad-in-games-13708960"
+      },
+      {
+        "claim": "In games, side-channel sounds collapse fully to one ear because there is no Side crossfeed; front and back have crossfeed. Reported as a weakness for games.",
+        "who": "user",
+        "source": "https://forum.qudelix.com/post/t71-side-left-and-right-xfeed-is-missing-13469437"
+      },
+      {
+        "claim": "The reviewer replaced a Creative SoundBlasterX G6 with the T71 for gaming and judged positioning better than the G6's SBX surround on PC/PS5 (Modern Warfare 3 multiplayer mentioned); subjective, no test protocol, no front/back or elevation test.",
+        "who": "reviewer",
+        "source": "https://www.hifioasis.com/reviews/qudelix-t71-review/"
+      },
+      {
+        "claim": "USR EQ is intended for situational tweaks such as 'Loudness for gaming' or a bass boost for shooters, with headphone correction kept in SPK EQ.",
+        "who": "Qudelix",
+        "source": "https://forum.qudelix.com/post/t71-spk-eq-usr-eq-12764422"
+      },
+      {
+        "claim": "Qudelix's own product page concedes the stereo-headphone virtualization 'may not fully replicate the precise positioning and channel separation' of true surround.",
+        "who": "Qudelix",
+        "source": "https://www.qudelix.com/blogs/t71/qudelix-t71"
+      },
+      {
+        "claim": "7.1 mode vs 2.0 mode with the game's own HRTF: not found. No Qudelix statement or opened user test compares the T71 downmix against in-game HRTF (e.g. CS2/Valorant/Apex headphone modes). Qudelix's advice is always raw 7.1 into the T71. INFERENCE: because the T71 path has no HRTF, a game's own HRTF output sent in 2.0 mode provides elevation and pinna-type front/back cues that the T71 downmix cannot add; the two must not be stacked.",
+        "who": "inference",
+        "source": "https://forum.qudelix.com/post/t71-is-so-good-for-music-but-so-bad-in-games-13708960"
+      },
+      {
+        "claim": "SEARCH-SNIPPET ONLY (Head-Fi thread, page not openable): one user lowers Front L/C/R channel volumes by about 3 dB to make the back channels relatively louder; others debate whether HRTF/ITD/ILD processing belongs upstream of the DAC.",
+        "who": "user",
+        "source": "https://www.head-fi.org/threads/qudelix-t71-thread-8v-rms-peq-7-1-surround-usb-dac-amp.969928/page-37"
+      }
+    ],
+    "measurements": [
+      {
+        "what": "not found - no published impulse responses, per-virtual-channel frequency responses, downmix gain measurements or crossfeed transfer functions for the T71's stereo-headphone surround path were found (searched Qudelix forum, review sites, general web; no Audio Science Review or Reddit measurement surfaced).",
+        "source": "not found"
+      },
+      {
+        "what": "Closest thing to a measurement: user 'Tano' ran the Fraunhofer 7.1 channel-ID test and the Windows speaker test with 7.1 LOCK and found SPK EQ pre-gain changed only the Front L/R level; Qudelix confirmed this as an SPK EQ PREGAIN bug and fixed it in FW v1.3.0 (2023-10-31). It is a by-ear level comparison, not an instrumented measurement, and says nothing about the downmix filters.",
+        "source": "https://forum.qudelix.com/post/t71-spk-eq-usr-eq-12764422?trail=30"
+      }
+    ],
+    "unknowns": [
+      "Actual downmix matrix: gains for FL/FR, C, SL/SR, BL/BR into each ear, and whether any channel receives delay, phase inversion or filtering by default.",
+      "Whether Back (BL/BR) and Side (SL/SR) are treated identically in the downmix apart from the available crossfeed.",
+      "LFE handling in the stereo downmix: gain (0 dB vs +10 dB), low-pass, and what the 'LFE/bass boost' level does exactly.",
+      "Center downmix gain (e.g. -3 dB as in ITU or something else).",
+      "Internal design of QX-FEED: cross gain per step of the 0-50 scale, low-pass/shelf frequency, inter-channel delay, and whether Front and Back use different filters.",
+      "Whether the advertised '3D' and FIR per-channel features ever shipped for stereo headphones (not present in the app structure verified by the project).",
+      "Whether any firmware applies level compensation ('preserving relative dynamics') that is signal-dependent rather than a fixed matrix.",
+      "How 5.1 input (rear vs side layout) is mapped onto the Back and Side groups in each case.",
+      "Any objective comparison of T71 7.1 downmix vs in-game HRTF for front/back or elevation localisation.",
+      "Head-Fi thread content (crossfeed impressions, gaming settings) - blocked by a bot check, only search snippets seen.",
+      "doc-kr.qudelix.com/t71 content - could not be opened (TLS handshake failure / navigation denied)."
+    ]
+  },
+  "psychoacoustics": {
+    "directionalBands": [
+      {
+        "direction": "front",
+        "bandsHz": [[280, 560], [2900, 5800]],
+        "source": "Blauert, J. (1969/70) 'Sound localization in the median plane', Acustica 22, 205-213 - band edges as reported in So, Leung, Horner, Braasch & Leung (2011), Human Factors 53(3), sec. 1.3: https://www.ieda.ust.hk/dfaculty/so/pdf/So-et-al-2011-HumanFactors.pdf",
+        "note": "1/3-octave noise presented from front or rear; energy in these bands biased judgements to the front. Other reports: Kim, Poentynen & Pulkki (ICA 2022) summarise Blauert as about 500 Hz and 4 kHz for front; Sengpiel's teaching sheet gives about 300 Hz and 3 kHz (and 15 kHz); German Wikipedia mixing guidance gives 300-400 Hz and 3-4 kHz. So et al. themselves found boosting 14.9-22 kHz also pushed frontward."
+      },
+      {
+        "direction": "rear",
+        "bandsHz": [[720, 1800], [10300, 14900]],
+        "source": "Blauert (1969/70) as reported in So et al. (2011): https://www.ieda.ust.hk/dfaculty/so/pdf/So-et-al-2011-HumanFactors.pdf",
+        "note": "Other reports: about 1 kHz for rear (Kim et al. 2022; Sengpiel: 1 kHz and 11 kHz; >80-90% 'rear' responses near 1 kHz per Sengpiel/Wikipedia). Kim et al. 2022 (9 listeners, continuous response scale) confirmed a rear tendency for 800 Hz-1.25 kHz (median 150-180 deg) but with high variance and the largest individual differences of all the bands. Hebrank & Wright (1974), as summarised by So et al., found that removing everything below 3.8 kHz did not change front/back judgements and attributed 'behind' to energy near 12 kHz - i.e. the low rear band is disputed, the ~10-15 kHz rear band is supported by two studies."
+      },
+      {
+        "direction": "above",
+        "bandsHz": [[6000, 10000]],
+        "source": "Blauert (1969) as reported in So et al. (2011) sec. 3.2 (6,000-10,000 Hz associated with perceived elevation); centre about 8 kHz per Kim, Poentynen & Pulkki (2022): https://acris.aalto.fi/ws/portalfiles/portal/91320765/Directional_Band_ICA2022.pdf",
+        "note": "Kim et al. 2022: 8 kHz 1/3-octave noise was heard at about 90 deg elevation regardless of the real source; within 2.5-8 kHz perceived elevation rises continuously from about 20 deg to about 90 deg with band centre frequency ('pitch-height'), and only the 2.5-8 kHz region behaved as a robust directional-band region for all listeners. Sengpiel lists 8 kHz (and weakly 600 Hz / 2 kHz) for above. The exact 'above' band edges printed in Blauert's book were not opened by me."
+      },
+      {
+        "direction": "front|rear|above",
+        "bandsHz": [],
+        "source": "Kim, T., Poentynen, H. & Pulkki, V. (2022) 'Directional-band-dominant spectral region for the sound localisation in the median plane', Proc. 24th ICA; Sengpiel, 'Die Richtungswahrnehmung nicht nur in der Medianebene' https://www.sengpielaudio.com/DieRichtungswahrnehmungMedianebene.pdf",
+        "note": "Variation between sources: band CENTRES agree roughly (front ~0.3-0.5 kHz and ~3-4 kHz; rear ~1 kHz and ~11-12 kHz; above ~8 kHz) but edges differ by source and by listener (Itoh et al., cited in Kim et al., found the centre frequencies vary across individuals). Sengpiel stresses the directional-band curves are response-probability curves, not a frequency response to be copied as an EQ."
+      }
+    ],
+    "frontRearHrtfDifferences": [
+      {
+        "claim": "Front/back and elevation cues are mostly high-frequency pinna cues; static headphone rendering depends on them because head-movement cues are absent, and they are strongly individual.",
+        "numbers": "pinna spectral cue region: above about 5-6 kHz",
+        "source": "Zhong, X.-L. & Xie, B.-S. (2014) 'Head-Related Transfer Functions and Virtual Auditory Display', in Soundscape Semiotics (IntechOpen) https://www.intechopen.com/chapters/45612"
+      },
+      {
+        "claim": "The first pinna notch moves up in frequency as the source elevation rises and disappears for high elevations.",
+        "numbers": "N1 centre about 6.5 kHz at -30 deg, 8.1 kHz at 0 deg, 8.8 kHz at +30 deg (right ear, KEMAR-type data), within a 6-9 kHz region; fades at 60 deg and above. Kim et al. 2022 likewise cite notch shift within 6-9 kHz with elevation.",
+        "source": "Zhong & Xie (2014) https://www.intechopen.com/chapters/45612 ; Kim et al. (2022) https://acris.aalto.fi/ws/portalfiles/portal/91320765/Directional_Band_ICA2022.pdf"
+      },
+      {
+        "claim": "The frequency region carrying the front/back cue differs from listener to listener; no single band was necessary for most listeners; spectral dips (notches) matter more than peaks; the frequencies of peaks/dips matter more than their depth.",
+        "numbers": "individual 'central bands' 4-9, 6-9, 6-10, 6-13, 8-14 kHz; 4 of 8 listeners still scored >80% with only information below 4 kHz; discrimination degrades when the stimulus also carries a large ITD (most listeners fail above about 800 microseconds)",
+        "source": "Zhang, P. X. & Hartmann, W. M. (2010) 'On the ability of human listeners to distinguish between front and back', Hearing Research 260(1-2), 30-46 https://pmc.ncbi.nlm.nih.gov/articles/PMC2814998"
+      },
+      {
+        "claim": "For broadband sound in the median plane, components above 4.8 kHz dominate localisation; important front-back cues were not found in the low range (contradicting earlier claims of cues below 2 kHz).",
+        "numbers": "split frequency 4,800 Hz",
+        "source": "Morimoto, M., Yairi, M., Iida, K. & Itoh, M. (2003) 'The role of low frequency components in median plane localization', Acoust. Sci. & Tech. 24(2), 76-82 https://www.jstage.jst.go.jp/article/ast/24/2/24_2_76/_article/-char/en"
+      },
+      {
+        "claim": "Classic loudspeaker study: a notch somewhere in 4-8 kHz cues 'front', extra energy near 12 kHz cues 'behind', and removing content below 3.8 kHz did not change front/back judgements.",
+        "numbers": "front: notch 4,000-8,000 Hz; behind: ~12,000 Hz; no effect of removing <3,800 Hz",
+        "source": "Hebrank, J. & Wright, D. (1974) 'Spectral cues used in the localization of sound sources on the median plane', JASA 56(6), 1829-1834 - as summarised in So et al. (2011) https://www.ieda.ust.hk/dfaculty/so/pdf/So-et-al-2011-HumanFactors.pdf (original abstract page not opened)"
+      },
+      {
+        "claim": "Elevation cues are macroscopic spectral features above about 5 kHz (Asano et al.) / located in 6-12 kHz (Langendijk & Bronkhorst); low-frequency head/shoulder reflections also contribute.",
+        "numbers": ">5 kHz; 6-12 kHz",
+        "source": "as reviewed in Kim, Poentynen & Pulkki (2022) https://acris.aalto.fi/ws/portalfiles/portal/91320765/Directional_Band_ICA2022.pdf"
+      },
+      {
+        "claim": "A simple figure such as 'rear incidence is X dB duller than front above Y kHz' - not found in any opened source. The literature opened describes front/back as a pattern of individual peaks and notches (pinna shadowing of the rear, notch position), not a fixed shelf. One 2024 paper (Applied Acoustics, 'Cue for rear sound image localization in head-related transfer function below 4 kHz') reportedly links a boosted band near 1 kHz in rear HRTFs to Blauert's rear band, but only a search snippet was seen (publisher page returned 403).",
+        "numbers": "not found",
+        "source": "search-snippet only: https://www.sciencedirect.com/science/article/abs/pii/S0003682X24005218"
+      }
+    ],
+    "eqForVirtualRear": {
+      "support": "Partial. (1) There IS peer-reviewed support that boosting/cutting Blauert-type bands reduces front-back confusion in headphone playback when it is applied ON TOP OF non-individual HRTF rendering: So et al. (2011, 32 listeners, speech+music, ear-level directions 0/45/135/180/225/315 deg) found +/-12 dB band manipulation cut localisation error by about 51% on average (up to about 70-75%) and front-back confusion by 45-69%. For rear directions (135/180/225 deg) the effective recipe was: boost 680-2,400 Hz or 10,300-14,900 Hz, or cut 170-680 Hz, 2,400-6,300 Hz or 14,900-22,000 Hz. For front (0/45 deg): boost 170-680 Hz, 2,400-6,300 Hz or 14,900-22,000 Hz, or cut 10,300-14,900 Hz (cutting 680-2,400 Hz helped at 45 deg but not at 0 deg). 6,300-10,300 Hz had no significant front/back effect (it is an elevation band). 12 dB was as good as or better than 18 dB. The 10.3-14.9 kHz band gave the largest improvement. Earlier: Tan & Gan (1998), +/-12 dB in five bands, listeners reporting confusion fell from 8 of 10 to 4 of 10 (no statistics); Myers (1989) patent proposed the same idea without data. Blauert's own experiments show narrow-band energy in these bands biases front/rear judgement regardless of true source direction. (2) For a renderer that is ONLY a downmix or crossfeed with no HRTF at all (the T71 case) - not found: no opened study tests rear-band EQ on a plain downmix. Applying it there is an extrapolation (INFERENCE) from the boosted-band experiments, which were done with real loudspeakers or with HRTF-rendered sound that still carried ITD/ILD and externalisation cues.",
+      "caveats": "Individual differences are large: directional-band centre frequencies vary between listeners and the ~1 kHz rear band is the least consistent (Kim et al. 2022); the informative front/back region ranges from 4 to 14 kHz depending on the listener and notches matter more than peaks (Zhang & Hartmann 2010); two studies found low frequencies carry little or no front/back information for broadband sound (Morimoto et al. 2003; Hebrank & Wright 1974 via So et al.), which conflicts with Blauert's low bands. Evidence levels: So et al. measured only magnitude changes of +/-12/18 dB (much larger than typical taste EQ), only at ear level, with speech/music rather than footsteps or gunshots, and did NOT measure sound quality - they explicitly warn that spectral manipulation alters perceived quality (timbre) and call for quality measurements. Without head tracking a static spectral cue is the only front/back cue available, so in-head localisation and reversals remain common for 0/180 deg (So et al. had 'inside the head' responses from 7 of 32 listeners). Bronkhorst (1995, via So et al.) found energy above 9 kHz did not affect direction over headphones, so the high rear band may be less reliable on headphones/IEMs than on loudspeakers; IEMs also bypass the listener's own pinna entirely. A per-channel EQ makes a sound source change timbre as it pans from front to rear channels, which is itself a learnable cue but colours the mix. Sengpiel cautions that the directional-band curves are not a frequency response.",
+      "sources": [
+        "So, R.H.Y., Leung, N.M., Horner, A., Braasch, J. & Leung, K.L. (2011) 'Effects of spectral manipulation on nonindividualized head-related transfer functions (HRTFs)', Human Factors 53(3), 271-283 https://www.ieda.ust.hk/dfaculty/so/pdf/So-et-al-2011-HumanFactors.pdf",
+        "Tan, C.J. & Gan, W.S. (1998) 'User-defined spectral manipulation of HRTF for improved localisation in 3D sound systems', Electronics Letters 34(25) - as summarised in So et al. (2011)",
+        "Myers, P.H. (1989) US patent 4,817,149 'Three-dimensional auditory display apparatus and method utilizing enhanced bionic emulation of human binaural sound localization' - as summarised in So et al. (2011)",
+        "Kim, Poentynen & Pulkki (2022) https://acris.aalto.fi/ws/portalfiles/portal/91320765/Directional_Band_ICA2022.pdf",
+        "Zhang & Hartmann (2010) https://pmc.ncbi.nlm.nih.gov/articles/PMC2814998",
+        "Morimoto et al. (2003) https://www.jstage.jst.go.jp/article/ast/24/2/24_2_76/_article/-char/en",
+        "https://www.sengpielaudio.com/DieRichtungswahrnehmungMedianebene.pdf"
+      ]
+    },
+    "downmix": {
+      "ituCoefficients": "ITU-R BS.775-4 (12/2022), Annex 4, Table 2, 3/2 -> 2/0: Lo = 1.0000*L + 0.7071*C + 0.7071*LS ; Ro = 1.0000*R + 0.7071*C + 0.7071*RS (i.e. centre and surrounds at -3 dB, no crossfeed of surrounds to the opposite side). Mono 1/0: 0.7071*L + 0.7071*R + 1.0000*C + 0.5000*LS + 0.5000*RS. The Recommendation defines a 3/2 (5.1) system only - it gives no coefficients for 7.1 side+back pairs (treating SL/SR and BL/BR each like LS/RS at 0.7071 is common practice but is NOT in BS.775; not verified against a standard here). Reference speaker angles: L/R at +/-30 deg, surrounds within 100-120 deg.",
+      "lfePractice": "BS.775-4 Annex 7 and Attachment 1: the LFE channel is optional enhancement only, band-limited to 20-120 Hz, recorded with a -10 dB offset and reproduced with +10 dB gain relative to the main channels (film/DVD-Video/broadcast convention; music formats such as DVD-Audio/SACD use 0 dB). 'The LFE channel is often not included in a 2-channel downmix' and a 5.1-to-stereo downmix 'typically discards' it; the main channels must carry all essential content; if LFE is added to the main channels the +10 dB gain and the summation must be done so as not to overload (e.g. about 6 dB attenuation when adding to two channels). Implication for a headphone game mix (INFERENCE): LFE carries no positional information and only content below about 120 Hz, so a per-channel LFE EQ should be a low-pass/level decision; a competitive profile can attenuate or drop LFE without losing essential cues, while keeping it risks masking and clipping headroom. Centre (INFERENCE from the -3 dB coefficient plus Qudelix's own advice): centre is summed equally into both ears so it images in-head/front; its level is the main control for dialogue/weapon-centre balance, and Qudelix Support points to the per-channel centre volume for exactly this. Game-specific recommended practice for LFE/Center in headphone downmix from an authoritative games-audio source: not found.",
+      "sources": [
+        "Recommendation ITU-R BS.775-4 (12/2022) 'Multichannel stereophonic sound system with and without accompanying picture' https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.775-4-202212-I!!PDF-E.pdf",
+        "https://forum.qudelix.com/post/t71-stereo-downmix-dsp-questions-12762721"
+      ]
+    }
+  },
+  "designImplications": {
+    "note": "INFERENCE only - not from any source. Provided to connect the evidence to per-channel EQ design.",
+    "points": [
+      "Because the T71 path is a downmix (+ front/back crossfeed) with no HRTF, the per-group USR EQ is the only place where direction-dependent spectral colouring can be introduced; this is exactly the 'add-on filter' role So et al. tested, but their test sat on top of HRTF rendering, so expect a smaller and more listener-dependent effect.",
+      "Evidence-ranked rear cues: boost about 10.3-14.9 kHz (best supported: Blauert + Hebrank & Wright + So et al. largest effect), boost about 0.7-2.4 kHz (Blauert, So et al.; disputed by Hebrank & Wright / Morimoto), cut about 2.4-6.3 kHz and about 0.17-0.68 kHz. Front cues are the mirror image. Leave 6.3-10.3 kHz alone for front/back purposes (elevation band).",
+      "Use complementary Front vs Back curves rather than one-sided EQ so the contrast between groups carries the cue; Side has no published band recipe (lateral position is carried by level/time differences, not directional bands) - not found.",
+      "Published effect sizes used +/-12 dB; smaller amounts are untested. Sound-quality cost was not measured in the study and is expected to be significant; validate by listening tests (front/back identification with footsteps) per user.",
+      "Qudelix's recommended game setup (raw 7.1 into the T71, no game-side virtualisation) is the configuration in which per-group EQ is meaningful; with in-game HRTF the signal is already 2.0 and only the Front group applies."
+    ]
+  },
+  "notOpened": [
+    { "url": "https://www.head-fi.org/threads/qudelix-t71-thread-8v-rms-peq-7-1-surround-usb-dac-amp.969928/", "reason": "Head-Fi bot-verification page; not bypassed. Only search-engine snippets seen." },
+    { "url": "https://doc-kr.qudelix.com/t71", "reason": "TLS handshake failure via fetch and navigation failure in browser." },
+    { "url": "https://www.sciencedirect.com/science/article/abs/pii/S0003682X24005218", "reason": "HTTP 403." },
+    { "url": "https://www.researchgate.net/publication/283736466_Directional_bands_revisited", "reason": "HTTP 403 (Wallis & Lee, 'Directional bands revisited')." },
+    { "url": "https://pubs.aip.org/asa/jasa/article/56/6/1829/747887/Spectral-cues-used-in-the-localization-of-sound", "reason": "Redirect to CDN host not followed (Hebrank & Wright 1974); cited via So et al. 2011." },
+    { "url": "https://link.springer.com/chapter/10.1007/978-981-13-9745-5_6", "reason": "Redirect to login (Iida, 'Head-Related Transfer Function and Acoustic Virtual Reality', ch. 6 Directional Band)." },
+    { "url": "Blauert, J. (1997) Spatial Hearing, MIT Press; Blauert (1969/70) Acustica 22, 205-213", "reason": "Primary texts not available online; band edges taken from So et al. (2011) and Kim et al. (2022) who cite them." }
+  ],
+  "allSources": [
+    { "url": "https://support-qudelix.github.io/Qudelix_T71_User_Manual.pdf", "what": "Qudelix-T71 User's Guide (May 2026): specs, 2.0/7.1 modes, USR EQ per logical input channel, SPK EQ per physical channel; no rendering/crossfeed/gaming text", "type": "official" },
+    { "url": "https://qudelix.gitbook.io/home/t71", "what": "Qudelix GitBook T71 key specification: 'Discrete 7.1CH Surround', 'Proprietary Down-Mixing Algorithm', 'Channel Independent DSP'", "type": "official" },
+    { "url": "https://www.qudelix.com/blogs/t71/qudelix-t71", "what": "Qudelix T71 product page: proprietary algorithm, preserving relative dynamics, per-channel gain/crossfeed/EQ/3D/FIR, virtualization caveat for stereo headphones", "type": "official" },
+    { "url": "https://forum.qudelix.com/post/t71-spk-eq-usr-eq-12764422", "what": "Qudelix Support thread 'T71 SPK EQ & USR EQ' (Oct 2023): signal chain USR EQ -> downmix -> SPK EQ, 5 USR groups, SPK EQ 2-ch/8-ch", "type": "official" },
+    { "url": "https://forum.qudelix.com/post/t71-spk-eq-usr-eq-12764422?trail=30", "what": "Same thread p.2: user channel-ID test, Qudelix confirms SPK EQ pre-gain bug, fixed in FW 1.3.0", "type": "forum" },
+    { "url": "https://forum.qudelix.com/post/t71-stereo-downmix-dsp-questions-12762721", "what": "Qudelix forum 'T71 - Stereo Downmix + DSP Questions': support on USR vs SPK EQ, centre channel volume, user complaints about vocals forward", "type": "forum" },
+    { "url": "https://forum.qudelix.com/post/t71-is-so-good-for-music-but-so-bad-in-games-13708960", "what": "Qudelix Support's FPS/game setup advice (Sep 2025): 7.1 mode, DSP channel LOCK, game outputs unprocessed surround", "type": "official" },
+    { "url": "https://forum.qudelix.com/post/t71-side-left-and-right-xfeed-is-missing-13469437", "what": "Feature request (Aug 2024): XFEED exists only for Front and Back, not Side; Qudelix 'considering'", "type": "forum" },
+    { "url": "https://forum.qudelix.com/post/qudelixt71-12037543?trail=150", "what": "Main Qudelix-T71 thread posts 136-150: crossfeed control promised (Aug 2023), channel volume note", "type": "forum" },
+    { "url": "https://forum.qudelix.com/post/qudelixt71-12037543?trail=165", "what": "Main thread posts 151-165: users asking how to downmix 5.1 with stereo headphones", "type": "forum" },
+    { "url": "https://forum.qudelix.com/post/qudelixt71-12037543?trail=180", "what": "Main thread posts 166-180: Qudelix confirms automatic downmix for stereo earphones; separate 2.0/7.1 volume memories", "type": "forum" },
+    { "url": "https://forum.qudelix.com/post/qudelixt71-12037543?trail=195", "what": "Main thread posts 181-195: Qudelix recommends locking channel mode for gaming", "type": "forum" },
+    { "url": "https://forum.qudelix.com/post/qudelixt71-12037543?trail=210", "what": "Main thread posts 196-210: list of multichannel sources; user asks when 3D processing and crossfeed arrive (Nov 2023)", "type": "forum" },
+    { "url": "https://forum.qudelix.com/post/firmware-3-0-0-changes-12859106", "what": "Qudelix Support: crossfeed control is located in USR EQ / 2-band EQ after FW 3.0 (5K)", "type": "forum" },
+    { "url": "https://www.hifioasis.com/reviews/qudelix-t71-review/", "what": "HiFi Oasis T71 review: subjective downmix/gaming impressions vs SoundBlasterX G6, USR vs SPK EQ usage; no measurements", "type": "review" },
+    { "url": "https://thaslayareviews.blogspot.com/2025/02/qudelix-t71-eqers-dream.html", "what": "Review of T71 + T71 IEM: 7.1 function tied to the 8-driver IEM; no detail on stereo-headphone rendering", "type": "review" },
+    { "url": "https://lilac-pelican-dpny.squarespace.com/blog/the-most-customizable-iems-ever-made-qudelix-t71-deep-dive", "what": "M. G. Wagner T71 system review summary: T71 IEM positions sound physically with 4 drivers per ear rather than binaural rendering", "type": "review" },
+    { "url": "https://www.ieda.ust.hk/dfaculty/so/pdf/So-et-al-2011-HumanFactors.pdf", "what": "So et al. 2011 (Human Factors): band-wise +/-12/18 dB manipulation of non-individual HRTFs reduces front-back confusion; reports Blauert's band edges", "type": "paper" },
+    { "url": "https://acris.aalto.fi/ws/portalfiles/portal/91320765/Directional_Band_ICA2022.pdf", "what": "Kim, Poentynen & Pulkki 2022 (ICA): directional-band-dominant region 2.5-8 kHz, rear band ~1 kHz with high individual variance", "type": "paper" },
+    { "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2814998", "what": "Zhang & Hartmann 2010 (Hearing Research): which spectral regions listeners use for front/back; dips > peaks; individual bands 4-14 kHz", "type": "paper" },
+    { "url": "https://www.jstage.jst.go.jp/article/ast/24/2/24_2_76/_article/-char/en", "what": "Morimoto et al. 2003 (Acoust. Sci. & Tech.): components above 4.8 kHz dominate median-plane localisation", "type": "paper" },
+    { "url": "https://www.intechopen.com/chapters/45612", "what": "Zhong & Xie 2014 HRTF review chapter: pinna cues above 5-6 kHz, N1 notch 6.5/8.1/8.8 kHz at -30/0/+30 deg elevation, reversal errors", "type": "paper" },
+    { "url": "https://isr.umd.edu/Labs/ISL/BAIL/hrtf_review.pdf", "what": "Cheng & Wakefield HRTF tutorial: front-back confusions and in-head localisation with generalised HRTFs; directional bands consistent with HRTF hotspots", "type": "paper" },
+    { "url": "https://www.sengpielaudio.com/DieRichtungswahrnehmungMedianebene.pdf", "what": "Sengpiel (UdK Berlin) teaching sheet on Blauert's directional bands: ~300 Hz/3 kHz front, ~1 kHz/11 kHz rear, ~8 kHz above; warns curves are not a frequency response", "type": "paper" },
+    { "url": "https://de.wikipedia.org/wiki/Blauertsche_Bänder", "what": "German Wikipedia on Blauert bands: mixing guidance 300-400 Hz and 3-4 kHz 'present/front', ~1 kHz 'diffuse/rear'", "type": "review" },
+    { "url": "https://ftp.funet.fi/pub/sci/audio/jwest-thesis/Chap_2/Chap_2_Spatial_Hearing.html", "what": "J. West (1998) thesis chapter on spatial hearing: pinna reflections above 4 kHz, torso below 2 kHz, head movement resolves front-back reversals", "type": "paper" },
+    { "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.775-4-202212-I!!PDF-E.pdf", "what": "ITU-R BS.775-4: 3/2 downmix equations (Table 2) and LFE guidance (Annex 7 + Attachment 1)", "type": "official" }
+  ]
+}

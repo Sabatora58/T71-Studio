@@ -1,0 +1,1093 @@
+{
+  "id": "valorant",
+  "title": "VALORANT",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Unreal Engine + Audiokinetic Wwise. Only primary evidence found: Riot's Foundations-team year-end post (2020-12-12) lists 'upgrades to key technology pieces like Unreal and Wwise' as planned work. No Riot post describing the Wwise spatializer/HRTF plugin in use was found (which HRTF library is used = not found).",
+    "headphoneSpatialization": "Base mix is plain stereo panning (Riot, Ask VALORANT #6, 2020-08-27: the game is mixed in stereo and a sound 45 deg front-left cannot be told from 45 deg back-left). Built-in HRTF was added in Patch 2.06 (notes dated 2021-03-30): a toggle in the Audio settings panel, shown in guides as 'Enable HRTF', OFF unless the player opts in. At launch ONLY footsteps, reloads and Deathmatch respawns were rendered through HRTF; everything else stayed stereo-panned. Riot (Ask VALORANT 2021-04-12, audio director Peter Zinda) states HRTF does not change distance attenuation or occlusion filtering. Whether the set of HRTF-processed sounds was widened after 2.06 was not found. Patch 8.0 (2024-01-09) added a 'Speaker Configuration' setting (Stereo default / Auto-Detect / Mono).",
+    "multichannelOutput": "Until Patch 8.0 the game officially supported only stereo and mono output; a bug that let it emit an untested surround mix was removed in 7.06, and 7.07 notes (2023-10-03) restate 'stereo and mono only' and warn that third-party virtualizers cannot recover surround information from the stereo mix. From Patch 8.0 (2024-01-09): Speaker Configuration = Stereo (default) keeps the stereo(+optional HRTF) path. Speaker Configuration = Auto-Detect + Windows Spatial Sound enabled (Windows Sonic / Dolby / DTS, or a USB virtual-7.1 headset with its vendor driver) makes VALORANT feed the third-party spatializer and TURN ITS OWN HRTF OFF. USB headsets that enumerate as 5.1/7.1 without the vendor driver can lose centre/surround sounds unless Speaker Configuration is set back to Stereo. Mono bypasses HRTF and spatialization.",
+    "recommendedForHeadphones": "Consensus of Riot guidance plus current guides (prosettings.net 2025-09, setup.gg 2026-10, Turtle Beach 2026-07): Speaker Configuration = Stereo, Enable HRTF = On, all Windows/headset spatial processing (Windows Sonic, Dolby Atmos, DTS, vendor 7.1) Off, to avoid double processing. Riot's own statements: 7.1 headset modes do not help and can make localisation worse (2020); do not stack HRTF with other virtualizers (2.06, 7.07); no particular HRTF solution gives a competitive advantage, it is personal preference (8.0). The alternative supported path is Auto-Detect + exactly one external spatializer with in-game HRTF off. For an external 7.1 virtualizer project this means: VALORANT only delivers real multichannel when Speaker Configuration = Auto-Detect; with Stereo the virtualizer only receives 2 channels.",
+    "sources": [
+      "https://playvalorant.com/en-us/news/dev/end-of-year-foundations-team",
+      "https://playvalorant.com/en-us/news/game-updates/ask-valorant-6/",
+      "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-2-06",
+      "https://playvalorant.com/en-us/news/dev/ask-valorant-apr-12/",
+      "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-7-07/",
+      "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-8-0/",
+      "https://prosettings.net/guides/best-valorant-audio-settings/",
+      "https://www.setup.gg/game/valorant/best-audio-settings/",
+      "https://www.turtlebeach.com/blog/best-valorant-audio-settings"
+    ]
+  },
+  "inGameSettings": [
+    {
+      "name": "Speaker Configuration",
+      "recommended": "Stereo (when using in-game HRTF or plain stereo). Auto-Detect only if you deliberately use ONE external spatializer / virtual 7.1",
+      "why": "Stereo is the default and the path the in-game HRTF works on; Auto-Detect with Windows spatial audio active switches the game to multichannel output and disables in-game HRTF. Never combine both.",
+      "source": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-8-0/"
+    },
+    {
+      "name": "Enable HRTF",
+      "recommended": "On (with Speaker Configuration = Stereo and all external spatial audio off); give it several sessions",
+      "why": "Adds front/back/elevation cues for footsteps, reloads (and DM respawns) on headphones; Riot says it does not alter volume falloff or occlusion and needs adaptation time; fit depends on how well the generic profile matches your ears.",
+      "source": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-2-06"
+    },
+    {
+      "name": "Windows Spatial Sound / headset virtual 7.1",
+      "recommended": "Off when in-game HRTF is on",
+      "why": "Riot: double processing; external virtualizers cannot extract surround from a stereo mix.",
+      "source": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-7-07/"
+    },
+    {
+      "name": "Overall Volume",
+      "recommended": "100% in game, set loudness on the headset/system (prosettings, setup.gg); Turtle Beach suggests 50-70% to limit fatigue",
+      "why": "Guides disagree; no competitive effect beyond comfortable level.",
+      "source": "https://prosettings.net/guides/best-valorant-audio-settings/"
+    },
+    {
+      "name": "Sound Effects Volume",
+      "recommended": "100%",
+      "why": "Carries footsteps, reloads, abilities and spike sounds.",
+      "source": "https://www.setup.gg/game/valorant/best-audio-settings/"
+    },
+    {
+      "name": "Voice-over Volume",
+      "recommended": "about 50-60% (Turtle Beach: 25-40%)",
+      "why": "Keep announcer/agent lines from covering movement sounds.",
+      "source": "https://prosettings.net/guides/best-valorant-audio-settings/"
+    },
+    {
+      "name": "All Music Overall Volume / Menu and Lobby Music",
+      "recommended": "Off or 0-10%",
+      "why": "Music at round start can mask early movement; no gameplay information.",
+      "source": "https://www.turtlebeach.com/blog/best-valorant-audio-settings"
+    },
+    {
+      "name": "Agent Select Music",
+      "recommended": "about 50% or off",
+      "why": "Only useful as a pick-phase cue.",
+      "source": "https://www.setup.gg/game/valorant/best-audio-settings/"
+    },
+    {
+      "name": "VOIP Ducks Music",
+      "recommended": "On (setup.gg) / optional (prosettings)",
+      "why": "Lowers music when teammates talk.",
+      "source": "https://www.setup.gg/game/valorant/best-audio-settings/"
+    },
+    {
+      "name": "Agent Flavor voice-over",
+      "recommended": "Disabled; keep Gameplay / Tactical Callout / Announcer VO enabled",
+      "why": "Pre-round banter is noise, tactical VO is information.",
+      "source": "https://www.setup.gg/game/valorant/best-audio-settings/"
+    },
+    {
+      "name": "Windows audio enhancements (bass boost, loudness equalization)",
+      "recommended": "Off (Turtle Beach). DoveSonic instead suggests loudness equalization at 50-70% - sources conflict",
+      "why": "Enhancements alter dynamics/distance impression; note Riot deliberately uses a flat footstep attenuation curve so extra compression is not needed to hear steps.",
+      "source": "https://www.turtlebeach.com/blog/best-valorant-audio-settings"
+    }
+  ],
+  "footsteps": {
+    "summary": "No developer-published spectrum and no reproducible third-party spectrogram of VALORANT footsteps was found. The only measurement-like statements are (a) DoveSonic's preset 'derived from the tool's live spectrum' with footstep energy named at ~125 Hz (weight), ~720 Hz, ~2 kHz (definition) and 4.6-6.2 kHz (texture); (b) equalizerapoguide.com claiming an Audacity analysis of 120+ footstep cycles across Apex/CS2/Valorant with a 200-450 Hz 'thump' and a 3-6 kHz 'texture' band (not separated per game); (c) a Japanese Sonar blog (cf-room, 2023) reporting footstep peaks near 120 Hz, 250 Hz, 1.6 kHz and 2 kHz without describing a method. Guides otherwise repeat the generic 'footsteps = 1-4 kHz / 2-4 kHz' rule. Taken together: VALORANT footsteps appear to be a low thud (roughly 100-450 Hz) plus a click/scuff component in the 1.5-5 kHz region, and several sources say they sit lower than in other shooters - but every number here is low-confidence and should be confirmed by own loopback recording.",
+    "bands": [
+      {
+        "fromHz": 100,
+        "toHz": 250,
+        "role": "low thud / weight of the step (cf-room: peaks ~120 and ~250 Hz; DoveSonic: ~125 Hz; eqloadout note: Valorant footsteps sit lower than most shooters)",
+        "evidence": "single opinion",
+        "source": "https://cf-room.com/sonar-valorant-equalizer/"
+      },
+      {
+        "fromHz": 200,
+        "toHz": 450,
+        "role": "low-mid 'thump' (claimed Audacity analysis of 120+ cycles pooled over Apex, CS2 and Valorant)",
+        "evidence": "single opinion",
+        "source": "https://equalizerapoguide.com/"
+      },
+      {
+        "fromHz": 720,
+        "toHz": 720,
+        "role": "mid presence (DoveSonic live-spectrum based preset, narrow Q 4)",
+        "evidence": "single opinion",
+        "source": "https://dovesonic.com/guides/valorant-audio-settings-eq-guide"
+      },
+      {
+        "fromHz": 1600,
+        "toHz": 2000,
+        "role": "upper-mid definition (cf-room: ~1.6 and ~2 kHz; DoveSonic: ~2 kHz 'clarity and movement definition')",
+        "evidence": "single opinion",
+        "source": "https://cf-room.com/sonar-valorant-equalizer/"
+      },
+      {
+        "fromHz": 2000,
+        "toHz": 4000,
+        "role": "generic 'footstep band' repeated by guides (joltfly: 2-4 kHz, captions 2.0/2.5 kHz peak; SteelSeries generic: 1-4 kHz; Turtle Beach: boost 1-4 kHz)",
+        "evidence": "community consensus",
+        "source": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games"
+      },
+      {
+        "fromHz": 3000,
+        "toHz": 6000,
+        "role": "high-mid texture / directional detail (equalizerapoguide pooled claim 3-6 kHz; DoveSonic 4.6-6.2 kHz)",
+        "evidence": "single opinion",
+        "source": "https://equalizerapoguide.com/"
+      }
+    ],
+    "notes": "Developer facts: (1) Footsteps use a deliberately 'somewhat flat' attenuation curve - Riot optimises for footsteps being heard rather than for conveying distance, so near and far steps differ little in level (Ask VALORANT #6, 2020-08-27); an EQ cannot restore distance cues. (2) Without HRTF front/back is ambiguous by design; HRTF (since 2.06, 2021-03-31 release) covers footsteps, reloads and DM respawns only. (3) HRTF does not change attenuation or occlusion (2021-04-12). (4) Riot checked panning complaints against multi-view video and found panning correct. Enemy vs teammate vs own footstep mix differences: not found in any opened source. Surface dependence: Turtle Beach only says qualitatively that metal is sharper/higher and wood deeper; no per-surface spectra found. Shoe-type variants per agent (instead of per-agent footsteps) were reported for a Riot AMA in secondary coverage, but that page could not be opened (HTTP 451) so it is not relied on. Vertical audio: only via HRTF; no measurements. Audible distances (Turtle Beach: run ~50 m, walk ~15 m) are unsourced in that article - treat as unverified. Known problems: 7.06/7.07 (Sep-Oct 2023) surround-output removal caused wrong-direction/level reports for users of external virtualizers; resolved by Patch 8.0 Speaker Configuration (2024-01-09). setup.gg states patch 13.06 (2026-09-22) did not change HRTF/speaker settings. A page from Elgato that reportedly lists Valorant footsteps at 100-125 Hz returned HTTP 404 and is NOT used."
+  },
+  "maskers": [
+    {
+      "sound": "abilities",
+      "bands": "not published in Hz; guides only say ability sounds are loud/piercing and recommend not boosting above ~8 kHz (joltfly) or pulling back slightly above 6 kHz (goopfinder)",
+      "notes": "Stated as the main masker specific to VALORANT ('ability sounds compete directly with footstep audio'); no measurement.",
+      "source": "https://goopfinder.com/blog/competitive-fps-eq-guide/"
+    },
+    {
+      "sound": "gunfire",
+      "bands": "body grouped in 60-250 Hz by generic guides; equalizerapoguide says footstep energy is masked by explosions and gunfire below 250 Hz",
+      "notes": "Generic claims, not VALORANT-specific measurements.",
+      "source": "https://equalizerapoguide.com/"
+    },
+    {
+      "sound": "explosions",
+      "bands": "20-250 Hz (SteelSeries generic band description: bass = explosions, rumble, ambient thuds)",
+      "notes": "Vendor generic guidance: reduce bass so it does not mask cues.",
+      "source": "https://steelseries.com/blog/best-eq-settings-for-gaming"
+    },
+    {
+      "sound": "ambience",
+      "bands": "low-mid (qualitative, gear-rank); cf-room notes footstep bands overlap ambience so lowering the same bands also lowers steps",
+      "notes": "No numbers published.",
+      "source": "https://gear-rank.com/guides/cs2-valorant-audio-settings-footsteps-guide"
+    },
+    {
+      "sound": "music",
+      "bands": "broadband; not characterised",
+      "notes": "Removed with in-game sliders (music off) rather than EQ.",
+      "source": "https://www.turtlebeach.com/blog/best-valorant-audio-settings"
+    },
+    {
+      "sound": "voice-over / teammates voice",
+      "bands": "midrange 250 Hz-4 kHz (SteelSeries generic)",
+      "notes": "Overlaps the footstep band; handled by lowering VO volume, not EQ.",
+      "source": "https://steelseries.com/blog/best-eq-settings-for-gaming"
+    }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "Sonar 'VALORANT' game preset (with FaZe babybay)",
+      "author": "SteelSeries",
+      "url": "https://steelseries.com/blog/best-audio-settings-fortnite-valorant-and-csgo-781",
+      "target": "SteelSeries GG / Sonar parametric EQ (any headset)",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "high",
+      "comment": "Official vendor preset, but the band values are NOT published anywhere that could be opened (SteelSeries blog 2022-05-23 only describes it: cleaner/louder footsteps, raises frequencies that make spike plant/defuse more noticeable, removes some sub-bass for positional clarity). Numbers = null; must be read out of the Sonar app."
+    },
+    {
+      "name": "Valorant footsteps preset",
+      "author": "DoveSonic (no named author), 2026",
+      "url": "https://dovesonic.com/guides/valorant-audio-settings-eq-guide",
+      "target": "DoveSonicEQ (parametric; transferable to Equalizer APO)",
+      "filters": [
+        {
+          "type": "LS",
+          "freqHz": 55,
+          "gainDb": -12.0,
+          "q": 1.17
+        },
+        {
+          "type": "PK",
+          "freqHz": 125,
+          "gainDb": 4.0,
+          "q": 2.36
+        },
+        {
+          "type": "PK",
+          "freqHz": 720,
+          "gainDb": 3.0,
+          "q": 4.0
+        },
+        {
+          "type": "PK",
+          "freqHz": 2000,
+          "gainDb": 3.5,
+          "q": 3.0
+        },
+        {
+          "type": "PK",
+          "freqHz": 4600,
+          "gainDb": 5.0,
+          "q": 2.7
+        },
+        {
+          "type": "PK",
+          "freqHz": 6200,
+          "gainDb": 2.5,
+          "q": 6.0
+        }
+      ],
+      "preampDb": null,
+      "reliability": "medium",
+      "comment": "Only VALORANT-specific preset found with a stated derivation (analysing 'a range of Valorant footsteps' in the tool's live spectrum, then by ear). Vendor of an EQ product, method not reproducible, no preamp given (max boost +5 dB -> needs about -5 dB headroom). Filter type stated only for the 55 Hz shelf; others assumed peaking."
+    },
+    {
+      "name": "eqloadout 'Footsteps' - VALORANT (eql-valorant-footsteps.txt)",
+      "author": "luanfernandes/eqloadout (GitHub, repo created 2026-10-28, 0 stars)",
+      "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/HEAD/presets/eql-valorant-footsteps.txt",
+      "target": "Equalizer APO (applied on top of headphone correction)",
+      "filters": [
+        {
+          "type": "PK",
+          "freqHz": 60,
+          "gainDb": -2.0,
+          "q": 0.7
+        },
+        {
+          "type": "PK",
+          "freqHz": 200,
+          "gainDb": 1.5,
+          "q": 1.2
+        },
+        {
+          "type": "PK",
+          "freqHz": 500,
+          "gainDb": -1.0,
+          "q": 1.0
+        },
+        {
+          "type": "PK",
+          "freqHz": 3000,
+          "gainDb": 2.0,
+          "q": 1.0
+        }
+      ],
+      "preampDb": -2.0,
+      "reliability": "low",
+      "comment": "Exact APO text. Author note: Valorant footsteps sit lower than most shooters so the low thud (200 Hz) is kept and lifted. No measurement shown; brand-new anonymous repo. Gentle and safe."
+    },
+    {
+      "name": "FootStep-EQ 'Valorant - Spatial Clarity'",
+      "author": "santiniss (GitHub, repo created 2026-11-25, 0 stars)",
+      "url": "https://raw.githubusercontent.com/santiniss/FootStep-EQ/HEAD/src/StrikeEQ/Services/PresetLibrary.cs",
+      "target": "FootStep-EQ / StrikeEQ app (10-band, own APO); transferable",
+      "filters": [
+        {
+          "type": "LS",
+          "freqHz": 32,
+          "gainDb": -3.5,
+          "q": 0.8
+        },
+        {
+          "type": "PK",
+          "freqHz": 64,
+          "gainDb": -3.0,
+          "q": 1.2
+        },
+        {
+          "type": "PK",
+          "freqHz": 125,
+          "gainDb": -2.0,
+          "q": 1.3
+        },
+        {
+          "type": "PK",
+          "freqHz": 250,
+          "gainDb": -1.5,
+          "q": 1.3
+        },
+        {
+          "type": "PK",
+          "freqHz": 500,
+          "gainDb": 0.5,
+          "q": 1.3
+        },
+        {
+          "type": "PK",
+          "freqHz": 1000,
+          "gainDb": 2.0,
+          "q": 1.5
+        },
+        {
+          "type": "PK",
+          "freqHz": 2000,
+          "gainDb": 4.0,
+          "q": 1.6
+        },
+        {
+          "type": "PK",
+          "freqHz": 4000,
+          "gainDb": 4.5,
+          "q": 1.6
+        },
+        {
+          "type": "PK",
+          "freqHz": 8000,
+          "gainDb": 1.5,
+          "q": 1.4
+        },
+        {
+          "type": "HS",
+          "freqHz": 16000,
+          "gainDb": -0.5,
+          "q": 0.9
+        }
+      ],
+      "preampDb": -3.0,
+      "reliability": "low",
+      "comment": "Read from source (PresetLibrary.cs). Description: focus 1-4 kHz for steps, teleports, skills and spike plant without extreme-treble fatigue. Ships with a compressor (threshold -21 dB, ratio 3.5, attack 3 ms, release 110 ms, makeup +3.8 dB). No evidence given."
+    },
+    {
+      "name": "'Valorant gameplay sounds' GraphicEQ (HyperX Cloud III config)",
+      "author": "xardit (GitHub gist, comments from 2024-09, last active 2026-11-24, 4 stars)",
+      "url": "https://gist.github.com/xardit/334b48aa5c67461085d4460aa9463edd",
+      "target": "Equalizer APO GraphicEQ, tuned for HyperX Cloud III (headset correction baked in)",
+      "filters": [
+        {
+          "type": "GEQ",
+          "freqHz": 20,
+          "gainDb": -4.8,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 40,
+          "gainDb": -8.2,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 63,
+          "gainDb": -8.5,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 103,
+          "gainDb": -9.7,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 128,
+          "gainDb": -10.4,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 160,
+          "gainDb": -10.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 199,
+          "gainDb": -8.8,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 248,
+          "gainDb": -7.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 309,
+          "gainDb": -5.8,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 406,
+          "gainDb": -5.2,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 506,
+          "gainDb": -4.9,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 630,
+          "gainDb": -4.7,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 829,
+          "gainDb": -4.3,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 1032,
+          "gainDb": -3.2,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 1284,
+          "gainDb": -3.8,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 1599,
+          "gainDb": -4.4,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 1991,
+          "gainDb": -5.4,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 2347,
+          "gainDb": -6.3,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 2766,
+          "gainDb": -5.3,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 3086,
+          "gainDb": -3.9,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 3443,
+          "gainDb": -2.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 3842,
+          "gainDb": -0.2,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 4287,
+          "gainDb": -3.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 4783,
+          "gainDb": -5.9,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 5337,
+          "gainDb": -7.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 6290,
+          "gainDb": -7.6,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 8272,
+          "gainDb": -7.9,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 10298,
+          "gainDb": -7.2,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 12821,
+          "gainDb": -8.6,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 15961,
+          "gainDb": -10.9,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 19871,
+          "gainDb": -14.0,
+          "q": null
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "31 of the 127 points of the third (commented-out) GraphicEQ line, exact values; full curve at https://gist.githubusercontent.com/xardit/334b48aa5c67461085d4460aa9463edd/raw/9c8ad9cf50e18699160113179ae217cbd7781356/config.txt. Shape relative to its own level: deep cut 40-250 Hz (min -10.4 dB at ~128 Hz), plateau ~-3..-5 dB 500 Hz-1.6 kHz, dip ~2.3 kHz, sharp peak at ~3.8 kHz (-0.2 dB), cut above 5 kHz. Headset-specific and undocumented; useful only as an example of a 3.8 kHz-centred emphasis."
+    },
+    {
+      "name": "Preset 3 'FPS gaming, footstep clarity' (Apex, Valorant, CS2, PUBG, R6)",
+      "author": "Walter Green, equalizerapoguide.com (first published 2026-08)",
+      "url": "https://equalizerapoguide.com/",
+      "target": "Equalizer APO",
+      "filters": [
+        {
+          "type": "PK",
+          "freqHz": 60,
+          "gainDb": -4.0,
+          "q": 0.8
+        },
+        {
+          "type": "PK",
+          "freqHz": 250,
+          "gainDb": -3.0,
+          "q": 1.1
+        },
+        {
+          "type": "PK",
+          "freqHz": 3800,
+          "gainDb": 5.0,
+          "q": 1.4
+        },
+        {
+          "type": "PK",
+          "freqHz": 6500,
+          "gainDb": 3.5,
+          "q": 1.6
+        }
+      ],
+      "preampDb": -6.5,
+      "reliability": "medium",
+      "comment": "Exact APO text. Author claims to have recorded 120+ footstep cycles in Apex, CS2 and Valorant and analysed them in Audacity (thump 200-450 Hz, texture 3-6 kHz) - but no plots/data are shown and one curve is used for five games. Note it CUTS 250 Hz, the opposite of the Valorant-specific presets that keep/lift the low thud."
+    },
+    {
+      "name": "Valorant EQ guidance (Turtle Beach blog)",
+      "author": "Maya Deiss, Turtle Beach, 2026-07-03",
+      "url": "https://www.turtlebeach.com/blog/best-valorant-audio-settings",
+      "target": "any headset EQ",
+      "filters": [
+        {
+          "type": "PK",
+          "freqHz": null,
+          "gainDb": 2.0,
+          "q": null,
+          "rangeHz": [
+            1000,
+            4000
+          ],
+          "gainRangeDb": [
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "type": "LS",
+          "freqHz": 200,
+          "gainDb": -1.5,
+          "q": null,
+          "gainRangeDb": [
+            -2.0,
+            -1.0
+          ]
+        }
+      ],
+      "preampDb": null,
+      "reliability": "medium",
+      "comment": "Vendor guide, ranges only: boost 1-4 kHz by 1-3 dB, cut below 200 Hz by 1-2 dB, keep highs flat, avoid dramatic curves. No measurement."
+    },
+    {
+      "name": "Valorant starting values (band gains only)",
+      "author": "Richard Scott, goopfinder.com 2026-02-19 (same numbers repeated by switchbladegaming.com 2026)",
+      "url": "https://goopfinder.com/blog/competitive-fps-eq-guide/",
+      "target": "generic 6-band EQ",
+      "filters": [
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": -6.0,
+          "q": null,
+          "band": "sub bass (20-60 Hz)"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": -4.0,
+          "q": null,
+          "band": "bass (60-250 Hz)"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": -1.0,
+          "q": null,
+          "band": "low mids"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": 3.0,
+          "q": null,
+          "band": "mid"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": 5.0,
+          "q": null,
+          "band": "high mids (2-4 kHz)"
+        },
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": -1.0,
+          "q": null,
+          "band": "highs (8 kHz+)"
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Author's own starting points, no centre frequencies or Q, no measurement. Highs slightly cut because of ability sounds."
+    },
+    {
+      "name": "Generic FPS values 'for Valorant and CS2' (Peace GUI)",
+      "author": "Sophea Dave, joltfly.com 2025-11-22",
+      "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games",
+      "target": "Equalizer APO + Peace",
+      "filters": [
+        {
+          "type": "GEQ",
+          "freqHz": null,
+          "gainDb": -3.0,
+          "q": null,
+          "rangeHz": [
+            60,
+            125
+          ]
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 2000,
+          "gainDb": 4.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 4000,
+          "gainDb": 5.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 8000,
+          "gainDb": 2.0,
+          "q": null
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "No measurement. Same article says for Valorant specifically: bump 2 and 4 kHz, avoid boosting above 8 kHz (cheat sheet even lists an 8 kHz shelf cut) - internally inconsistent with the +2 dB at 8 kHz generic row."
+    },
+    {
+      "name": "Equalizer APO + Peace starting preset (any game)",
+      "author": "Andrew T., gear-rank.com 2026-09-22",
+      "url": "https://gear-rank.com/guides/cs2-valorant-audio-settings-footsteps-guide",
+      "target": "Equalizer APO + Peace",
+      "filters": [
+        {
+          "type": "LS",
+          "freqHz": 80,
+          "gainDb": -5.0,
+          "q": null
+        },
+        {
+          "type": "PK",
+          "freqHz": 200,
+          "gainDb": -3.0,
+          "q": null
+        },
+        {
+          "type": "PK",
+          "freqHz": 2500,
+          "gainDb": 4.0,
+          "q": null
+        },
+        {
+          "type": "PK",
+          "freqHz": 5000,
+          "gainDb": 3.0,
+          "q": null
+        },
+        {
+          "type": "PK",
+          "freqHz": 10000,
+          "gainDb": 2.0,
+          "q": null
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Untested starting point, no Q, not game-specific."
+    },
+    {
+      "name": "Arctis Nova Pro Wireless manual FPS EQ",
+      "author": "AudioAlchemist, EveZone 2026-03-27",
+      "url": "https://evezone.evetech.co.za/performance-pulse/arctis-nova-pro-wireless-eq-settings-fps",
+      "target": "SteelSeries 10-band graphic EQ (general FPS, not Valorant-specific)",
+      "filters": [
+        {
+          "type": "GEQ",
+          "freqHz": 31,
+          "gainDb": -2.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 62,
+          "gainDb": -1.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 125,
+          "gainDb": 0.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 250,
+          "gainDb": -2.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 500,
+          "gainDb": 0.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 1000,
+          "gainDb": 1.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 2000,
+          "gainDb": 3.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 4000,
+          "gainDb": 5.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 8000,
+          "gainDb": 3.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 16000,
+          "gainDb": 1.0,
+          "q": null
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Retail blog, no testing data."
+    },
+    {
+      "name": "'Footstep Focus EQ Profile'",
+      "author": "CenterPoint Gaming (updated 2026-01)",
+      "url": "https://centerpointgaming.com/best-eq-settings-footsteps.html",
+      "target": "10-band graphic EQ (page promotes its own 'Sound V2' app); not game-specific, page says Valorant profile focuses 1-3 kHz",
+      "filters": [
+        {
+          "type": "GEQ",
+          "freqHz": 31,
+          "gainDb": -6.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 62,
+          "gainDb": -4.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 125,
+          "gainDb": -2.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 250,
+          "gainDb": 0.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 500,
+          "gainDb": 2.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 1000,
+          "gainDb": 4.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 2000,
+          "gainDb": 6.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 4000,
+          "gainDb": 4.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 8000,
+          "gainDb": 2.0,
+          "q": null
+        },
+        {
+          "type": "GEQ",
+          "freqHz": 16000,
+          "gainDb": 0.0,
+          "q": null
+        }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Marketing page, no evidence."
+    },
+    {
+      "name": "Sonar custom VALORANT EQ (values only in screenshots)",
+      "author": "C-Fu, cf-room.com 2023-06-08",
+      "url": "https://cf-room.com/sonar-valorant-equalizer/",
+      "target": "SteelSeries Sonar",
+      "filters": [],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Numbers exist only as images (not readable by the fetch tool). Text: boosts ~120 Hz, ~250 Hz, ~1.6 kHz, ~2 kHz plus some treble; author says the official babybay preset curve is roughly similar. Worth opening manually to read the screenshot."
+    }
+  ],
+  "otherCues": [
+    {
+      "cue": "reload",
+      "bands": "frequency not published. Rendered through HRTF since Patch 2.06 together with footsteps; generic guides place reload clicks in 2-4 kHz",
+      "source": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-2-06"
+    },
+    {
+      "cue": "spike plant / defuse",
+      "bands": "frequency not published. SteelSeries says its Valorant preset raises 'specific frequencies' so plant/defuse is more noticeable without making the beep louder (values not disclosed)",
+      "source": "https://steelseries.com/blog/best-audio-settings-fortnite-valorant-and-csgo-781"
+    },
+    {
+      "cue": "abilities / utility",
+      "bands": "not published; qualitatively loud with strong high-frequency content (advice: do not boost >8 kHz)",
+      "source": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games"
+    },
+    {
+      "cue": "weapon pick-up, ADS/scope",
+      "bands": "n/a - reported as NOT audible to enemies (2020 article summarising a community graphic; may be outdated)",
+      "source": "https://tracker.gg/valorant/articles/which-sounds-can-your-enemies-hear"
+    },
+    {
+      "cue": "jump landing",
+      "bands": "not found",
+      "source": null
+    },
+    {
+      "cue": "Deathmatch respawn",
+      "bands": "frequency not published; HRTF-rendered since 2.06",
+      "source": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-2-06"
+    }
+  ],
+  "confidence": "Spatial/settings facts: HIGH (Riot patch notes 2.06, 7.07, 8.0 and Ask VALORANT posts opened directly; newest confirmation of unchanged settings is a third-party guide dated 2026-10-01). Footstep/masker frequency content: LOW - no developer data and no reproducible spectrogram exists in the opened sources; the best available numbers are vendor/blog statements (thud ~100-450 Hz, click ~1.5-5 kHz). EQ presets: 13 recorded, of which 9 have concrete numbers; the only official one (SteelSeries Sonar) has no published values. Still unknown: actual footstep spectra per surface/shoe type, enemy vs ally vs own footstep mix, which sounds are HRTF-rendered today (2.06 list may have grown), HRTF library used, gunfire/ability spectra, Sonar/Razer official preset values, real audible ranges. Recommendation: verify by loopback-recording footsteps in a custom game (HRTF on/off, several surfaces) before fixing an EQ.",
+  "allSources": [
+    {
+      "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-2-06",
+      "what": "Patch 2.06 notes (2021-03-30): HRTF toggle added; only footsteps, reloads, DM respawns in 3D; turn off other 3D audio",
+      "type": "official"
+    },
+    {
+      "url": "https://playvalorant.com/en-us/news/game-updates/ask-valorant-6/",
+      "what": "Ask VALORANT #6 (2020-08-27): flat footstep attenuation by design, stereo mix, 7.1 headset modes do not help",
+      "type": "official"
+    },
+    {
+      "url": "https://playvalorant.com/en-us/news/dev/ask-valorant-apr-12/",
+      "what": "Ask VALORANT 2021-04-12: HRTF does not change attenuation or occlusion",
+      "type": "official"
+    },
+    {
+      "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-7-07/",
+      "what": "Patch 7.07 notes (2023-10-03): only stereo and mono supported, surround output bug removed in 7.06, do not stack virtualizers",
+      "type": "official"
+    },
+    {
+      "url": "https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-8-0/",
+      "what": "Patch 8.0 notes (2024-01-09): Speaker Configuration (Stereo/Auto-Detect/Mono), third-party spatial audio support, HRTF auto-off with Auto-Detect",
+      "type": "official"
+    },
+    {
+      "url": "https://playvalorant.com/en-us/news/dev/end-of-year-foundations-team",
+      "what": "Foundations team post (2020-12-12): names Unreal and Wwise as core tech",
+      "type": "official"
+    },
+    {
+      "url": "https://playvalorant.com/en-us/news/dev/end-of-year-audio-discipline/",
+      "what": "Audio Discipline year-end post (2020-12-17): opened, contains no technical audio data",
+      "type": "official"
+    },
+    {
+      "url": "https://prosettings.net/guides/best-valorant-audio-settings/",
+      "what": "prosettings.net Valorant audio settings guide (mod. 2025-09-02)",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.setup.gg/game/valorant/best-audio-settings/",
+      "what": "setup.gg Valorant audio settings (updated 2026-10-01, patch 13.06 check)",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.turtlebeach.com/blog/best-valorant-audio-settings",
+      "what": "Turtle Beach Valorant audio guide (2026-07-03) with EQ ranges",
+      "type": "guide"
+    },
+    {
+      "url": "https://tracker.gg/valorant/articles/valorant-audio-bug-in-7-07-patch-how-to-fix",
+      "what": "tracker.gg on 7.07 audio problems (2023-10-04)",
+      "type": "guide"
+    },
+    {
+      "url": "https://tracker.gg/valorant/articles/which-sounds-can-your-enemies-hear",
+      "what": "tracker.gg: which sounds enemies can hear (2020-04-20)",
+      "type": "guide"
+    },
+    {
+      "url": "https://steelseries.com/blog/best-audio-settings-fortnite-valorant-and-csgo-781",
+      "what": "SteelSeries blog (2022-05-23): describes Sonar Valorant (babybay) and CS:GO (Twistzz) presets qualitatively",
+      "type": "official"
+    },
+    {
+      "url": "https://steelseries.com/blog/best-eq-settings-for-gaming",
+      "what": "SteelSeries EQ guide (2025-07-24): generic bands, footsteps ~1-4 kHz",
+      "type": "guide"
+    },
+    {
+      "url": "https://dovesonic.com/guides/valorant-audio-settings-eq-guide",
+      "what": "DoveSonic Valorant EQ preset with 6 bands, live-spectrum based (2026)",
+      "type": "measurement"
+    },
+    {
+      "url": "https://cf-room.com/sonar-valorant-equalizer/",
+      "what": "cf-room.com Sonar Valorant EQ (2023-06-08): footstep peaks ~120/250 Hz and ~1.6/2 kHz",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.ferc.jp/archives/539",
+      "what": "ferc.jp (2026-09-13): Valorant 120 Hz/250 Hz/1.6 kHz emphasis, CS2 400 Hz-4 kHz",
+      "type": "guide"
+    },
+    {
+      "url": "https://equalizerapoguide.com/",
+      "what": "equalizerapoguide.com footstep preset with claimed Audacity analysis",
+      "type": "measurement"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/luanfernandes/eqloadout/HEAD/presets/eql-valorant-footsteps.txt",
+      "what": "eqloadout Valorant footsteps APO preset (raw file)",
+      "type": "forum"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/santiniss/FootStep-EQ/HEAD/src/StrikeEQ/Services/PresetLibrary.cs",
+      "what": "FootStep-EQ source with Valorant/CS2 10-band presets",
+      "type": "forum"
+    },
+    {
+      "url": "https://github.com/santiniss/FootStep-EQ",
+      "what": "FootStep-EQ repository page",
+      "type": "forum"
+    },
+    {
+      "url": "https://gist.github.com/xardit/334b48aa5c67461085d4460aa9463edd",
+      "what": "xardit gist: Equalizer APO GraphicEQ 'Valorant gameplay sounds' for HyperX Cloud III",
+      "type": "forum"
+    },
+    {
+      "url": "https://gist.githubusercontent.com/xardit/334b48aa5c67461085d4460aa9463edd/raw/9c8ad9cf50e18699160113179ae217cbd7781356/config.txt",
+      "what": "raw config.txt of the gist (exact GraphicEQ values)",
+      "type": "forum"
+    },
+    {
+      "url": "https://goopfinder.com/blog/competitive-fps-eq-guide/",
+      "what": "goopfinder competitive FPS EQ guide (2026-02-19), per-game band gains",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.switchbladegaming.com/game-settings/best-audio-fps-games/",
+      "what": "switchbladegaming FPS audio guide (2026), same band gains, settings",
+      "type": "guide"
+    },
+    {
+      "url": "https://joltfly.com/best-eq-settings-for-footsteps-dominate-competitive-games",
+      "what": "joltfly footstep EQ guide (2025-11-22)",
+      "type": "guide"
+    },
+    {
+      "url": "https://gear-rank.com/guides/cs2-valorant-audio-settings-footsteps-guide",
+      "what": "gear-rank CS2 & Valorant footsteps guide (2026-09-22) with APO preset",
+      "type": "guide"
+    },
+    {
+      "url": "https://centerpointgaming.com/best-eq-settings-footsteps.html",
+      "what": "CenterPoint Gaming footstep EQ profile (2026-01)",
+      "type": "guide"
+    },
+    {
+      "url": "https://beatsforathletes.com/blogs/news/best-valorant-audio-settings-for-hearing-footsteps-and-enemy-movement",
+      "what": "Athlete Audio Valorant EQ directions without dB (2026-03-11)",
+      "type": "guide"
+    },
+    {
+      "url": "https://www.itechguides.com/best-steelseries-sonar-settings-for-valorant-enhance-audio/",
+      "what": "iTechGuides Sonar settings for Valorant (2026-08-08): no numeric values published",
+      "type": "guide"
+    },
+    {
+      "url": "https://evezone.evetech.co.za/performance-pulse/arctis-nova-pro-wireless-eq-settings-fps",
+      "what": "EveZone Arctis Nova Pro FPS EQ (2026-03-27)",
+      "type": "guide"
+    },
+    {
+      "url": "https://hearably-web.pages.dev/blog/best-eq-settings-gaming/",
+      "what": "Hearably EQ guide (2026): explicitly says no universal footstep frequency is proven",
+      "type": "guide"
+    },
+    {
+      "url": "https://vlr.gg/41876/audio-eq-settings-for-val",
+      "what": "vlr.gg thread on EQ for Valorant (~2021): opened, contains no numbers",
+      "type": "forum"
+    }
+  ]
+}

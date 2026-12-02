@@ -1,0 +1,282 @@
+{
+  "id": "r6",
+  "title": "Tom Clancy's Rainbow Six Siege (incl. Siege X)",
+  "researchedAt": "2026-12-02",
+  "spatial": {
+    "engineOrMiddleware": "Ubisoft AnvilNext-based game with a custom, destruction-aware sound propagation system built by Ubisoft Montreal (\"Propagation Nodes\" / connection points between spaces). Wikipedia's Wwise article lists Rainbow Six Siege among Wwise titles, but no Ubisoft source I could open names the middleware (the 2017 dev deep-dive does not mention Wwise). Treat 'Wwise' as secondary-source only.",
+    "headphoneSpatialization": "No published, user-facing HRTF / 3D-headphone toggle was found in any source. What the developers describe is not HRTF but path-based propagation: the game computes the cheapest path from source to listener through openings (doors, windows, holes, destroyed walls/floors; cost = path length + cumulative angle + material/destruction penalty), then virtually re-positions the sound in the direction of the last opening on that path (simulated diffraction) and adds an occluded 'through-the-wall' component (pre-rendered muffled variants for e.g. footsteps on a ceiling; real-time filtering mostly reserved for guns). Consequence: the direction you hear is often the direction of the opening, not of the enemy. Siege X (Y10S2, 2025-06-10) reworked reverb and propagation ('Audio Overhaul', called 'Audio 2.0' in a hands-on preview) to make direction/distance/elevation more readable; Ubisoft also published a short titled 'Vertical Audio in Siege X' (title confirmed, content not readable by me). A third-party hardware guide documents an in-game 'Mono/Stereo Output' option (set to Stereo). Whether the stereo downmix contains any binaural/HRTF processing is [UNKNOWN].",
+    "multichannelOutput": "[UNKNOWN / NEEDS_PROBE] No official statement found. Community claims conflict: a 2018 Steam poster with a real 5.1 speaker setup says the game supports up to 7.1 channels; other players say 7.1 virtual surround sounds 'pretty bad' in Siege and use stereo. No source measured the channel output or documented what Siege X does when Windows is set to 7.1. Needs a direct channel-count capture (e.g. loopback recording with Windows set to 7.1).",
+    "recommendedForHeadphones": "Consensus of guides (2018-2026): plain stereo output, exactly one (or zero) spatial layer, all Windows 'enhancements' (Loudness Equalization, Bass Boost) off; do not stack Windows Sonic/Atmos with headset virtual surround. Reasoning given: extra virtualisation layers smear direction; Siege's own propagation already encodes position. This is guide/forum consensus, not a developer recommendation and not measurement-backed. One older guide (2024) instead recommends a 7.1 headset + DTS Headphone:X; I trust the stereo consensus more because it is the majority view and consistent with how the propagation system works, but it is unverified by measurement.",
+    "sources": [
+      "https://gamedeveloper.com/design/game-design-deep-dive-dynamic-audio-in-destructible-levels-in-i-rainbow-six-siege-i-",
+      "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/HyDyYTuRkWtyYQ3WDFeEL/rainbow-six-siege-status-report",
+      "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/roadmap",
+      "https://press-start.com.au/previews/2025/03/14/rainbow-six-siege-x-hands-on-preview-the-most-ambitious-update-yet/",
+      "https://gamewave.fr/rainbow-six-siege/le-son-dans-rainbow-six-siege/",
+      "https://en.wikipedia.org/wiki/Audiokinetic_Wwise",
+      "https://support.audioradar.com/portal/en/kb/articles/rainbow-six-siege",
+      "https://steamcommunity.com/app/359550/discussions/0/1700541698706174920",
+      "https://wasdlife.com/gaming/rainbow-six/best-r6-audio-settings/",
+      "https://dovesonic.com/guides/rainbow-six-siege-audio-settings-eq-guide",
+      "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ocfavhAEm0A&format=json"
+    ]
+  },
+  "inGameSettings": [
+    {
+      "name": "Dynamic Range (legacy labels: Hi-Fi / TV / Night Mode; Siege X-era labels reported as High / Low, and an 'Off' value is reported by siege.gg) — exact current labels are [NEEDS_PROBE] in the live client",
+      "recommended": "Night Mode / Low for footstep audibility (majority of guides); compare against Hi-Fi / High at matched loudness. During the Siege X launch period, siege.gg reported 'Off' as a community workaround for the 'underwater' sound.",
+      "why": "All sources describe it as a compressor: Hi-Fi keeps the widest gap between loud (gunfire, explosions, reinforcements) and quiet sounds; Night Mode pulls the loud peaks down so footsteps are not buried and can be played at higher master volume. Several sources stress footsteps themselves are not boosted — only the loud sounds get quieter. Trade-off reported by forum users: Hi-Fi preserves distance cues better. Ubisoft's own framing (quoted by a 2026 guide) is an accessibility option to lower the loudest sounds and reduce fatigue; no compression ratio/threshold has been published. No measurement of any mode was found.",
+      "source": "https://www.cloudspress.com/?p=619522"
+    },
+    {
+      "name": "Dynamic Range (supporting sources for the Night Mode recommendation and mode descriptions)",
+      "recommended": "Night Mode (gameplay.tips 2021, siege.gg 2025 'Night Mode or Hi-Fi', wasdlife 2026 'Low (Night Mode)', recruitofficial 2026 'Low / Night Mode', alviran 2026, beatsforathletes 2026). Dissent: audioradar support and settingsbase 2021 prefer Hi-Fi for direction/distance.",
+      "why": "Loud events quieter, footsteps unchanged but more audible (gameplay.tips); TV is described as in-between and generally not recommended.",
+      "source": "https://gameplay.tips/guides/rainbow-six-siege-best-audio-settings.html"
+    },
+    {
+      "name": "Dynamic Range = Off (Siege X launch workaround)",
+      "recommended": "Only if the mix sounds muffled/'underwater'; reported side effect: some drone sounds missing",
+      "why": "siege.gg reports this community fix after the Siege X audio overhaul complaints; Audio Director Adam Tiller addressed the feedback in a video and tweaks shipped around Y10S2.1 (June 2025). Current validity (late 2026) is unverified.",
+      "source": "https://siege.gg/news/siege-x-how-to-fix-audio"
+    },
+    {
+      "name": "Mono/Stereo Output",
+      "recommended": "Stereo",
+      "why": "Third-party hardware vendor guide (screenshots dated 2024-07); needed for any left/right positional information.",
+      "source": "https://support.audioradar.com/portal/en/kb/articles/rainbow-six-siege"
+    },
+    {
+      "name": "Music Volume",
+      "recommended": "0 (or 0-10)",
+      "why": "Music carries no tactical information and masks quiet cues.",
+      "source": "https://wasdlife.com/gaming/rainbow-six/best-r6-audio-settings/"
+    },
+    {
+      "name": "Master Volume / Voice Chat Volume",
+      "recommended": "Master 80-100; voice chat 45-70 so callouts do not mask late-round footsteps",
+      "why": "Guide consensus; values are starting points, not measured.",
+      "source": "https://alviran.net/blog/r6-audio-settings-footsteps-2026/"
+    },
+    {
+      "name": "Dialogue Volume",
+      "recommended": "conflicting: 100 (wasdlife, claims footsteps are routed through the Dialogue channel), 60-75 (alviran), 40-60 (beatsforathletes), 50 (gameplay.tips)",
+      "why": "The claim that footsteps are tied to the Dialogue slider comes from a single guide and is NOT confirmed by any other source — treat as unverified [NEEDS_PROBE].",
+      "source": "https://wasdlife.com/gaming/rainbow-six/best-r6-audio-settings/"
+    },
+    {
+      "name": "Tinnitus SFX (added with Siege X, 2025-06-10)",
+      "recommended": "player preference (can change or mute the stun ringing)",
+      "why": "Comfort/accessibility option added in the Siege X launch patch; no competitive effect on footsteps documented.",
+      "source": "https://mp1st.com/title-updates-and-patches/rainbow-six-siege-update-3-00-siege-x-and-y10s2-0"
+    },
+    {
+      "name": "Windows: Spatial sound / enhancements",
+      "recommended": "Spatial sound Off (or exactly one layer, deliberately chosen); Loudness Equalization and Bass Boost off; 48 kHz 16/24-bit",
+      "why": "Stacked virtualisation degrades positional accuracy; loudness equalisation makes far sounds seem as close as near ones.",
+      "source": "https://wasdlife.com/gaming/rainbow-six/best-r6-audio-settings/"
+    }
+  ],
+  "footsteps": {
+    "summary": "No developer-published frequency data and no independent, method-documented spectrogram exists in the sources I could open. The only measurement-flavoured source (DoveSonic, 2026, vendor guide with a frequency-analysis image of 'the sample used for this preset', method undisclosed) says Siege footsteps are unusually low-mid heavy: body at roughly 100-500 Hz (peaks treated at ~145, ~254, ~449 Hz), some surface texture at 3-4 kHz and a little 'edge' around 7-8 kHz. Generic guides instead assert 1-5 kHz / 2-4 kHz without data. Community posts (2019) add that vertical position changes the timbre (steps above = bassier, steps below = brighter). The two views are compatible if the low-mid body dominates energy while the 2-4 kHz transient carries localisation, but this is [INFERENCE], not measured.",
+    "bands": [
+      { "fromHz": 100, "toHz": 500, "role": "body / thump of the step (dominant energy in the analysed sample; peaks boosted at 145.2, 253.6, 448.9 Hz)", "evidence": "measured spectrogram (single vendor sample, method/surface/operator undisclosed)", "source": "https://dovesonic.com/guides/rainbow-six-siege-audio-settings-eq-guide" },
+      { "fromHz": 3000, "toHz": 4000, "role": "surface texture (wood / concrete / carpet differences)", "evidence": "measured spectrogram (single vendor sample, method undisclosed)", "source": "https://dovesonic.com/guides/rainbow-six-siege-audio-settings-eq-guide" },
+      { "fromHz": 7000, "toHz": 8000, "role": "upper-treble 'edge' that helps steps cut through", "evidence": "measured spectrogram (single vendor sample, method undisclosed); repeated by wasdlife citing DoveSonic", "source": "https://wasdlife.com/gaming/rainbow-six/best-r6-audio-settings/" },
+      { "fromHz": 2000, "toHz": 5000, "role": "mid/high-mid 'most prominent' range for same-floor footsteps", "evidence": "single opinion (forum user's self-declared educated guess, 2019)", "source": "https://steamcommunity.com/app/359550/discussions/0/1651045226221717883" },
+      { "fromHz": 200, "toHz": 200, "role": "footsteps coming from the floor above ('around the 200 Hz range')", "evidence": "single opinion (forum guess, 2019)", "source": "https://steamcommunity.com/app/359550/discussions/0/1651045226221717883" },
+      { "fromHz": 1000, "toHz": 5000, "role": "footstep detail, plus low thump ~80-300 Hz on hard floors", "evidence": "community consensus / asserted without measurement (generic shooter guide, checked 2026-10-31)", "source": "https://gamevoyages.com/what-frequencies-correspond-to-footsteps/" },
+      { "fromHz": 2000, "toHz": 4000, "role": "footsteps, reload clicks, ability cues (high-mids)", "evidence": "single opinion (asserted, no data)", "source": "https://goopfinder.com/blog/competitive-fps-eq-guide/" }
+    ],
+    "notes": "DEV STATEMENTS (2017 deep dive, Audio Director L.P. Dion): navigation sounds were authored so players can infer an operator's weight, armor and speed; first-person (own) movement is deliberately mixed loud to tell you that you are noisy; occluded sounds such as footsteps on a ceiling use a pre-rendered obstructed variant, while guns get real-time filtering; barricade/reinforcement material (wood, metal, glass, concrete) changes how much sound is muffled. No enemy-vs-teammate footstep mix difference is documented for Siege (unlike Overwatch). VERTICAL: 2015 interview already warned that sounds from above can arrive from the left/right opening and be disorienting; 2019 Steam posters say steps above sound bassier and steps below more trebly, so an EQ tuned only for one band can bias above/below judgement (opinion, pre-Siege X). Siege X (2025-06-10) reworked propagation/reverb specifically for position, distance and elevation; a March 2025 hands-on reported sound now varies more with walls, elevation and distance. PROBLEMS/PATCHES: 2020-06-11 Ubisoft status report admitted reversed-direction audio, missing sounds and confusing routing, and announced a rebuild (sound repackaging targeted Y5S3; full rebuild not within Year 5); 2022-06-22 hotfix for inconsistent sound positioning and missing VO in Operation Vector Glare (mostly console); 2025-06 Siege X launch produced 'underwater/muffled' complaints, an official video response from Audio Director Adam Tiller, tweaks around Y10S2.1 (2025-06-12; the only listed audio fix was Goyo's canister explosion phasing) and the Dynamic Range Off workaround. Y7S2 designer notes on crouch-walk loudness and per-speed-class loudness claims appeared only in search snippets (pages not opened) — not used as evidence. Surface dependence beyond 'wood/carpet/metal differ' is not quantified anywhere."
+  },
+  "maskers": [
+    { "sound": "gunfire", "bands": "not published (no spectral data found)", "notes": "Loud broadband events; guns get real-time occlusion filtering and baked reverb positioned at the gun. In Hi-Fi dynamic range gunfire is reported to drown out footsteps; Night Mode/Low reduces it.", "source": "https://gamedeveloper.com/design/game-design-deep-dive-dynamic-audio-in-destructible-levels-in-i-rainbow-six-siege-i-" },
+    { "sound": "explosions / breaching / reinforcement deployment", "bands": "asserted: low end below ~250 Hz (not measured)", "notes": "One EQ guide argues Siege needs a stronger low cut than other shooters because breach and explosion sounds are much louder relative to footsteps; this conflicts with DoveSonic's finding that footstep body itself sits at 100-500 Hz — a deep bass cut may remove part of the footstep. I trust neither fully; needs own measurement.", "source": "https://goopfinder.com/blog/competitive-fps-eq-guide/" },
+    { "sound": "destruction / barricades", "bands": "not published", "notes": "Destruction also changes the propagation graph (opens/closes paths), so it alters where later footsteps appear to come from, not just masks them.", "source": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/HyDyYTuRkWtyYQ3WDFeEL/rainbow-six-siege-status-report" },
+    { "sound": "reverb (Siege X remix)", "bands": "not published", "notes": "Siege X separated sounds and reverbs and remixed the whole game; launch-period complaints described the result as muffled/'underwater'.", "source": "https://www.ginx.tv/en/interview-creative-director-siege-x-changes" },
+    { "sound": "music", "bands": "not published", "notes": "Guides uniformly set music to 0-10 because it masks quiet cues.", "source": "https://beatsforathletes.com/blogs/news/best-rainbow-six-siege-audio-settings-for-tactical-footstep-detection" },
+    { "sound": "own first-person movement", "bands": "not published", "notes": "Intentionally mixed loud by the developers; moving masks other players' steps — stop or walk to listen.", "source": "https://gamedeveloper.com/design/game-design-deep-dive-dynamic-audio-in-destructible-levels-in-i-rainbow-six-siege-i-" }
+  ],
+  "publishedEqPresets": [
+    {
+      "name": "DoveSonic Siege preset (Windows)",
+      "author": "DoveSonic (ThundaShelly)",
+      "url": "https://dovesonic.com/guides/rainbow-six-siege-audio-settings-eq-guide",
+      "target": "Parametric EQ on Windows (DoveSonicEQ / Equalizer APO-style peaking filters); headset-agnostic",
+      "filters": [
+        { "type": "PK", "freqHz": 145.2, "gainDb": 6.1, "q": 1.71 },
+        { "type": "PK", "freqHz": 253.6, "gainDb": 5.4, "q": 2.0 },
+        { "type": "PK", "freqHz": 448.9, "gainDb": 3.2, "q": 3.05 },
+        { "type": "PK", "freqHz": 3595.4, "gainDb": 1.4, "q": 6.0 },
+        { "type": "PK", "freqHz": 7607.1, "gainDb": 2.1, "q": 5.4 }
+      ],
+      "preampDb": null,
+      "reliability": "medium",
+      "comment": "Only preset that claims to be derived from a frequency analysis of Siege footstep audio (image shown), but sample, surface, method and date are undisclosed and the publisher sells EQ software. Preamp not given: +6.1 dB of boost needs roughly -6 dB of headroom [INFERENCE]. Boosting 145-450 Hz also boosts explosion/gunfire body, so use with Night Mode/Low."
+    },
+    {
+      "name": "WASD Life R6 footstep EQ (2026)",
+      "author": "Dan, WASD Life",
+      "url": "https://wasdlife.com/gaming/rainbow-six/best-r6-audio-settings/",
+      "target": "Equalizer APO / Peace or any parametric EQ",
+      "filters": [
+        { "type": "PK", "freqHz": 145, "gainDb": 6.0, "q": null, "gainRangeDb": [5, 6] },
+        { "type": "PK", "freqHz": 253, "gainDb": 5.0, "q": null, "gainRangeDb": [4, 5] },
+        { "type": "PK", "freqHz": 449, "gainDb": 3.0, "q": null, "gainRangeDb": [2, 3] },
+        { "type": "PK", "freqHz": 3500, "gainDb": 2.0, "q": null, "gainRangeDb": [1, 2] },
+        { "type": "PK", "freqHz": 7600, "gainDb": 2.0, "q": null, "gainRangeDb": [2, 2] }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Not independent: explicitly cites DoveSonic and rounds its values into ranges (gainDb here = upper end of the stated range). Q not given."
+    },
+    {
+      "name": "Gaming Tech Zone – Rainbow Six Siege starting point",
+      "author": "Faisal Iqbal, Gaming Tech Zone (published 2026-10-14, updated 2026-11-04)",
+      "url": "https://www.gamingtechzone.com/best-equalizer-settings-for-games/",
+      "target": "Generic 9/10-band graphic EQ",
+      "filters": [
+        { "type": "GEQ", "freqHz": 60, "gainDb": -2.0, "q": null },
+        { "type": "GEQ", "freqHz": 125, "gainDb": -1.0, "q": null },
+        { "type": "GEQ", "freqHz": 250, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 500, "gainDb": 1.0, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": 2.0, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 3.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 2.0, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 1.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": 0.0, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Generic 'mid boost' reasoning (footsteps, rappel, gadgets, destruction are small cues); no measurement. Opposite low-end philosophy to DoveSonic (cuts 60-125 Hz instead of boosting 145-250 Hz)."
+    },
+    {
+      "name": "Steam user 10-band footstep EQ (2019)",
+      "author": "NamelessOne / 'Gardens Tale' (Steam forum, 2019-09-06)",
+      "url": "https://steamcommunity.com/app/359550/discussions/0/1634166237654286859",
+      "target": "Unspecified 10-band graphic EQ (headset software)",
+      "filters": [
+        { "type": "GEQ", "freqHz": 31, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 62, "gainDb": 6.2, "q": null },
+        { "type": "GEQ", "freqHz": 125, "gainDb": 4.5, "q": null },
+        { "type": "GEQ", "freqHz": 250, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 500, "gainDb": 3.1, "q": null },
+        { "type": "GEQ", "freqHz": 1000, "gainDb": 1.4, "q": null },
+        { "type": "GEQ", "freqHz": 2000, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 4000, "gainDb": 3.4, "q": null },
+        { "type": "GEQ", "freqHz": 8000, "gainDb": 0.0, "q": null },
+        { "type": "GEQ", "freqHz": 16000, "gainDb": 1.2, "q": null }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Single anonymous post asking for feedback on its own settings; pre-dates the 2020 sound repackaging and the 2025 Siege X remix. Repliers warned that vertical position changes footstep timbre and recommended boosting high-mids instead."
+    },
+    {
+      "name": "GoopFinder – Rainbow Six Siege competitive EQ",
+      "author": "Richard Scott, GoopFinder (2026-02-19)",
+      "url": "https://goopfinder.com/blog/competitive-fps-eq-guide/",
+      "target": "6-band named-band headset EQ (centre frequencies not given)",
+      "filters": [
+        { "type": "GEQ", "freqHz": null, "gainDb": -10.0, "q": null, "band": "Sub Bass" },
+        { "type": "GEQ", "freqHz": null, "gainDb": -7.0, "q": null, "band": "Bass (described as below 250 Hz)" },
+        { "type": "GEQ", "freqHz": null, "gainDb": -3.0, "q": null, "band": "Low Mids" },
+        { "type": "GEQ", "freqHz": null, "gainDb": 4.0, "q": null, "band": "Mid" },
+        { "type": "GEQ", "freqHz": null, "gainDb": 6.0, "q": null, "band": "High Mids" },
+        { "type": "GEQ", "freqHz": null, "gainDb": 0.0, "q": null, "band": "Highs" }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Very aggressive low cut justified only by the assertion that Siege breach/explosion sounds mask footsteps; directly contradicts DoveSonic's low-mid footstep finding. No frequencies, no measurement."
+    },
+    {
+      "name": "Athlete Audio – R6 tactical footstep EQ",
+      "author": "Athlete Audio / beatsforathletes.com (2026-03-11)",
+      "url": "https://beatsforathletes.com/blogs/news/best-rainbow-six-siege-audio-settings-for-tactical-footstep-detection",
+      "target": "Generic headset EQ",
+      "filters": [
+        { "type": "LS", "freqHz": 120, "gainDb": null, "q": null, "band": "20-120 Hz: reduce" },
+        { "type": "PK", "freqHz": 300, "gainDb": null, "q": null, "band": "200-400 Hz: slightly reduce" },
+        { "type": "PK", "freqHz": 2500, "gainDb": null, "q": null, "band": "1-4 kHz: boost" },
+        { "type": "PK", "freqHz": 7000, "gainDb": null, "q": null, "band": "6-8 kHz: light boost" }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Direction-only advice, no gain values (gainDb null; freqHz are band centres chosen by me from the stated ranges, see 'band'). Vendor selling headsets/tuning; no measurement."
+    },
+    {
+      "name": "Settings Base – R6 equalizer guidance (2021)",
+      "author": "Ronnie Baty, settingsbase.com (updated 2021-01-07)",
+      "url": "https://settingsbase.com/rainbow-six-siege-equalizer-settings/",
+      "target": "Unspecified equalizer with preamp",
+      "filters": [
+        { "type": "PK", "freqHz": 80, "gainDb": 3.0, "q": null, "band": "60-100 Hz: boost up to 2-3 dB" },
+        { "type": "PK", "freqHz": 400, "gainDb": -2.5, "q": null, "band": "300-500 Hz: cut up to 2-2.5 dB if unclear" },
+        { "type": "PK", "freqHz": 2000, "gainDb": null, "q": null, "band": "~2 kHz footstep range: emphasise (no value)" },
+        { "type": "PK", "freqHz": 8000, "gainDb": null, "q": null, "band": "~8 kHz footstep range: emphasise (no value)" }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Partial guidance only; pre-Siege X; recommends lowering preamp to avoid clipping but gives no number. freqHz 80/400 are band centres of the stated ranges."
+    },
+    {
+      "name": "GameVoyages generic footstep EQ (lists R6 Siege as 1-5 kHz)",
+      "author": "gamevoyages.com (checked 2026-10-31)",
+      "url": "https://gamevoyages.com/what-frequencies-correspond-to-footsteps/",
+      "target": "Any EQ",
+      "filters": [
+        { "type": "LS", "freqHz": 250, "gainDb": -3.0, "q": null, "band": "60-250 Hz: cut 2-4 dB", "gainRangeDb": [-4, -2] },
+        { "type": "PK", "freqHz": 3500, "gainDb": 3.0, "q": null, "band": "2-5 kHz: boost 2-4 dB", "gainRangeDb": [2, 4] }
+      ],
+      "preampDb": null,
+      "reliability": "low",
+      "comment": "Generic cross-game advice, not measured; gainDb is the midpoint of the stated range. Above 8 kHz: leave or cut slightly if harsh."
+    }
+  ],
+  "otherCues": [
+    { "cue": "barricade / reinforcement / wall material", "bands": "not published; material (wood, metal, glass, concrete) sets the propagation penalty and therefore how muffled sounds behind it are", "source": "https://gamedeveloper.com/design/game-design-deep-dive-dynamic-audio-in-destructible-levels-in-i-rainbow-six-siege-i-" },
+    { "cue": "gadgets, weapons, actions (each has a unique audio cue); sound through an opening can appear to come from the doorway rather than the source", "bands": "not published", "source": "https://steelseries.com/blog/sound-tricks-rainbow-six-siege-84" },
+    { "cue": "drone sounds", "bands": "not published; reported to go partly missing when Dynamic Range is set to Off in Siege X", "source": "https://siege.gg/news/siege-x-how-to-fix-audio" },
+    { "cue": "reloads, gadget handling, barricade hits, rappel", "bands": "asserted 'mid-range' / 2-4 kHz, no measurement", "source": "https://recruitofficial.com/pages/r6-competitive-settings-2026.php" },
+    { "cue": "stun ringing (Tinnitus SFX option can change/mute it since 2025-06-10)", "bands": "not published", "source": "https://mp1st.com/title-updates-and-patches/rainbow-six-siege-update-3-00-siege-x-and-y10s2-0" }
+  ],
+  "confidence": "Overall LOW-MEDIUM. HIGH confidence: how propagation/obstruction/occlusion works (developer sources 2015-2020), that Siege X (2025-06-10) remixed reverb/propagation, that Dynamic Range is a compressor and Night Mode/Low is the majority competitive pick. LOW confidence: every frequency number — the only measurement-like footstep data is one undisclosed-method vendor analysis (100-500 Hz body, 3-4 kHz texture, 7-8 kHz edge), and it conflicts with the generic 2-4 kHz advice and with bass-cut presets. STILL UNKNOWN / NEEDS_PROBE: (1) whether Siege X applies any HRTF/binaural processing in stereo; (2) whether the game outputs 5.1/7.1 when Windows is set to 7.1 and how propagation panning behaves then; (3) exact current Dynamic Range option labels and their compression curves; (4) measured spectra of enemy footsteps per surface/operator weight/above-below after Siege X; (5) spectra of gunfire/explosions/reinforcement; (6) the 'footsteps follow the Dialogue slider' claim; (7) no official vendor preset values (SteelSeries Sonar lists an R6 preset by name only; Razer has no R6 esports profile per a 2025 Razer Insider thread). Could not open: PC Gamer article body, Linus Tech Tips thread (403), Ubisoft/YouTube video content, Audio Director Adam Tiller's video.",
+  "allSources": [
+    { "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/HyDyYTuRkWtyYQ3WDFeEL/rainbow-six-siege-status-report", "what": "Ubisoft status report 2020-06-11: how propagation works, known sound bugs, rebuild plan", "type": "official" },
+    { "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates/roadmap", "what": "Ubisoft roadmap: Siege X Audio Overhaul released 2025-06-10 (reverb + propagation rework)", "type": "official" },
+    { "url": "https://gamedeveloper.com/design/game-design-deep-dive-dynamic-audio-in-destructible-levels-in-i-rainbow-six-siege-i-", "what": "2017-01-18 deep dive with Audio Director L.P. Dion: propagation nodes, obstruction vs occlusion, pre-rendered occluded footsteps, loud own-movement mix", "type": "official" },
+    { "url": "https://80.lv/articles/learn-all-about-dynamic-audio-in-rainbow-six-siege", "what": "2017-01-18 summary of the same Dion article (reflection/absorption/diffraction)", "type": "guide" },
+    { "url": "https://gamewave.fr/rainbow-six-siege/le-son-dans-rainbow-six-siege/", "what": "2015-11-03 interview with L.P. Dion: sound travels through openings, vertical sounds can be disorienting", "type": "official" },
+    { "url": "https://www.ginx.tv/en/interview-creative-director-siege-x-changes", "what": "2025-05-27 interview with Creative Director Alex Karpazis: Siege X audio = propagation + reverb rework, full remix", "type": "official" },
+    { "url": "https://mp1st.com/title-updates-and-patches/rainbow-six-siege-update-3-00-siege-x-and-y10s2-0", "what": "Siege X / Y10S2.0 patch notes 2025-06-10: audio overhaul, Tinnitus SFX option", "type": "official" },
+    { "url": "https://press-start.com.au/previews/2025/03/14/rainbow-six-siege-x-hands-on-preview-the-most-ambitious-update-yet/", "what": "2025-03-14 hands-on: 'Audio 2.0', sound varies more with walls/elevation/distance", "type": "guide" },
+    { "url": "https://siege.gg/news/siege-x-how-to-fix-audio", "what": "Siege X 'underwater' audio complaints, Adam Tiller video, Dynamic Range Off workaround", "type": "guide" },
+    { "url": "https://siege.gg/news/siege-x-y10s2-1-patch-notes-bug-fixes-patch-size-release-date-and-more", "what": "Y10S2.1 (2025-06-12) notes: only audio item is Goyo canister phasing fix", "type": "guide" },
+    { "url": "https://siege.gg/news/best-rainbow-six-siege-settings-for-fps-boost-and-competitive-edge-in-2025", "what": "2025-06-03 settings guide: Dynamic Range Night Mode or Hi-Fi, volumes", "type": "guide" },
+    { "url": "https://www.cloudspress.com/?p=619522", "what": "2026-09-22 guide: Dynamic Range now presented as High/Low (legacy Hi-Fi/TV/Night Mode); Ubisoft publishes no compression data", "type": "guide" },
+    { "url": "https://www.dexerto.com/rainbow-six/ubisoft-promise-fix-sieges-inconsistent-audio-issues-vector-glare-hotfix-1853201/", "what": "2022-06-22 hotfix for inconsistent sound positioning / missing VO (Vector Glare)", "type": "guide" },
+    { "url": "https://dovesonic.com/guides/rainbow-six-siege-audio-settings-eq-guide", "what": "2026 guide with the only analysis-derived Siege footstep EQ (5 peaking filters) and band claims", "type": "measurement" },
+    { "url": "https://wasdlife.com/gaming/rainbow-six/best-r6-audio-settings/", "what": "2026 guide: Low/Night Mode, stereo, EQ ranges derived from DoveSonic, Dialogue-channel claim", "type": "guide" },
+    { "url": "https://www.gamingtechzone.com/best-equalizer-settings-for-games/", "what": "2026-10/11 per-game graphic EQ table incl. Rainbow Six Siege", "type": "guide" },
+    { "url": "https://goopfinder.com/blog/competitive-fps-eq-guide/", "what": "2026-02-19 EQ guide: aggressive bass cut preset for Siege, masker assertions", "type": "guide" },
+    { "url": "https://beatsforathletes.com/blogs/news/best-rainbow-six-siege-audio-settings-for-tactical-footstep-detection", "what": "2026-03-11 vendor guide: Night Mode, EQ directions without gains", "type": "guide" },
+    { "url": "https://alviran.net/blog/r6-audio-settings-footsteps-2026/", "what": "2026-07 guide: Night Mode vs Hi-Fi, one spatial layer, volumes", "type": "guide" },
+    { "url": "https://recruitofficial.com/pages/r6-competitive-settings-2026.php", "what": "2026 competitive settings: Dynamic Range Low/Night Mode, volumes", "type": "guide" },
+    { "url": "https://www.gametruth.com/guides/rainbow-six-siege-x-settings-guide-audio-cues-sensitivity-and-fov/", "what": "Siege X settings guide (2025-09, updated 2026-11): compare dynamic range at equal volume", "type": "guide" },
+    { "url": "https://settingsbase.com/rainbow-six-siege-equalizer-settings/", "what": "2021 equalizer guidance and Hi-Fi/TV/Night Mode descriptions", "type": "guide" },
+    { "url": "https://gameplay.tips/guides/rainbow-six-siege-best-audio-settings.html", "what": "2021-12-16 guide: Night Mode lowers loud sounds, footsteps unchanged", "type": "guide" },
+    { "url": "https://www.gamersdecide.com/articles/rainbow-6-siege-best-sound-settings", "what": "2024-01-25 guide: dynamic range per device, 7.1 headset + DTS recommendation (dissenting view)", "type": "guide" },
+    { "url": "https://support.audioradar.com/portal/en/kb/articles/rainbow-six-siege", "what": "Hardware vendor settings: Dynamic Range Hi-Fi, Mono/Stereo Output = Stereo", "type": "guide" },
+    { "url": "https://gamevoyages.com/what-frequencies-correspond-to-footsteps/", "what": "Generic footstep frequency claims incl. R6 Siege (1-5 kHz), unmeasured", "type": "guide" },
+    { "url": "https://steelseries.com/blog/sound-tricks-rainbow-six-siege-84", "what": "2019-02 SteelSeries article on Siege propagation and misleading sound through openings", "type": "guide" },
+    { "url": "https://steelseries.com/blog/arctis-eq-settings-63", "what": "2018 SteelSeries streamer presets: Punjistick uses tweaked 'Immersion' + low compression for Siege (no numbers)", "type": "guide" },
+    { "url": "https://steamcommunity.com/app/359550/discussions/0/1634166237654286859", "what": "2019-09 Steam thread: 10-band user EQ, vertical timbre claims", "type": "forum" },
+    { "url": "https://steamcommunity.com/app/359550/discussions/0/1651045226221717883", "what": "2019-05 Steam thread: footstep band guesses (2-5 kHz, ~200 Hz from above), TV most compressed", "type": "forum" },
+    { "url": "https://steamcommunity.com/app/359550/discussions/0/1743353798885959928/", "what": "2018-12 Steam thread: Hi-Fi vs TV vs Night Mode explanations", "type": "forum" },
+    { "url": "https://steamcommunity.com/app/359550/discussions/0/1700541698706174920", "what": "2018 Steam thread: stereo vs 7.1 in Siege, claim that game supports up to 7.1 speakers", "type": "forum" },
+    { "url": "https://insider.razer.com/audio-10/help-me-find-the-best-audio-equalizer-for-the-blackshark-v2-pro-fps-r6-79925", "what": "2025-07 Razer Insider: no Razer esports EQ profile exists for R6", "type": "forum" },
+    { "url": "https://insider.razer.com/audio-10/i-need-eq-settings-with-blackshark-v2-for-r6-siege-21912", "what": "2021 Razer Insider: reply suggests THX game profile, no values", "type": "forum" },
+    { "url": "https://en.wikipedia.org/wiki/Audiokinetic_Wwise", "what": "Lists Rainbow Six Siege among Wwise titles (secondary)", "type": "guide" },
+    { "url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ocfavhAEm0A&format=json", "what": "Confirms existence/title of Ubisoft video 'Vertical Audio in Siege X' (content not readable)", "type": "video" }
+  ]
+}
